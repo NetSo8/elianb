@@ -1,0 +1,253 @@
+---
+// Fin bandeau 3D à mailles très serrées (100vw × 24vh) — transition avant CTA final
+// Strictement conforme elianb-procedural-3d : dpr <= 2, pause hors viewport, fond transparent, fallback SVG mobile
+---
+
+<div
+  class="mesh-band-root relative h-[24vh] min-h-[160px] w-full overflow-hidden bg-transparent select-none"
+  aria-hidden="true"
+>
+  <div class="mesh-band-mount tensor-seamless-mask absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou échec WebGL) -->
+  <div class="mesh-band-fallback flex h-full w-full items-center justify-center px-6">
+    <svg viewBox="0 0 900 140" class="h-full w-full max-w-5xl" fill="none">
+      <g stroke="var(--text-primary)" stroke-opacity="0.14" stroke-width="0.85">
+        <path d="M0 50 Q 225 26 450 58 T 900 50" />
+        <path d="M0 74 Q 225 50 450 82 T 900 74" />
+        <path d="M0 98 Q 225 74 450 106 T 900 98" />
+      </g>
+      <path d="M0 74 Q 225 50 450 82 T 900 74" stroke="var(--cta)" stroke-opacity="0.55" stroke-width="1.1" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initMeshBands() {
+    const roots = Array.from(document.querySelectorAll<HTMLElement>('.mesh-band-root'));
+    if (roots.length === 0) return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    roots.forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      const mount = root.querySelector<HTMLElement>('.mesh-band-mount');
+      const fallback = root.querySelector<HTMLElement>('.mesh-band-fallback');
+      if (!mount || !fallback) return;
+
+      root.dataset.initialized = 'true';
+      const width = root.clientWidth || window.innerWidth;
+      const height = root.clientHeight || 200;
+
+      let renderer: import('three').WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch {
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      renderer.setClearColor(0x000000, 0);
+
+      mount.innerHTML = '';
+      mount.appendChild(renderer.domElement);
+      mount.classList.remove('hidden');
+      fallback.classList.add('hidden');
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 100);
+      camera.position.set(0, 2.8, 9.2);
+      camera.lookAt(0, -0.15, 0);
+
+      const geometry = new THREE.PlaneGeometry(24, 8, 120, 32);
+      geometry.rotateX(-Math.PI * 0.5);
+
+      const uniforms = {
+        uTime: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uHover: { value: 0 },
+        uLineColor: { value: new THREE.Color('#BDB8AC') },
+        uAccentColor: { value: new THREE.Color('#225BFF') },
+        uBaseOpacity: { value: 0.26 },
+      };
+
+      const syncTheme = () => {
+        const styles = getComputedStyle(document.documentElement);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        uniforms.uLineColor.value.set(isDark ? '#A6A197' : '#BDB8AC');
+        uniforms.uAccentColor.value.set(
+          styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+        );
+        uniforms.uBaseOpacity.value = isDark ? 0.22 : 0.26;
+      };
+      syncTheme();
+      window.addEventListener('elianb-theme-change', syncTheme);
+
+      const material = new THREE.ShaderMaterial({
+        uniforms,
+        wireframe: true,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          uniform float uTime;
+          uniform vec2 uMouse;
+          uniform float uHover;
+          varying float vHighlight;
+          varying float vFade;
+
+          void main() {
+            vec3 pos = position;
+            float t = uTime * 0.42;
+            float wave = sin(pos.x * 0.4 + t) * cos(pos.z * 0.6 - t * 0.55) * 0.4;
+            vec2 mWorld = vec2(uMouse.x * 8.0, uMouse.y * 2.5);
+            float dist = length(pos.xz - mWorld);
+            float mWave = exp(-dist * dist * 0.15) * 0.6 * uHover;
+            pos.y = wave + mWave;
+
+            vHighlight = clamp(exp(-dist * dist * 0.18) * uHover * 0.85 + smoothstep(0.22, 0.68, pos.y) * 0.45, 0.0, 1.0);
+            vFade = smoothstep(12.0, 6.0, abs(pos.x)) * smoothstep(4.0, 1.8, abs(pos.z));
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uLineColor;
+          uniform vec3 uAccentColor;
+          uniform float uBaseOpacity;
+          varying float vHighlight;
+          varying float vFade;
+
+          void main() {
+            vec3 col = mix(uLineColor, uAccentColor, vHighlight);
+            float alpha = mix(uBaseOpacity, 0.82, vHighlight) * vFade;
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+
+      let targetMx = 0;
+      let targetMy = 0;
+      let isHovering = false;
+
+      const onPointerMove = (e: PointerEvent) => {
+        const rect = root.getBoundingClientRect();
+        targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        isHovering = true;
+      };
+      const onPointerLeave = () => {
+        isHovering = false;
+      };
+
+      root.addEventListener('pointermove', onPointerMove, { passive: true });
+      root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+      const resizeObserver = new ResizeObserver(() => {
+        const w = root.clientWidth;
+        const h = root.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+      resizeObserver.observe(root);
+
+      let isVisible = false;
+      let isInViewport = false;
+      let rafId = 0;
+      let lastTime = performance.now();
+
+      const animate = (now: number) => {
+        if (!isVisible) return;
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min((now - lastTime) * 0.001, 0.05);
+        lastTime = now;
+        uniforms.uTime.value += dt;
+        const lerp = Math.min(1, dt * 5.0);
+        uniforms.uMouse.value.x += (targetMx - uniforms.uMouse.value.x) * lerp;
+        uniforms.uMouse.value.y += (targetMy - uniforms.uMouse.value.y) * lerp;
+        uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * lerp;
+        renderer.render(scene, camera);
+      };
+
+      const startLoop = () => {
+        if (rafId) return;
+        isVisible = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(animate);
+      };
+      const stopLoop = () => {
+        isVisible = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      };
+
+      const intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isInViewport = Boolean(entry && entry.isIntersecting);
+          if (isInViewport && !document.hidden) startLoop();
+          else stopLoop();
+        },
+        { threshold: 0.02 }
+      );
+      intersectionObserver.observe(root);
+
+      const onVisibilityChange = () => {
+        if (document.hidden) stopLoop();
+        else if (isInViewport) startLoop();
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange);
+
+      const onContextLost = (e: Event) => {
+        e.preventDefault();
+        stopLoop();
+        mount.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+      const dispose = () => {
+        stopLoop();
+        intersectionObserver.disconnect();
+        resizeObserver.disconnect();
+        window.removeEventListener('elianb-theme-change', syncTheme);
+        root.removeEventListener('pointermove', onPointerMove);
+        root.removeEventListener('pointerleave', onPointerLeave);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+        geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+        delete root.dataset.initialized;
+      };
+
+      window.addEventListener('pagehide', dispose, { once: true });
+    });
+  }
+
+  initMeshBands();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initMeshBands();
+  });
+</script>

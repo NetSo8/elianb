@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MeshBand3D from '../../components/MeshBand3D.astro';
 
 const useCases = [
   {
@@ -95,8 +96,8 @@ const faqSchema = {
   ogImage="/images/service-dev.webp"
   extraJsonLd={faqSchema}
 >
-  <!-- EN-TÊTE SERVICE ÉDITORIAL -->
-  <section class="py-20 sm:py-28 lg:py-32">
+  <!-- EN-TÊTE SERVICE ÉDITORIAL + VISUEL FULL-BLEED -->
+  <section class="pt-16 pb-14 sm:pt-24 sm:pb-20">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
         <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
@@ -104,17 +105,19 @@ const faqSchema = {
         <span class="text-ink">Développement logiciel sur-mesure</span>
       </nav>
 
-      <div class="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-7">
+      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
           <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
             Développement logiciel &amp; outils métier sur-mesure pour PME.
           </h1>
+        </div>
 
-          <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+        <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
+          <p class="max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
             Basé à <strong class="font-semibold text-ink">Perpignan (Pyrénées-Orientales, 66)</strong> et disponible partout en France, je conçois des applications web robustes, des automatisations et des outils internes qui s'adaptent exactement à votre façon de travailler — pour éliminer les tâches répétitives et fiabiliser vos opérations.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-4">
+          <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/contact?sujet=dev"
               class="btn-tactile inline-flex items-center justify-center rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
@@ -129,23 +132,22 @@ const faqSchema = {
             </a>
           </div>
         </div>
-
-        <figure class="lg:col-span-5">
-          <div class="overflow-hidden rounded-2xl bg-surface">
-            <img
-              src="/images/service-dev.webp"
-              alt="Blocs mécaniques en aluminium anodisé mat disposés avec précision sur une pierre claire"
-              width="1376"
-              height="768"
-              decoding="async"
-              fetchpriority="high"
-              style="view-transition-name: photo-service-dev;"
-              class="aspect-[16/10] w-full object-cover"
-            />
-          </div>
-        </figure>
       </div>
     </div>
+  </section>
+
+  <!-- VISUEL FULL-BLEED (100vw × 45vh, PARALLAXE) -->
+  <section class="relative h-[45vh] min-h-[280px] w-full overflow-hidden bg-surface">
+    <img
+      src="/images/service-dev.webp"
+      alt="Blocs mécaniques en aluminium anodisé mat disposés avec précision sur une pierre claire"
+      width="1376"
+      height="768"
+      decoding="async"
+      fetchpriority="high"
+      style="view-transition-name: photo-service-dev;"
+      class="parallax-media h-[120%] w-full object-cover"
+    />
   </section>
 
   <!-- POURQUOI LE SUR-MESURE EN PME -->
@@ -269,6 +271,9 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <!-- BANDEAU 3D DE TRANSITION (100vw × 24vh) -->
+  <MeshBand3D />
 
   <!-- ENGAGEMENTS QUALITÉ & MÉTHODE -->
   <section class="pb-28 lg:pb-36">
