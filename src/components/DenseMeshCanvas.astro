@@ -90,19 +90,19 @@
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
-      uLineColor: { value: new THREE.Color('#171614') },
+      uLineColor: { value: new THREE.Color('#BDB8AC') },
       uAccentColor: { value: new THREE.Color('#225BFF') },
-      uBaseOpacity: { value: 0.14 },
+      uBaseOpacity: { value: 0.28 },
     };
 
     const syncTheme = () => {
       const styles = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      uniforms.uLineColor.value.set(isDark ? '#F5F3EE' : '#171614');
+      uniforms.uLineColor.value.set(isDark ? '#A6A197' : '#BDB8AC');
       uniforms.uAccentColor.value.set(
         styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
       );
-      uniforms.uBaseOpacity.value = isDark ? 0.18 : 0.14;
+      uniforms.uBaseOpacity.value = isDark ? 0.22 : 0.28;
     };
     syncTheme();
     window.addEventListener('elianb-theme-change', syncTheme);

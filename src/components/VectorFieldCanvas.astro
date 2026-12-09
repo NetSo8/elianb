@@ -112,7 +112,7 @@
     const syncTheme = () => {
       const styles = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      baseColor.set(isDark ? '#4A463F' : '#B5B0A4');
+      baseColor.set(isDark ? '#8C877E' : '#C8C3B8');
       accentColor.set(
         styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
       );
