@@ -50,7 +50,8 @@ const stages = [
       <path
         id="organic-flow-path"
         d="M 40 36 C 175 6, 260 66, 375 36 C 490 6, 580 66, 700 36 C 815 6, 890 54, 960 36"
-        stroke="var(--border-subtle)"
+        stroke="var(--tensor-node-mid)"
+        stroke-opacity="0.55"
         stroke-width="1.5"
         stroke-linecap="round"
       />
@@ -184,9 +185,6 @@ const stages = [
 
     tabs.forEach((btn, idx) => {
       btn.addEventListener('click', () => activate(idx));
-      btn.addEventListener('mouseenter', () => {
-        if (window.matchMedia('(hover: hover)').matches) activate(idx);
-      });
       btn.addEventListener('keydown', (e) => {
         let next = -1;
         if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;

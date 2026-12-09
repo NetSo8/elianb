@@ -10,7 +10,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
       <div class="max-w-3xl">
         <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-          Discutons <em class="font-editorial">simplement</em> de votre besoin.
+          Discutons simplement de votre besoin.
         </h1>
         <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
           Pas de centre d'appels ni de formulaire interminable : votre message arrive directement dans ma boîte. Je vous réponds personnellement par écrit <strong class="font-semibold text-ink">sous 24h ouvrées</strong>.
@@ -101,20 +101,29 @@ import Layout from '../layouts/Layout.astro';
             <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
               <button
                 type="submit"
-                class="inline-flex cursor-pointer items-center justify-center rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+                class="btn-tactile inline-flex cursor-pointer items-center justify-center rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
               >
-                Préparer et envoyer mon message →
+                Préparer mon message →
               </button>
               <span class="font-mono text-xs text-ink-muted">
-                Confidentialité totale · Zéro relance abusive
+                Ouvre votre messagerie pré-remplie · Réponse &lt; 24h
               </span>
             </div>
 
-            <p
+            <div
               id="contact-feedback"
               role="status"
-              class="hidden rounded-md bg-canvas p-4 text-xs leading-relaxed text-ink"
-            ></p>
+              class="hidden space-y-3 rounded-2xl bg-canvas p-5 text-xs leading-relaxed text-ink"
+            >
+              <p id="contact-feedback-text"></p>
+              <button
+                type="button"
+                id="copy-full-message-btn"
+                class="btn-tactile inline-flex min-h-10 cursor-pointer items-center rounded-full bg-surface px-4 py-2 font-mono text-xs font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+              >
+                Copier le message complet
+              </button>
+            </div>
           </form>
         </div>
 
@@ -221,8 +230,11 @@ import Layout from '../layouts/Layout.astro';
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const feedback = document.getElementById('contact-feedback');
+  const feedbackText = document.getElementById('contact-feedback-text');
+  const copyFullBtn = document.getElementById('copy-full-message-btn');
+  let lastDraft = '';
 
-  if (form && feedback) {
+  if (form && feedback && feedbackText) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
@@ -231,16 +243,30 @@ import Layout from '../layouts/Layout.astro';
       const topic = String(data.get('topic') ?? '').trim();
       const message = String(data.get('message') ?? '').trim();
 
+      const plainBody = `Nom / Entreprise : ${name}\nEmail : ${email}\nBesoin : ${topic}\n\nMessage :\n${message}`;
+      lastDraft = `À : contact@elianb.dev\nObjet : [elianb.dev] ${topic} — ${name}\n\n${plainBody}`;
+
       const subject = encodeURIComponent(`[elianb.dev] ${topic} — ${name}`);
-      const body = encodeURIComponent(
-        `Nom / Entreprise : ${name}\nEmail : ${email}\nBesoin : ${topic}\n\nMessage :\n${message}`
-      );
+      const body = encodeURIComponent(plainBody);
 
       window.location.href = `mailto:contact@elianb.dev?subject=${subject}&body=${body}`;
 
-      feedback.textContent =
-        "Votre logiciel de messagerie s'ouvre avec votre message pré-rempli vers contact@elianb.dev. Si rien ne s'affiche, copiez directement l'adresse ci-contre.";
+      feedbackText.textContent =
+        "Votre logiciel de messagerie s'ouvre avec votre message pré-rempli vers contact@elianb.dev. Si rien ne s'affiche (webmail), copiez directement votre message complet ci-dessous.";
       feedback.classList.remove('hidden');
+    });
+  }
+
+  if (copyFullBtn) {
+    copyFullBtn.addEventListener('click', async () => {
+      if (!lastDraft) return;
+      try {
+        await navigator.clipboard.writeText(lastDraft);
+        copyFullBtn.textContent = 'Message copié ✓';
+        setTimeout(() => {
+          copyFullBtn.textContent = 'Copier le message complet';
+        }, 2200);
+      } catch {}
     });
   }
 </script>

@@ -6,9 +6,9 @@
   --bg-surface: #F2F0EB;
   --bg-surface-hover: #EAE7DF;
   --text-primary: #171614;
-  --text-secondary: #5C5A54;
-  --text-muted: #76736B;
-  --border-subtle: #E5E2D9;
+  --text-secondary: #524F48;
+  --text-muted: #69655C;
+  --border-subtle: #DBD7CD;
   --cta: #225BFF;
   --cta-hover: #1A49DB;
   --cta-text: #1A49DB;
@@ -23,9 +23,9 @@
   --bg-surface: #161512;
   --bg-surface-hover: #1E1C18;
   --text-primary: #F5F3EE;
-  --text-secondary: #A19E95;
-  --text-muted: #848077;
-  --border-subtle: #262420;
+  --text-secondary: #B2AEA4;
+  --text-muted: #8C877E;
+  --border-subtle: #2E2B25;
   --cta: #1E4ED8;
   --cta-hover: #225BFF;
   --cta-text: #668FFF;
@@ -50,7 +50,6 @@
 
   --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -150,13 +149,6 @@
 
 .tracking-display {
   letter-spacing: -0.03em;
-}
-
-.font-editorial {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
 }
 
 /* Grain photographique très discret (2.5% opacité) pour casser l'aplat numérique */
