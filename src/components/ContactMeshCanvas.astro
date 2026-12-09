@@ -77,11 +77,15 @@
     const geometry = new THREE.PlaneGeometry(24, 10, 120, 40);
     geometry.rotateX(-Math.PI * 0.5);
 
+    const MAX_PULSES = 4;
+    const pulseAges = [10.0, 10.0, 10.0, 10.0];
+    let pulseCursor = 0;
+
     const uniforms = {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
-      uPulseAge: { value: 10.0 },
+      uPulseAges: { value: pulseAges },
       uLineColor: { value: new THREE.Color('#BDB8AC') },
       uAccentColor: { value: new THREE.Color('#225BFF') },
       uBaseOpacity: { value: 0.28 },
@@ -108,7 +112,7 @@
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uHover;
-        uniform float uPulseAge;
+        uniform float uPulseAges[4];
         varying float vHighlight;
         varying float vFade;
 
@@ -122,16 +126,19 @@
           float mDist = length(pos.xz - mouseWorld);
           float mouseWave = exp(-mDist * mDist * 0.14) * 0.65 * uHover;
 
-          // Onde concentrique #225BFF déclenchée par clic email / intention
+          // Jusqu'à 4 ondes concentriques simultanées #225BFF (sans jamais couper la précédente)
           float r = length(pos.xz);
           float pulseWave = 0.0;
           float pulseGlow = 0.0;
-          if (uPulseAge < 2.6) {
-            float front = uPulseAge * 5.8;
-            float diff = r - front;
-            float env = exp(-diff * diff * 0.55) * (1.0 - uPulseAge / 2.6);
-            pulseWave = env * 0.95;
-            pulseGlow = env;
+          for (int i = 0; i < 4; i++) {
+            float age = uPulseAges[i];
+            if (age < 2.6) {
+              float front = age * 5.8;
+              float diff = r - front;
+              float env = exp(-diff * diff * 0.55) * (1.0 - age / 2.6);
+              pulseWave += env * 0.95;
+              pulseGlow += env;
+            }
           }
 
           pos.y = ambient + mouseWave + pulseWave;
@@ -176,7 +183,8 @@
       isHovering = false;
     };
     const onPulse = () => {
-      uniforms.uPulseAge.value = 0.0;
+      pulseAges[pulseCursor] = 0.0;
+      pulseCursor = (pulseCursor + 1) % MAX_PULSES;
     };
 
     root.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -205,7 +213,9 @@
       lastTime = now;
 
       uniforms.uTime.value += dt;
-      if (uniforms.uPulseAge.value < 3.0) uniforms.uPulseAge.value += dt;
+      for (let i = 0; i < MAX_PULSES; i++) {
+        if (pulseAges[i] < 3.0) pulseAges[i] += dt;
+      }
 
       const lerp = Math.min(1, dt * 5.0);
       uniforms.uMouse.value.x += (targetMx - uniforms.uMouse.value.x) * lerp;
