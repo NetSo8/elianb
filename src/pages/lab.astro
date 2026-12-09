@@ -28,7 +28,7 @@ const explorations = [
 ---
 
 <Layout
-  title="Lab & Veille R&D — Inférence IA locale, performance & prototypes | ELIAN B."
+  title="Lab R&D — Inférence IA locale & Performance | ELIAN B."
   description="Le laboratoire personnel d'Elian Bourdil : explorations en inférence IA locale, optimisation logicielle et prototypes de harnais IA déterministes."
   ogImage="/images/lab-silicon.webp"
 >
@@ -105,10 +105,18 @@ const explorations = [
                 <p class="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
                   {exp.summary}
                 </p>
-                <div class="mt-5">
+                <div class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2">
                   <a href={exp.href} class="kinetic-link text-sm font-medium text-ink">
                     <span>{exp.linkLabel}</span>
                     <span class="kinetic-arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href="https://github.com/NetSo8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-xs text-ink-muted transition-colors hover:text-cta-text"
+                  >
+                    Code &amp; dépôts sur GitHub ↗
                   </a>
                 </div>
               </article>

@@ -12,7 +12,7 @@ const services = [
     image: '/images/service-dev.webp',
     transitionName: 'photo-service-dev',
     imageAlt: 'Blocs mécaniques en aluminium anodisé usinés avec précision sur pierre claire',
-    cadence: 'Applications web, portails & automatisations',
+    cadence: 'V1 livrée en 3 à 6 semaines',
     description:
       "Applications web métier, tableaux de bord opérationnels, portails clients et connexions API. Vous détenez 100 % du code source, sans licence par utilisateur.",
   },
@@ -22,7 +22,7 @@ const services = [
     image: '/images/service-ia.webp',
     transitionName: 'photo-service-ia',
     imageAlt: 'Prismes optiques en verre réfractant un fin faisceau lumineux bleu cobalt',
-    cadence: 'Workflows encadrés & confidentiels',
+    cadence: 'Prototype sur vos dossiers en 1 à 2 semaines',
     description:
       "Workflows IA encadrés par du code déterministe sur vos documents internes : tri, extraction, synthèse et contrôle strict de la confidentialité.",
   },
@@ -32,7 +32,7 @@ const services = [
     image: '/images/service-formation.webp',
     transitionName: 'photo-service-formation',
     imageAlt: 'Espace de travail lumineux en chêne naturel baigné de lumière méditerranéenne',
-    cadence: 'Ateliers pratiques · Perpignan 66 & France',
+    cadence: '½ journée à 2 jours · Perpignan 66 & France',
     description:
       "Ateliers pratiques sur vos vrais dossiers métier (administratif, commercial, gestion) pour rendre vos équipes autonomes dès le lendemain.",
   },
@@ -64,7 +64,7 @@ const methodSteps = [
 ---
 
 <Layout
-  title="ELIAN B. — Elian Bourdil, Développeur logiciel sur-mesure & IA à Perpignan (66) & France"
+  title="Développeur logiciel & IA à Perpignan (66) — Elian Bourdil"
   description="Elian Bourdil, développeur logiciel indépendant à Perpignan (66). Création d'outils métier sur-mesure, intégration IA fiable (harnais IA) et formation IA pratique pour PME en France."
   ogImage="/images/service-dev.webp"
 >
@@ -81,8 +81,8 @@ const methodSteps = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-2xl">
         <h1 class="font-display text-[clamp(3rem,6vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Logiciels métier</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">sur-mesure &amp; IA</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Logiciels métier{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">sur-mesure &amp; IA{' '}</span></span>
           <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">fiable pour PME.</span></span>
         </h1>
 
@@ -107,7 +107,7 @@ const methodSteps = [
         </div>
 
         <p class="mt-10 font-mono text-xs text-ink-muted">
-          Interlocuteur direct · Code 100 % propriétaire · Perpignan &amp; France
+          Interlocuteur direct · Code 100 % propriétaire · Réponse écrite &lt; 24h
         </p>
       </div>
     </div>
@@ -122,7 +122,7 @@ const methodSteps = [
             Comment un harnais IA transforme vos dossiers en actions fiables.
           </h2>
           <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
-            Sélectionnez une étape pour inspecter l'architecture qui encadre vos données entre vos outils existants et le modèle IA.
+            Un harnais IA est un cadre de contrôle qui empêche l'IA d'inventer. Sélectionnez une étape pour voir comment vos données sont encadrées.
           </p>
         </div>
 
@@ -201,7 +201,7 @@ const methodSteps = [
           ))
         }
 
-        <!-- Aperçu flottant unique à inertie (desktop uniquement, zéro <img> dupliquée) -->
+        <!-- Aperçu flottant unique à inertie (desktop uniquement, alt dynamique) -->
         <div
           id="service-floating-preview"
           class="pointer-events-none fixed top-0 left-0 z-30 hidden aspect-[16/10] w-72 overflow-hidden rounded-3xl bg-surface opacity-0 shadow-2xl transition-opacity duration-300 lg:block"
@@ -210,7 +210,7 @@ const methodSteps = [
           <img
             id="service-floating-img"
             src="/images/service-dev.webp"
-            alt=""
+            alt="Aperçu visuel du service sélectionné"
             width="1376"
             height="768"
             decoding="async"
@@ -221,21 +221,7 @@ const methodSteps = [
     </div>
   </section>
 
-  <!-- 5. INTERLUDE PHOTO FULL-BLEED (100vw × 50vh, ZÉRO MARGE, PARALLAXE AU SCROLL) -->
-  <section class="relative h-[50vh] min-h-[320px] w-full overflow-hidden bg-surface" aria-label="Laboratoire R&D">
-    <img
-      src="/images/lab-silicon.webp"
-      alt="Macro photographie d'une puce en silicium sombre avec un subtil reflet bleu cobalt"
-      width="1376"
-      height="768"
-      loading="lazy"
-      decoding="async"
-      style="view-transition-name: photo-lab-silicon;"
-      class="parallax-media h-[120%] w-full object-cover"
-    />
-  </section>
-
-  <!-- MÉTHODE (ESCALIER ASYMÉTRIQUE) + SIMULATEUR 3 ANS -->
+  <!-- 5. MÉTHODE (ESCALIER ASYMÉTRIQUE) + LAB & SIMULATEUR 3 ANS -->
   <section class="py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -288,6 +274,23 @@ const methodSteps = [
               <span class="kinetic-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+          <figure class="mt-8">
+            <div class="aspect-[16/9] overflow-hidden rounded-2xl bg-surface">
+              <img
+                src="/images/lab-silicon.webp"
+                alt="Macro photographie d'une puce en silicium sombre illustrant le laboratoire R&D d'inférence locale"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                style="view-transition-name: photo-lab-silicon;"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption class="mt-3 font-mono text-xs text-ink-muted">
+              Lab R&amp;D — Inférence locale &amp; sobriété matérielle
+            </figcaption>
+          </figure>
         </div>
 
         <div class="reveal-up lg:col-span-7 lg:col-start-6" style="--reveal-delay: 100ms">
