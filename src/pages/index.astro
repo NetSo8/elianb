@@ -66,26 +66,26 @@ const timeline = [
   description="Elian Bourdil, développeur logiciel indépendant à Perpignan (66). Création d'outils métier sur-mesure, intégration IA fiable (harnais IA) et formation IA pratique pour PME en France."
   ogImage="/images/service-dev.webp"
 >
-  <!-- HERO — SPLIT-SCREEN 55/45 ORIENTÉ CONVERSION (LECTURE PURE À GAUCHE / 3D ISOLÉE À DROITE) -->
-  <section class="flex min-h-[calc(100svh-4rem)] items-center py-16 sm:py-24">
+  <!-- HERO — SPLIT-SCREEN SANS BORDURE (LECTURE PURE À GAUCHE / 3D TRANSPARENTE À DROITE) -->
+  <section class="flex min-h-[calc(100svh-4rem)] items-center py-20 sm:py-28">
     <div class="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-20">
         <div class="lg:col-span-7">
-          <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-display text-ink">
+          <h1 class="font-display text-[clamp(3rem,6vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
             Logiciels métier sur-mesure &amp; IA fiable pour PME.
           </h1>
 
-          <p class="mt-7 max-w-[54ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+          <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
             J'aide les entreprises à Perpignan et partout en France à remplacer leurs tableurs fragiles, automatiser leurs workflows IA et former leurs équipes — en direct, sans\u00A0intermédiaire.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-5">
+          <div class="mt-10 flex flex-wrap items-center gap-6">
             <a
               href="/contact"
-              class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+              class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
             >
               <span>Réserver un audit gratuit (30 min)</span>
-              <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+              <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
             <a
               href="#services"
@@ -95,7 +95,7 @@ const timeline = [
             </a>
           </div>
 
-          <p class="mt-10 border-t border-line pt-6 font-mono text-xs text-ink-muted">
+          <p class="mt-12 font-mono text-xs text-ink-muted">
             V1 en 3–6 semaines · Code 100 % propriétaire · Réponse &lt; 24h
           </p>
         </div>
@@ -107,77 +107,82 @@ const timeline = [
     </div>
   </section>
 
-  <!-- BLOC 1 — PREUVE PAR L'ARTEFACT (SCHÉMA INTERACTIF DE PIPELINE HARNAIS IA) -->
-  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <!-- BLOC 1 — PREUVE PAR L'ARTEFACT (LIGNE DE FLUX SANS BORDURE) -->
+  <section class="py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="reveal-up max-w-2xl">
-        <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl lg:text-[2.75rem]">
+      <div class="reveal-up max-w-3xl">
+        <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
           Comment un harnais IA transforme vos dossiers en actions fiables.
         </h2>
-        <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+        <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
           Cliquez ou survolez chaque étape pour inspecter l'architecture qui encadre vos données entre vos outils existants et le modèle IA.
         </p>
       </div>
 
-      <div class="mt-14">
+      <div class="mt-20">
         <HarnessPipeline />
       </div>
     </div>
   </section>
 
-  <!-- INTERLUDE 3D #1 — SURFACE D'ONDES TOPOGRAPHIQUE -->
+  <!-- INTERLUDE 3D #1 — SURFACE D'ONDES TOPOGRAPHIQUE (100 % TRANSPARENT) -->
   <WaveInterlude3D />
 
-  <!-- BLOC 2 — LES 3 SERVICES (SEULE SECTION UTILISANT 01 / 02 / 03 /) -->
-  <section id="services" class="scroll-mt-20 py-28 sm:py-36 lg:py-44">
+  <!-- BLOC 2 — LES 3 SERVICES (ÉDITORIAL ALTERNÉ SANS BORDURE) -->
+  <section id="services" class="scroll-mt-20 py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="reveal-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <h2 class="max-w-xl font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl lg:text-[2.75rem]">
+      <div class="reveal-up flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <h2 class="max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
           Trois interventions ciblées, chiffrées au forfait.
         </h2>
-        <p class="max-w-[42ch] text-base leading-relaxed text-ink-secondary">
+        <p class="max-w-[40ch] text-lg leading-relaxed text-ink-secondary">
           Chaque mission vise un gain de temps mesurable pour vos équipes, sans abonnement logiciel caché.
         </p>
       </div>
 
-      <div class="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
+      <div class="mt-24 space-y-24 lg:space-y-32">
         {
-          services.map((service) => (
+          services.map((service, idx) => (
             <a
               href={service.href}
-              class="overdrive-card reveal-up group flex flex-col justify-between rounded-lg border border-line/70 bg-surface/60 p-6 transition-colors hover:bg-surface"
+              class="reveal-up group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
             >
-              <div>
+              <div
+                class:list={[
+                  'aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface lg:col-span-6',
+                  idx % 2 === 1 ? 'lg:order-2' : '',
+                ]}
+              >
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  style={`view-transition-name: ${service.transitionName};`}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:scale-105"
+                />
+              </div>
+
+              <div class:list={['lg:col-span-6', idx % 2 === 1 ? 'lg:order-1' : '']}>
                 <div class="flex items-center justify-between font-mono text-xs text-ink-muted">
                   <span>{service.index}</span>
-                  <span class="kinetic-arrow text-sm" aria-hidden="true">→</span>
+                  <span class="kinetic-arrow text-base" aria-hidden="true">→</span>
                 </div>
 
-                <div class="mt-5 aspect-[16/10] w-full overflow-hidden rounded-md bg-surface">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width="1376"
-                    height="768"
-                    loading="lazy"
-                    decoding="async"
-                    style={`view-transition-name: ${service.transitionName};`}
-                    class="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <h3 class="mt-6 font-display text-xl font-semibold tracking-display text-ink transition-colors duration-200 group-hover:text-cta-text">
+                <h3 class="mt-5 font-display text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
                   {service.title}
                 </h3>
 
-                <p class="mt-3 max-w-[42ch] text-sm leading-relaxed text-ink-secondary">
+                <p class="mt-5 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
                   {service.description}
                 </p>
-              </div>
 
-              <p class="mt-6 font-mono text-xs text-ink-muted">
-                {service.cadence}
-              </p>
+                <p class="mt-6 font-mono text-xs text-ink-muted">
+                  {service.cadence}
+                </p>
+              </div>
             </a>
           ))
         }
@@ -185,11 +190,11 @@ const timeline = [
     </div>
   </section>
 
-  <!-- BLOC 3 — MÉTHODE EN TIMELINE HORIZONTALE -->
-  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <!-- BLOC 3 — MÉTHODE EN TIMELINE HORIZONTALE (FOND TONAL DOUX, ZÉRO BORDURE) -->
+  <section class="bg-surface py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="reveal-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <h2 class="max-w-xl font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+      <div class="reveal-up flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <h2 class="max-w-2xl font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
           Du premier appel à la mise en production.
         </h2>
         <a href="/a-propos" class="kinetic-link text-sm font-medium text-ink">
@@ -198,27 +203,26 @@ const timeline = [
         </a>
       </div>
 
-      <ol class="relative mt-16 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
-        <!-- Ligne horizontale continue sur desktop -->
+      <ol class="relative mt-20 grid grid-cols-1 gap-14 md:grid-cols-3 md:gap-12">
         <div
-          class="pointer-events-none absolute top-3.5 right-0 left-0 hidden h-px bg-line md:block"
+          class="pointer-events-none absolute top-3.5 right-0 left-0 hidden h-px bg-line/70 md:block"
           aria-hidden="true"
         ></div>
 
         {
           timeline.map((step) => (
-            <li class="relative pt-1 md:pt-10">
+            <li class="reveal-up relative pt-1 md:pt-12">
               <span
-                class="hidden h-2 w-2 rounded-full bg-cta md:absolute md:top-2.5 md:left-0 md:block"
+                class="hidden h-2.5 w-2.5 rounded-full bg-cta md:absolute md:top-2.5 md:left-0 md:block"
                 aria-hidden="true"
               ></span>
               <p class="font-mono text-xs font-medium text-cta-text">
                 {step.phase}
               </p>
-              <h3 class="mt-3 font-display text-lg font-semibold tracking-display text-ink">
+              <h3 class="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
                 {step.title}
               </h3>
-              <p class="mt-3 max-w-[38ch] text-sm leading-relaxed text-ink-secondary">
+              <p class="mt-3 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
                 {step.body}
               </p>
             </li>
@@ -228,18 +232,18 @@ const timeline = [
     </div>
   </section>
 
-  <!-- INTERLUDE 3D #2 — SCULPTURE GÉOMÉTRIQUE MODULAIRE -->
+  <!-- INTERLUDE 3D #2 — SCULPTURE GÉOMÉTRIQUE MODULAIRE (100 % TRANSPARENT) -->
   <SculptureInterlude3D />
 
-  <!-- BLOC 4 — LAB R&D (INSTRUMENTATION) -->
-  <section class="py-28 sm:py-36 lg:py-44">
+  <!-- BLOC 4 — LAB R&D & SIMULATEUR 3 ANS (SANS BORDURE) -->
+  <section class="py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="reveal-up flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div class="max-w-xl">
-          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+      <div class="reveal-up flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
             Mesurer le coût réel avant de choisir sa technologie.
           </h2>
-          <p class="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+          <p class="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
             En coulisses, mon Lab R&amp;D teste l'inférence locale et la sobriété logicielle pour recommander l'architecture la plus rentable sur 3 ans.
           </p>
         </div>
@@ -249,10 +253,10 @@ const timeline = [
         </a>
       </div>
 
-      <div class="mt-14 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="mt-20 grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
         <a
           href="/lab"
-          class="group block overflow-hidden rounded-lg bg-surface lg:col-span-6"
+          class="group block overflow-hidden rounded-2xl bg-surface lg:col-span-6"
           aria-label="Explorer le Lab R&D d'Elian Bourdil"
         >
           <img
@@ -263,7 +267,7 @@ const timeline = [
             loading="lazy"
             decoding="async"
             style="view-transition-name: photo-lab-silicon;"
-            class="h-full min-h-[240px] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:scale-[1.03]"
+            class="h-full min-h-[260px] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:scale-105"
           />
         </a>
 
@@ -274,32 +278,32 @@ const timeline = [
     </div>
   </section>
 
-  <!-- BANDEAU DE CONVERSION FINAL -->
-  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <!-- BANDEAU DE CONVERSION FINAL (OUVERT, ZÉRO BORDURE) -->
+  <section class="py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <h2 class="font-display text-3xl font-bold leading-[1.08] tracking-display text-ink sm:text-4xl lg:text-5xl">
+          <h2 class="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
             Un outil à bâtir, un workflow IA à sécuriser ou une équipe à former ?
           </h2>
-          <p class="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+          <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
             30 minutes d'échange direct avec Elian Bourdil pour chiffrer votre gain de temps. Réponse écrite sous 24h ouvrées.
           </p>
         </div>
 
-        <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
+        <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
           <a
             href="/contact"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Discuter de votre projet (30 min offertes)</span>
-            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
           <button
             type="button"
             id="home-copy-email"
             data-email="contact@elianb.dev"
-            class="btn-tactile inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-line bg-canvas px-4 py-3 font-mono text-xs font-medium text-ink hover:bg-surface hover:text-cta-text"
+            class="btn-tactile inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-surface px-5 py-3.5 font-mono text-xs font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
           >
             <span id="home-copy-label">contact@elianb.dev</span>
           </button>

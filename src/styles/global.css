@@ -3,12 +3,12 @@
 :root,
 [data-theme="light"] {
   --bg-canvas: #FAF9F6;
-  --bg-surface: #F2F0EB;
-  --bg-surface-hover: #EAE7DF;
+  --bg-surface: #F4F3EF;
+  --bg-surface-hover: #ECEAE3;
   --text-primary: #171614;
-  --text-secondary: #524F48;
-  --text-muted: #69655C;
-  --border-subtle: #DBD7CD;
+  --text-secondary: #5C5A54;
+  --text-muted: #76736B;
+  --border-subtle: #E5E2D9;
   --cta: #225BFF;
   --cta-hover: #1A49DB;
   --cta-text: #1A49DB;
@@ -20,12 +20,12 @@
 
 [data-theme="dark"] {
   --bg-canvas: #0D0C0A;
-  --bg-surface: #161512;
-  --bg-surface-hover: #1E1C18;
+  --bg-surface: #141311;
+  --bg-surface-hover: #1C1A17;
   --text-primary: #F5F3EE;
-  --text-secondary: #B2AEA4;
-  --text-muted: #8C877E;
-  --border-subtle: #2E2B25;
+  --text-secondary: #A19E95;
+  --text-muted: #848077;
+  --border-subtle: #262420;
   --cta: #1E4ED8;
   --cta-hover: #225BFF;
   --cta-text: #668FFF;
@@ -48,7 +48,7 @@
   --color-cta-text: var(--cta-text);
   --color-cta-ink: var(--cta-ink);
 
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -153,10 +153,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .reveal-up {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 20px, 0);
     transition:
-      opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .reveal-up.is-revealed {
