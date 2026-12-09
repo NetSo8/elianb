@@ -27,8 +27,8 @@ const isActive = (href: string) =>
   pathname === href || pathname === `${href}/`;
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/92 backdrop-blur-md">
-  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-10">
+<header class="sticky top-0 z-40 border-b border-line/60 bg-canvas/90 backdrop-blur-sm">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 sm:h-16 sm:px-10 lg:px-12">
     <!-- Marque à gauche, ultra-épurée -->
     <a
       href="/"
@@ -49,8 +49,8 @@ const isActive = (href: string) =>
             aria-expanded="false"
             aria-controls="desktop-services-panel"
             class:list={[
-              'inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-medium transition-colors',
-              isServicesActive ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+              'inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-normal transition-colors',
+              isServicesActive ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
             ]}
           >
             <span>Services</span>
@@ -104,8 +104,8 @@ const isActive = (href: string) =>
         <a
           href="/lab"
           class:list={[
-            'text-sm font-medium transition-colors',
-            isActive('/lab') ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+            'text-sm font-normal transition-colors',
+            isActive('/lab') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
           Lab
@@ -114,22 +114,31 @@ const isActive = (href: string) =>
         <a
           href="/a-propos"
           class:list={[
-            'text-sm font-medium transition-colors',
-            isActive('/a-propos') ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+            'text-sm font-normal transition-colors',
+            isActive('/a-propos') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
           À propos
         </a>
+
+        <a
+          href="/contact"
+          class:list={[
+            'text-sm font-normal transition-colors',
+            isActive('/contact') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+          ]}
+        >
+          Contact
+        </a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <!-- Toggle Light / Dark -->
-        <button
-          type="button"
-          class="theme-toggle-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-hover hover:text-cta-text"
-          aria-label="Basculer entre le thème clair et le thème sombre"
-          title="Changer de thème"
-        >
+      <!-- Toggle Light / Dark discret -->
+      <button
+        type="button"
+        class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-cta-text"
+        aria-label="Basculer entre le thème clair et le thème sombre"
+        title="Changer de thème"
+      >
           <svg
             viewBox="0 0 20 20"
             class="theme-icon-sun hidden h-4 w-4"
@@ -158,22 +167,21 @@ const isActive = (href: string) =>
               stroke-linejoin="round"
             />
           </svg>
-        </button>
-
-        <a
-          href="/contact"
-          class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-4 py-2 text-sm font-medium text-cta-ink hover:bg-cta-hover"
-        >
-          Contact
-        </a>
-      </div>
+      </button>
     </div>
 
-    <!-- Navigation mobile (cibles tactiles >= 44px) -->
-    <div class="flex items-center gap-2.5 md:hidden">
+    <!-- Navigation mobile (discrète, cibles tactiles >= 44px) -->
+    <div class="flex items-center gap-1 md:hidden">
+      <a
+        href="/contact"
+        class="inline-flex min-h-11 items-center px-3 text-sm text-ink-muted transition-colors hover:text-cta-text"
+      >
+        Contact
+      </a>
+
       <button
         type="button"
-        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:text-cta-text"
+        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-cta-text"
         aria-label="Basculer entre le thème clair et le thème sombre"
       >
         <svg
@@ -206,17 +214,10 @@ const isActive = (href: string) =>
         </svg>
       </button>
 
-      <a
-        href="/contact"
-        class="inline-flex min-h-11 items-center justify-center rounded-md bg-cta px-4 py-2 text-xs font-semibold text-cta-ink"
-      >
-        Contact
-      </a>
-
       <details id="mobile-nav-details" class="group relative">
         <summary
           aria-label="Ouvrir le menu de navigation"
-          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-line bg-surface text-ink [&::-webkit-details-marker]:hidden"
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md text-ink-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden"
         >
           <svg viewBox="0 0 18 18" class="h-4 w-4 group-open:hidden" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke-linecap="round" />
