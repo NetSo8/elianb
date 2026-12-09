@@ -219,6 +219,48 @@ const extraSchemas = extraJsonLd
           revealEls.forEach((el) => revealObserver.observe(el));
         }
       }
+
+      // Parallaxe fluide sur les visuels plein cadre (.parallax-media)
+      const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('.parallax-media'));
+      if (parallaxEls.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const activeParallax = new Set<HTMLElement>();
+        const pObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const el = entry.target as HTMLElement;
+              if (entry.isIntersecting) {
+                el.classList.add('is-in-view');
+                activeParallax.add(el);
+              } else {
+                activeParallax.delete(el);
+              }
+            });
+          },
+          { threshold: 0.01 }
+        );
+        parallaxEls.forEach((el) => pObserver.observe(el));
+
+        let pRaf = 0;
+        const updateParallax = () => {
+          pRaf = 0;
+          const vh = window.innerHeight || 1;
+          activeParallax.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+            const py = Math.max(-36, Math.min(36, progress * -44));
+            el.style.setProperty('--py', `${py.toFixed(1)}px`);
+          });
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (activeParallax.size > 0 && !pRaf) {
+              pRaf = requestAnimationFrame(updateParallax);
+            }
+          },
+          { passive: true }
+        );
+      }
     </script>
   </body>
 </html>
