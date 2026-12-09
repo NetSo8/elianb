@@ -1,0 +1,281 @@
+---
+// Bandeau 3D réactif Full-Bleed (100vw × 32vh) pour la page Contact
+// - Maillage wireframe très serré façon burn.dev (120 × 40)
+// - Calme au repos, ondule doucement à la souris, et émet une onde concentrique #225BFF
+//   sur l'événement CustomEvent 'elianb-contact-pulse' (clic email ou changement d'intention)
+// - Strictement conforme elianb-procedural-3d (dpr <= 2, pause hors viewport, zéro alloc, fallback SVG mobile)
+---
+
+<div
+  id="contact-mesh-root"
+  class="relative h-[32vh] min-h-[200px] w-full overflow-hidden bg-transparent select-none"
+  aria-hidden="true"
+>
+  <div id="contact-mesh-mount" class="tensor-seamless-mask absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="contact-mesh-fallback" class="flex h-full w-full items-center justify-center px-6">
+    <svg viewBox="0 0 900 180" class="h-full w-full max-w-5xl" fill="none">
+      <g stroke="var(--text-primary)" stroke-opacity="0.14" stroke-width="0.9">
+        <path d="M0 65 Q 225 35 450 75 T 900 65" />
+        <path d="M0 95 Q 225 65 450 105 T 900 95" />
+        <path d="M0 125 Q 225 95 450 135 T 900 125" />
+      </g>
+      <path d="M0 95 Q 225 65 450 105 T 900 95" stroke="var(--cta)" stroke-opacity="0.6" stroke-width="1.2" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initContactMesh() {
+    const root = document.getElementById('contact-mesh-root');
+    const mount = document.getElementById('contact-mesh-mount');
+    const fallback = document.getElementById('contact-mesh-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || window.innerWidth;
+    const height = root.clientHeight || 260;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 3.1, 9.6);
+    camera.lookAt(0, -0.2, 0);
+
+    const geometry = new THREE.PlaneGeometry(24, 10, 120, 40);
+    geometry.rotateX(-Math.PI * 0.5);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uHover: { value: 0 },
+      uPulseAge: { value: 10.0 },
+      uLineColor: { value: new THREE.Color('#171614') },
+      uAccentColor: { value: new THREE.Color('#225BFF') },
+      uBaseOpacity: { value: 0.14 },
+    };
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      uniforms.uLineColor.value.set(isDark ? '#F5F3EE' : '#171614');
+      uniforms.uAccentColor.value.set(
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+      );
+      uniforms.uBaseOpacity.value = isDark ? 0.18 : 0.14;
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      wireframe: true,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uHover;
+        uniform float uPulseAge;
+        varying float vHighlight;
+        varying float vFade;
+
+        void main() {
+          vec3 pos = position;
+          float t = uTime * 0.45;
+
+          float ambient = sin(pos.x * 0.38 + t) * cos(pos.z * 0.55 - t * 0.6) * 0.36;
+
+          vec2 mouseWorld = vec2(uMouse.x * 8.0, uMouse.y * 3.0);
+          float mDist = length(pos.xz - mouseWorld);
+          float mouseWave = exp(-mDist * mDist * 0.14) * 0.65 * uHover;
+
+          // Onde concentrique #225BFF déclenchée par clic email / intention
+          float r = length(pos.xz);
+          float pulseWave = 0.0;
+          float pulseGlow = 0.0;
+          if (uPulseAge < 2.6) {
+            float front = uPulseAge * 5.8;
+            float diff = r - front;
+            float env = exp(-diff * diff * 0.55) * (1.0 - uPulseAge / 2.6);
+            pulseWave = env * 0.95;
+            pulseGlow = env;
+          }
+
+          pos.y = ambient + mouseWave + pulseWave;
+
+          vHighlight = clamp(pulseGlow * 1.15 + exp(-mDist * mDist * 0.16) * uHover * 0.75 + smoothstep(0.24, 0.75, pos.y) * 0.35, 0.0, 1.0);
+          float distX = smoothstep(12.0, 6.0, abs(pos.x));
+          float distZ = smoothstep(5.0, 2.2, abs(pos.z));
+          vFade = distX * distZ;
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uLineColor;
+        uniform vec3 uAccentColor;
+        uniform float uBaseOpacity;
+        varying float vHighlight;
+        varying float vFade;
+
+        void main() {
+          vec3 col = mix(uLineColor, uAccentColor, vHighlight);
+          float alpha = mix(uBaseOpacity, 0.85, vHighlight) * vFade;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    let targetMx = 0;
+    let targetMy = 0;
+    let isHovering = false;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      isHovering = true;
+    };
+    const onPointerLeave = () => {
+      isHovering = false;
+    };
+    const onPulse = () => {
+      uniforms.uPulseAge.value = 0.0;
+    };
+
+    root.addEventListener('pointermove', onPointerMove, { passive: true });
+    root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    window.addEventListener('elianb-contact-pulse', onPulse);
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = false;
+    let isInViewport = false;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      uniforms.uTime.value += dt;
+      if (uniforms.uPulseAge.value < 3.0) uniforms.uPulseAge.value += dt;
+
+      const lerp = Math.min(1, dt * 5.0);
+      uniforms.uMouse.value.x += (targetMx - uniforms.uMouse.value.x) * lerp;
+      uniforms.uMouse.value.y += (targetMy - uniforms.uMouse.value.y) * lerp;
+      uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * lerp;
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('elianb-contact-pulse', onPulse);
+      root.removeEventListener('pointermove', onPointerMove);
+      root.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initContactMesh();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initContactMesh();
+  });
+</script>

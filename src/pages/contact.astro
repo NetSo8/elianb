@@ -1,271 +1,325 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactMeshCanvas from '../components/ContactMeshCanvas.astro';
+
+const intents = [
+  {
+    id: 'dev',
+    label: 'Développement sur-mesure',
+    subject: '[elianb.dev] Projet logiciel sur-mesure',
+    template:
+      "Bonjour Elian,\nNous souhaitons remplacer un tableur / outil interne par une application sur-mesure pour notre équipe de [X] personnes.\nSeriez-vous disponible cette semaine pour un échange de 30 minutes ?",
+  },
+  {
+    id: 'ia',
+    label: 'Intégration & Harnais IA',
+    subject: '[elianb.dev] Intégration IA & Harnais métier',
+    template:
+      "Bonjour Elian,\nNous aimerions automatiser le traitement de nos [devis / emails / PDF] avec un workflow IA fiable et confidentiel.\nPouvons-nous faire un point de 30 minutes pour évaluer la faisabilité ?",
+  },
+  {
+    id: 'formation',
+    label: 'Formation IA',
+    subject: '[elianb.dev] Formation IA en entreprise',
+    template:
+      "Bonjour Elian,\nNous souhaitons organiser une formation IA pratique pour une équipe de [X] collaborateurs à [Perpignan / visio].\nQuels sont vos prochains créneaux et formats disponibles ?",
+  },
+  {
+    id: 'echange',
+    label: 'Premier échange',
+    subject: '[elianb.dev] Premier échange projet',
+    template:
+      "Bonjour Elian,\nNous réfléchissons à moderniser nos outils internes et souhaiterions votre avis technique neutre.\nAuriez-vous 30 minutes cette semaine pour en discuter ?",
+  },
+];
+
+const nextSteps = [
+  {
+    title: "Vous m'écrivez 3 à 5 lignes sur votre contexte",
+    body: "Pas besoin de cahier des charges formel : décrivez simplement la tâche qui ralentit votre équipe ou l'outil que vous aimeriez faire évoluer.",
+  },
+  {
+    title: 'Réponse personnelle sous 24h ouvrées & appel offert (30 min)',
+    body: "Je lis et réponds personnellement à chaque message pour vous proposer un créneau d'échange en direct à Perpignan ou en visioconférence.",
+  },
+  {
+    title: 'Périmètre clair et devis forfaitaire sous 48h',
+    body: "Si le projet est pertinent et rentable pour votre PME, vous recevez une proposition écrite avec budget ferme, livrables et calendrier.",
+  },
+];
 ---
 
 <Layout
   title="Contact & Devis — Elian Bourdil, Développeur logiciel & Consultant IA à Perpignan (66) | ELIAN B."
   description="Contactez Elian Bourdil à Perpignan (66) pour un projet de logiciel sur-mesure, une intégration IA en PME ou une formation IA entreprise. Réponse écrite sous 24h ouvrées."
 >
-  <section class="py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="max-w-3xl">
-        <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-          Discutons simplement de votre besoin.
-        </h1>
-        <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
-          Pas de centre d'appels ni de formulaire interminable : votre message arrive directement dans ma boîte. Je vous réponds personnellement par écrit <strong class="font-semibold text-ink">sous 24h ouvrées</strong>.
-        </p>
+  <!-- 1. HERO CONTACT + EMAIL MONUMENTAL (ZÉRO FORMULAIRE) -->
+  <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <!-- Bandeau télémétrie discret -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-ink-muted">
+        <span>PERPIGNAN, FR · 42.6986° N, 2.8956° E</span>
+        <span class="tabular-nums">HEURE LOCALE · <span id="perpignan-clock">--:--</span></span>
+        <span class="inline-flex items-center gap-2 text-ink-secondary">
+          <span class="h-1.5 w-1.5 rounded-full bg-cta" aria-hidden="true"></span>
+          Réponse écrite &lt; 24h ouvrées
+        </span>
       </div>
 
-      <div class="mt-20 grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
-        <!-- FORMULAIRE ÉPURÉ SANS BORDURE -->
-        <div class="rounded-3xl bg-surface p-8 sm:p-10 lg:col-span-7">
-          <h2 class="font-display text-xl font-semibold tracking-display text-ink">
-            Envoyer un message rapide
+      <!-- Grand titre éditorial -->
+      <h1 class="mt-10 max-w-4xl font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
+        Un projet à cadrer, simplement.
+      </h1>
+
+      <!-- Sélecteur d'intention (4 boutons texte épurés, zéro input) -->
+      <div class="mt-12" role="group" aria-label="Sujet de votre prise de contact">
+        <p class="font-mono text-xs text-ink-muted">Choisir un sujet pour pré-remplir votre email</p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+          {
+            intents.map((item, idx) => (
+              <button
+                type="button"
+                data-intent-id={item.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'intent-btn relative cursor-pointer py-2 text-sm font-medium transition-colors duration-200',
+                  idx === 0
+                    ? 'text-cta-text underline decoration-cta-text decoration-2 underline-offset-8'
+                    : 'text-ink-secondary hover:text-ink',
+                ]}
+              >
+                {item.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Email monumental interactif -->
+      <div class="mt-14 sm:mt-16">
+        <button
+          type="button"
+          id="monumental-email-btn"
+          data-email="contact@elianb.dev"
+          class="group block max-w-full cursor-pointer text-left font-display text-[clamp(1.85rem,6.6vw,6.25rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink transition-colors duration-300 hover:text-cta-text"
+          aria-label="Copier l'adresse email contact@elianb.dev"
+        >
+          <span id="monumental-email-text" class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            contact@elianb.dev
+          </span>
+        </button>
+
+        <p
+          id="email-copy-status"
+          role="status"
+          aria-live="polite"
+          class="mt-4 min-h-[1.25rem] font-mono text-xs text-cta-text"
+        ></p>
+
+        <!-- Actions secondaires minimalistes -->
+        <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            id="contact-mailto-link"
+            href={`mailto:contact@elianb.dev?subject=${encodeURIComponent(intents[0].subject)}&body=${encodeURIComponent(intents[0].template)}`}
+            class="btn-tactile inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-6 py-3 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          >
+            <span>Ouvrir ma messagerie</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            type="button"
+            id="copy-template-btn"
+            class="btn-tactile inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+          >
+            <span id="copy-template-label">Copier une trame de message (3 lignes)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BANDEAU 3D RÉACTIF FULL-BLEED (100vw × 32vh, ZÉRO TEXTE) -->
+  <ContactMeshCanvas />
+
+  <!-- 3. SUITE DE L'ÉCHANGE & ANCRAGE LOCAL (GRILLE ASYMÉTRIQUE 5 / 7, ZÉRO BOÎTE ENCADRÉE) -->
+  <section class="py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <!-- Gauche (5 col.) : Ancrage local & liens directs -->
+        <div class="reveal-up lg:col-span-5">
+          <p class="font-mono text-xs text-ink-muted">Ancrage local &amp; distanciel</p>
+          <h2 class="mt-4 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Perpignan, Pyrénées-Orientales (66) &amp; France entière.
           </h2>
-          <p class="mt-2 max-w-[52ch] text-sm text-ink-secondary">
-            Décrivez votre contexte en quelques lignes, même si tout n'est pas encore défini techniquement.
+          <p class="mt-5 max-w-[44ch] text-lg leading-relaxed text-ink-secondary">
+            Rencontres sur site possibles à Perpignan, Rivesaltes, dans tout le département 66 et l'Occitanie. Suivi complet en visioconférence partout en France.
           </p>
 
-          <form id="contact-form" class="mt-8 space-y-6">
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div>
-                <label for="contact-name" class="block text-xs font-semibold text-ink">
-                  Nom &amp; Entreprise *
-                </label>
-                <input
-                  type="text"
-                  id="contact-name"
-                  name="name"
-                  required
-                  autocomplete="name"
-                  placeholder="Jean Dupont — Entreprise SAS"
-                  class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
-                />
-              </div>
-
-              <div>
-                <label for="contact-email" class="block text-xs font-semibold text-ink">
-                  Votre email professionnel *
-                </label>
-                <input
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  required
-                  autocomplete="email"
-                  placeholder="jean@entreprise.fr"
-                  class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="contact-topic" class="block text-xs font-semibold text-ink">
-                Type de besoin *
-              </label>
-              <select
-                id="contact-topic"
-                name="topic"
-                class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink focus:border-cta"
-              >
-                <option value="Développement logiciel / Outil sur-mesure">
-                  Développement logiciel / Outil métier sur-mesure
-                </option>
-                <option value="Intégration IA & Automatisation">
-                  Intégration IA &amp; Harnais d'automatisation
-                </option>
-                <option value="Formation IA en entreprise">
-                  Formation IA en entreprise (66 ou Visio)
-                </option>
-                <option value="Autre question / Premier échange">
-                  Autre question / Premier échange conseil
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label for="contact-message" class="block text-xs font-semibold text-ink">
-                Votre message *
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="5"
-                required
-                placeholder="Bonjour Elian, nous souhaiterions automatiser / créer un outil / former notre équipe de..."
-                class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
-              ></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <button
-                type="submit"
-                class="btn-tactile inline-flex cursor-pointer items-center justify-center rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
-              >
-                Préparer mon message →
-              </button>
-              <span class="font-mono text-xs text-ink-muted">
-                Ouvre votre messagerie pré-remplie · Réponse &lt; 24h
-              </span>
-            </div>
-
-            <div
-              id="contact-feedback"
-              role="status"
-              class="hidden space-y-3 rounded-2xl bg-canvas p-5 text-xs leading-relaxed text-ink"
+          <div class="mt-8 flex items-center gap-8 font-mono text-xs">
+            <a
+              href="https://www.linkedin.com/in/elian-bourdil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kinetic-link font-medium text-ink"
             >
-              <p id="contact-feedback-text"></p>
-              <button
-                type="button"
-                id="copy-full-message-btn"
-                class="btn-tactile inline-flex min-h-10 cursor-pointer items-center rounded-full bg-surface px-4 py-2 font-mono text-xs font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
-              >
-                Copier le message complet
-              </button>
-            </div>
-          </form>
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/elianb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kinetic-link font-medium text-ink"
+            >
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
 
-        <!-- COORDONNÉES DIRECTES & ZONE D'INTERVENTION -->
-        <aside class="space-y-12 lg:col-span-5">
-          <div>
-            <p class="text-xs font-medium text-ink-muted">
-              Email direct
-            </p>
-            <a
-              href="mailto:contact@elianb.dev"
-              class="mt-3 block font-display text-2xl font-bold text-ink transition-colors hover:text-cta-text sm:text-3xl"
-            >
-              contact@elianb.dev
-            </a>
-            <div class="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                id="copy-email-btn"
-                data-email="contact@elianb.dev"
-                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-surface px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
-              >
-                <span id="copy-email-label">Copier l'adresse email</span>
-              </button>
-              <a
-                href="mailto:contact@elianb.dev"
-                class="inline-flex min-h-11 items-center rounded-full px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:text-cta-text"
-              >
-                Ouvrir ma messagerie ↗
-              </a>
-            </div>
-
-            <p class="mt-6 font-mono text-xs text-ink-muted">
-              Délai de réponse · <span class="tabular-nums text-ink">&lt; 24h ouvrées</span>
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs font-medium text-ink-muted">
-              Zone d'intervention
-            </p>
-            <h2 class="mt-2.5 font-display text-xl font-semibold text-ink">
-              Perpignan, Pyrénées-Orientales (66) &amp; France entière
-            </h2>
-            <p class="mt-3 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
-              Rencontres sur site possibles à Perpignan, Rivesaltes, dans tout le département 66 et l'Occitanie. Suivi complet en visioconférence partout en France.
-            </p>
-
-            <div class="mt-6 flex items-center gap-6 font-mono text-xs">
-              <a
-                href="https://www.linkedin.com/in/elian-bourdil"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-medium text-ink transition-colors hover:text-cta-text"
-              >
-                LinkedIn ↗
-              </a>
-              <a
-                href="https://github.com/elianb"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-medium text-ink transition-colors hover:text-cta-text"
-              >
-                GitHub ↗
-              </a>
-            </div>
-          </div>
-        </aside>
+        <!-- Droite (7 col.) : Ce qui se passe après votre message -->
+        <div class="reveal-up lg:col-span-7" style="--reveal-delay: 100ms">
+          <p class="font-mono text-xs text-ink-muted">Ce qui se passe après votre message</p>
+          <ol class="mt-8 space-y-12">
+            {
+              nextSteps.map((step) => (
+                <li>
+                  <h3 class="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p class="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-secondary">
+                    {step.body}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<script>
+<script define:vars={{ intents }}>
+  // Horloge locale Perpignan (Europe/Paris), mise à jour chaque minute
+  const clockEl = document.getElementById('perpignan-clock');
+  const updateClock = () => {
+    if (!clockEl) return;
+    try {
+      const now = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date());
+      clockEl.textContent = now;
+    } catch {
+      clockEl.textContent = 'CET';
+    }
+  };
+  updateClock();
+  const clockInterval = window.setInterval(updateClock, 60000);
+  window.addEventListener('pagehide', () => window.clearInterval(clockInterval), { once: true });
+
+  // Gestion des intentions & mise à jour dynamique du mailto + trame
+  const intentBtns = Array.from(document.querySelectorAll('.intent-btn'));
+  const mailtoLink = document.getElementById('contact-mailto-link');
+  const copyTemplateBtn = document.getElementById('copy-template-btn');
+  const copyTemplateLabel = document.getElementById('copy-template-label');
+  const emailBtn = document.getElementById('monumental-email-btn');
+  const emailText = document.getElementById('monumental-email-text');
+  const copyStatus = document.getElementById('email-copy-status');
+
+  let activeIntent = intents[0];
+
+  const triggerMeshPulse = () => {
+    window.dispatchEvent(new CustomEvent('elianb-contact-pulse'));
+  };
+
+  const selectIntent = (id, pulse = true) => {
+    const found = intents.find((i) => i.id === id) || intents[0];
+    activeIntent = found;
+
+    intentBtns.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-intent-id') === found.id;
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.classList.toggle('text-cta-text', isSelected);
+      btn.classList.toggle('underline', isSelected);
+      btn.classList.toggle('decoration-cta-text', isSelected);
+      btn.classList.toggle('decoration-2', isSelected);
+      btn.classList.toggle('underline-offset-8', isSelected);
+      btn.classList.toggle('text-ink-secondary', !isSelected);
+    });
+
+    if (mailtoLink) {
+      const href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(found.subject)}&body=${encodeURIComponent(found.template)}`;
+      mailtoLink.setAttribute('href', href);
+    }
+
+    if (pulse) triggerMeshPulse();
+  };
+
+  // Pré-sélection via ?sujet=dev|ia|formation
   const params = new URLSearchParams(window.location.search);
   const sujet = params.get('sujet');
-  const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement | null;
-
-  if (topicSelect && sujet) {
-    if (sujet === 'dev') topicSelect.selectedIndex = 0;
-    else if (sujet === 'ia') topicSelect.selectedIndex = 1;
-    else if (sujet === 'formation') topicSelect.selectedIndex = 2;
+  if (sujet && intents.some((i) => i.id === sujet)) {
+    selectIntent(sujet, false);
   }
 
-  const copyBtn = document.getElementById('copy-email-btn');
-  const copyLabel = document.getElementById('copy-email-label');
+  intentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-intent-id');
+      if (id) selectIntent(id, true);
+    });
+  });
 
-  if (copyBtn && copyLabel) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
+  // Email monumental : copie + onde 3D + léger effet magnétique discret
+  if (emailBtn && copyStatus) {
+    emailBtn.addEventListener('click', async () => {
+      const email = emailBtn.getAttribute('data-email') || 'contact@elianb.dev';
+      triggerMeshPulse();
       try {
         await navigator.clipboard.writeText(email);
-        copyLabel.textContent = 'Adresse copiée ✓';
-        copyBtn.classList.add('text-cta-text');
+        copyStatus.textContent = 'Copié dans le presse-papiers ✓';
         setTimeout(() => {
-          copyLabel.textContent = "Copier l'adresse email";
-          copyBtn.classList.remove('text-cta-text');
-        }, 2200);
+          copyStatus.textContent = '';
+        }, 2600);
       } catch {
-        copyLabel.textContent = email;
+        copyStatus.textContent = email;
       }
     });
+
+    if (emailText && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      emailBtn.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = emailBtn.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+          emailText.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+      emailBtn.addEventListener(
+        'pointerleave',
+        () => {
+          emailText.style.transform = 'translate3d(0, 0, 0)';
+        },
+        { passive: true }
+      );
+    }
   }
 
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const feedback = document.getElementById('contact-feedback');
-  const feedbackText = document.getElementById('contact-feedback-text');
-  const copyFullBtn = document.getElementById('copy-full-message-btn');
-  let lastDraft = '';
-
-  if (form && feedback && feedbackText) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const name = String(data.get('name') ?? '').trim();
-      const email = String(data.get('email') ?? '').trim();
-      const topic = String(data.get('topic') ?? '').trim();
-      const message = String(data.get('message') ?? '').trim();
-
-      const plainBody = `Nom / Entreprise : ${name}\nEmail : ${email}\nBesoin : ${topic}\n\nMessage :\n${message}`;
-      lastDraft = `À : contact@elianb.dev\nObjet : [elianb.dev] ${topic} — ${name}\n\n${plainBody}`;
-
-      const subject = encodeURIComponent(`[elianb.dev] ${topic} — ${name}`);
-      const body = encodeURIComponent(plainBody);
-
-      window.location.href = `mailto:contact@elianb.dev?subject=${subject}&body=${body}`;
-
-      feedbackText.textContent =
-        "Votre logiciel de messagerie s'ouvre avec votre message pré-rempli vers contact@elianb.dev. Si rien ne s'affiche (webmail), copiez directement votre message complet ci-dessous.";
-      feedback.classList.remove('hidden');
-    });
-  }
-
-  if (copyFullBtn) {
-    copyFullBtn.addEventListener('click', async () => {
-      if (!lastDraft) return;
+  // Copier une trame de message (3 lignes)
+  if (copyTemplateBtn && copyTemplateLabel) {
+    copyTemplateBtn.addEventListener('click', async () => {
+      triggerMeshPulse();
       try {
-        await navigator.clipboard.writeText(lastDraft);
-        copyFullBtn.textContent = 'Message copié ✓';
+        await navigator.clipboard.writeText(`${activeIntent.subject}\n\n${activeIntent.template}`);
+        copyTemplateLabel.textContent = 'Trame copiée dans le presse-papiers ✓';
         setTimeout(() => {
-          copyFullBtn.textContent = 'Copier le message complet';
-        }, 2200);
+          copyTemplateLabel.textContent = 'Copier une trame de message (3 lignes)';
+        }, 2600);
       } catch {}
     });
   }
