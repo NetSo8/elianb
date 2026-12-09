@@ -57,7 +57,7 @@ Les neutres sont subtilement réchauffés (teinte `~45°`, complémentaire de `#
 
 ## 3. Typographie
 
-- **Titres & Corps (`Plus Jakarta Sans`)** :
+- **Titres & Corps (`Bricolage Grotesque (Titres) / Instrument Sans (Corps)`)** :
   - Titres (`H1`, `H2`, `H3`) en graisse `600` / `700`, `letter-spacing: -0.025em`, interlignage équilibré (`1.1` à `1.2`).
   - Corps de texte en `400` / `500`, interligne aéré (`leading-relaxed`), largeur de lecture confortable (`max-w-2xl`).
 - **Métadonnées & Index techniques (`Geist Mono`)** :

@@ -135,7 +135,7 @@ const extraSchemas = extraJsonLd
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -153,6 +153,8 @@ const extraSchemas = extraJsonLd
     }
   </head>
   <body class="flex min-h-screen flex-col bg-canvas text-ink antialiased">
+    <!-- Grain photographique subtil (2.5% opacité, zéro impact interaction) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-cta focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-cta-ink"
@@ -195,6 +197,27 @@ const extraSchemas = extraJsonLd
             { passive: true }
           );
         });
+      }
+
+      // Chorégraphie d'apparition au scroll (respect strict de prefers-reduced-motion)
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal-up');
+      if (revealEls.length > 0) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          revealEls.forEach((el) => el.classList.add('is-revealed'));
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+          );
+          revealEls.forEach((el) => revealObserver.observe(el));
+        }
       }
     </script>
   </body>

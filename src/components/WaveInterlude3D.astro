@@ -1,0 +1,278 @@
+---
+// Interlude 3D #1 — Surface d'ondes topographique / ruban de particules 3D
+// Strictement conforme elianb-procedural-3d :
+// - 100 % procédural (ShaderMaterial GLSL + Points, zéro modèle externe)
+// - Réagit à la vitesse du scroll et à la position du pointeur
+// - Crêtes illuminées en #225BFF (Light) / #668FFF (Dark)
+// - dpr <= 2, pause hors viewport (IntersectionObserver), fallback SVG < 768px / reduced-motion
+---
+
+<div
+  id="wave-interlude-root"
+  class="relative h-[220px] w-full overflow-hidden border-y border-line/60 bg-canvas select-none sm:h-[260px] lg:h-[300px]"
+  aria-hidden="true"
+>
+  <div id="wave-interlude-mount" class="tensor-seamless-mask absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="wave-interlude-fallback" class="flex h-full w-full items-center justify-center px-6">
+    <svg viewBox="0 0 800 180" class="h-full w-full max-w-4xl" fill="none">
+      <path d="M0 110 C 160 65, 280 145, 420 95 C 560 45, 680 130, 800 85" stroke="var(--border-subtle)" stroke-width="1.2" />
+      <path d="M0 125 C 180 80, 300 155, 450 105 C 590 55, 700 135, 800 98" stroke="var(--cta)" stroke-width="1.2" opacity="0.55" />
+      <path d="M0 95 C 150 55, 270 135, 400 85 C 540 35, 660 120, 800 72" stroke="var(--tensor-node-mid)" stroke-width="1" opacity="0.65" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initWaveInterlude() {
+    const root = document.getElementById('wave-interlude-root');
+    const mount = document.getElementById('wave-interlude-mount');
+    const fallback = document.getElementById('wave-interlude-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || 1200;
+    const height = root.clientHeight || 280;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 4.6, 10.5);
+    camera.lookAt(0, -0.2, 0);
+
+    const COLS = 68;
+    const ROWS = 24;
+    const COUNT = COLS * ROWS;
+    const positions = new Float32Array(COUNT * 3);
+    let p = 0;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        positions[p * 3] = ((c / (COLS - 1)) - 0.5) * 18.0;
+        positions[p * 3 + 1] = 0;
+        positions[p * 3 + 2] = ((r / (ROWS - 1)) - 0.5) * 6.2;
+        p++;
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uScrollBoost: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uDpr: { value: dpr },
+      uBaseColor: { value: new THREE.Color('#ABA69A') },
+      uPeakColor: { value: new THREE.Color('#225BFF') },
+    };
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      uniforms.uBaseColor.value.set(
+        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#433F38' : '#ABA69A')
+      );
+      uniforms.uPeakColor.value.set(
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+      );
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        uniform float uTime;
+        uniform float uScrollBoost;
+        uniform vec2 uMouse;
+        uniform float uDpr;
+        varying float vPeak;
+
+        void main() {
+          vec3 pos = position;
+          float wave1 = sin(pos.x * 0.48 + uTime * 0.95) * cos(pos.z * 0.65 - uTime * 0.55);
+          float wave2 = sin((pos.x - pos.z) * 0.35 - uTime * 0.7) * 0.55;
+          float mouseDist = length(pos.xz - vec2(uMouse.x * 7.0, uMouse.y * 2.5));
+          float mouseLift = exp(-mouseDist * mouseDist * 0.16) * 0.85;
+
+          float amp = 0.72 + uScrollBoost * 0.9;
+          pos.y = (wave1 + wave2) * amp + mouseLift;
+
+          vPeak = smoothstep(0.18, 1.05, pos.y);
+
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = (2.2 + vPeak * 2.4) * uDpr * (10.0 / -mvPosition.z);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uPeakColor;
+        varying float vPeak;
+
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float alpha = smoothstep(0.5, 0.15, d) * (0.48 + vPeak * 0.52);
+          vec3 col = mix(uBaseColor, uPeakColor, vPeak);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    let targetMx = 0;
+    let targetMy = 0;
+    let scrollVelocity = 0;
+    let lastScrollY = window.scrollY;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    };
+    const onPointerLeave = () => {
+      targetMx = 0;
+      targetMy = 0;
+    };
+    const onScroll = () => {
+      const dy = Math.abs(window.scrollY - lastScrollY);
+      lastScrollY = window.scrollY;
+      scrollVelocity = Math.min(1.4, scrollVelocity + dy * 0.012);
+    };
+
+    root.addEventListener('pointermove', onPointerMove, { passive: true });
+    root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = false;
+    let isInViewport = false;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      scrollVelocity *= Math.max(0, 1 - dt * 4.5);
+      uniforms.uTime.value += dt * (1.0 + scrollVelocity * 1.4);
+      uniforms.uScrollBoost.value += (scrollVelocity - uniforms.uScrollBoost.value) * Math.min(1, dt * 6);
+      uniforms.uMouse.value.x += (targetMx - uniforms.uMouse.value.x) * Math.min(1, dt * 6);
+      uniforms.uMouse.value.y += (targetMy - uniforms.uMouse.value.y) * Math.min(1, dt * 6);
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('scroll', onScroll);
+      root.removeEventListener('pointermove', onPointerMove);
+      root.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initWaveInterlude();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initWaveInterlude();
+  });
+</script>

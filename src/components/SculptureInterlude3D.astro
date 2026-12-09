@@ -1,0 +1,248 @@
+---
+// Interlude 3D #2 — Sculpture géométrique modulaire (anneau de lamelles InstancedMesh)
+// Rotation fluide synchronisée au scroll, façon mécanisme d'horlogerie minimaliste.
+// Strictement conforme elianb-procedural-3d (dpr <= 2, pause hors viewport, zéro alloc, fallback SVG mobile).
+---
+
+<div
+  id="sculpture-interlude-root"
+  class="relative h-[220px] w-full overflow-hidden border-y border-line/60 bg-canvas select-none sm:h-[260px] lg:h-[300px]"
+  aria-hidden="true"
+>
+  <div id="sculpture-interlude-mount" class="tensor-seamless-mask absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="sculpture-interlude-fallback" class="flex h-full w-full items-center justify-center px-6">
+    <svg viewBox="0 0 800 180" class="h-full w-full max-w-4xl" fill="none">
+      <ellipse cx="400" cy="90" rx="220" ry="44" stroke="var(--border-subtle)" stroke-width="1.2" />
+      <ellipse cx="400" cy="90" rx="170" ry="32" stroke="var(--tensor-node-mid)" stroke-width="1" opacity="0.7" />
+      <ellipse cx="400" cy="90" rx="120" ry="20" stroke="var(--cta)" stroke-width="1.2" opacity="0.6" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initSculptureInterlude() {
+    const root = document.getElementById('sculpture-interlude-root');
+    const mount = document.getElementById('sculpture-interlude-mount');
+    const fallback = document.getElementById('sculpture-interlude-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || 1200;
+    const height = root.clientHeight || 280;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(28, width / height, 0.1, 100);
+    camera.position.set(0, 2.2, 11.2);
+    camera.lookAt(0, 0, 0);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 1.3);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x225bff, 1.8);
+    rimLight.position.set(-6, -2, 4);
+    scene.add(rimLight);
+
+    const COUNT = 64;
+    const geometry = new THREE.BoxGeometry(0.055, 0.95, 0.34);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.38,
+      metalness: 0.28,
+    });
+
+    const mesh = new THREE.InstancedMesh(geometry, material, COUNT);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(mesh);
+
+    const matrix = new THREE.Matrix4();
+    const position = new THREE.Vector3();
+    const euler = new THREE.Euler();
+    const quaternion = new THREE.Quaternion();
+    const scale = new THREE.Vector3(1, 1, 1);
+
+    const baseColor = new THREE.Color();
+    const accentColor = new THREE.Color();
+    const tempColor = new THREE.Color();
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      baseColor.set(styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#433F38' : '#ABA69A'));
+      accentColor.set(styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF'));
+      ambient.intensity = isDark ? 1.05 : 1.4;
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    let scrollAngle = 0;
+    let smoothScrollAngle = 0;
+
+    const updateScrollAngle = () => {
+      const rect = root.getBoundingClientRect();
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      scrollAngle = progress * Math.PI * 1.35;
+    };
+    updateScrollAngle();
+    window.addEventListener('scroll', updateScrollAngle, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = false;
+    let isInViewport = false;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+      elapsed += dt;
+
+      smoothScrollAngle += (scrollAngle - smoothScrollAngle) * Math.min(1, dt * 6);
+      const baseRot = elapsed * 0.18 + smoothScrollAngle;
+
+      for (let i = 0; i < COUNT; i++) {
+        const t = (i / COUNT) * Math.PI * 2;
+        const angle = t + baseRot;
+        const radiusX = 4.2;
+        const radiusZ = 1.65;
+
+        const x = Math.cos(angle) * radiusX;
+        const z = Math.sin(angle) * radiusZ;
+        const y = Math.sin(t * 2.0 + baseRot * 1.4) * 0.22;
+
+        position.set(x, y, z);
+        euler.set(
+          Math.sin(angle) * 0.35,
+          -angle + Math.PI * 0.5,
+          t * 1.5 + smoothScrollAngle * 0.8
+        );
+        quaternion.setFromEuler(euler);
+
+        const highlight = Math.pow(Math.max(0, Math.cos(angle - 0.6)), 6.0);
+        const sy = 0.85 + highlight * 0.45;
+        scale.set(1, sy, 1);
+        matrix.compose(position, quaternion, scale);
+        mesh.setMatrixAt(i, matrix);
+
+        tempColor.copy(baseColor).lerp(accentColor, highlight * 0.85);
+        mesh.setColorAt(i, tempColor);
+      }
+
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('scroll', updateScrollAngle);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initSculptureInterlude();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initSculptureInterlude();
+  });
+</script>

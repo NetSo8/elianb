@@ -103,9 +103,13 @@
     keyLight.position.set(6, 12, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    const rimLight = new THREE.DirectionalLight(0x225bff, 1.35);
     rimLight.position.set(-7, 4, -6);
     scene.add(rimLight);
+
+    const accentPoint = new THREE.PointLight(0x225bff, 2.2, 18);
+    accentPoint.position.set(0, 3.2, 3.2);
+    scene.add(accentPoint);
 
     const NX = 12;
     const NZ = 12;
@@ -116,8 +120,8 @@
     const geometry = new THREE.BoxGeometry(0.225, 0.225, 0.225);
     const material = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.58,
-      metalness: 0.14,
+      roughness: 0.42,
+      metalness: 0.24,
     });
 
     const mesh = new THREE.InstancedMesh(geometry, material, COUNT);
@@ -139,6 +143,7 @@
 
     const matrix = new THREE.Matrix4();
     const position = new THREE.Vector3();
+    const euler = new THREE.Euler();
     const quaternion = new THREE.Quaternion();
     const scale = new THREE.Vector3(1, 1, 1);
 
@@ -264,6 +269,8 @@
       const wavePhase = elapsed * 1.35;
       const focusX = pointerX * 2.8;
       const focusZ = pointerY * 2.8;
+      accentPoint.position.set(focusX * 1.1, 2.6 + hoverEnergy * 1.2, focusZ * 1.1 + 1.8);
+      accentPoint.intensity = 1.6 + hoverEnergy * 2.4;
 
       for (let i = 0; i < COUNT; i++) {
         const bx = baseCoords[i * 3];
@@ -294,11 +301,14 @@
 
         const activation = Math.min(1, ambientPulse + cursorField + shockBoost);
 
-        const lift = activation * 0.24;
-        const s = 0.66 + activation * 0.5;
+        const lift = activation * 0.28;
+        const s = 0.64 + activation * 0.54;
+        const twist = activation * hoverEnergy * 0.65;
 
         position.set(bx, by + lift, bz);
-        scale.set(s, s, s);
+        euler.set(twist * 0.5, twist, 0);
+        quaternion.setFromEuler(euler);
+        scale.set(s, s * (1 + activation * 0.18), s);
         matrix.compose(position, quaternion, scale);
         mesh.setMatrixAt(i, matrix);
 
