@@ -4,7 +4,6 @@ import InferenceBench from '../components/InferenceBench.astro';
 
 const explorations = [
   {
-    index: '01 /',
     title: 'Inférence IA locale & quantification',
     summary:
       "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale, sans cloud externe. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour savoir quand un modèle compact suffit à traiter des documents d'entreprise en toute confidentialité.",
@@ -12,7 +11,6 @@ const explorations = [
     linkLabel: 'Voir comment j’applique cela en PME',
   },
   {
-    index: '02 /',
     title: 'Outils locaux haute performance & sobriété mémoire',
     summary:
       "Conception d'utilitaires systèmes, moteurs d'indexation instantanés et pipelines de traitement optimisés (C++20 / TypeScript) pour démarrer en quelques millisecondes — afin de bâtir des applications métier rapides et sobres en hébergement.",
@@ -20,7 +18,6 @@ const explorations = [
     linkLabel: 'Découvrir le développement sur-mesure',
   },
   {
-    index: '03 /',
     title: 'Prototypes d’agents & harnais déterministes',
     summary:
       "Moteurs d'encadrement pour modèles IA : validation stricte de schémas de sortie, journaux rejouables étape par étape, plafonnement des coûts et tests de non-régression avant toute mise en production.",
@@ -39,10 +36,10 @@ const explorations = [
   <section class="py-24 sm:py-32 lg:py-40">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
       <div class="max-w-4xl">
-        <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-display text-ink sm:text-5xl lg:text-[3.5rem]">
-          Un laboratoire personnel pour tester avant de conseiller.
+        <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
+          Un laboratoire personnel pour <em class="font-editorial">tester</em> avant de conseiller.
         </h1>
-        <p class="mt-8 max-w-[58ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+        <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
           Prototypes personnels, mesures matérielles et veille continue autour de l'inférence locale et de la sobriété logicielle — un terrain concret qui nourrit la fiabilité des{' '}
           <a href="/services/developpement-logiciel" class="kinetic-link font-medium text-ink">
             <span>outils développés pour mes clients</span>
@@ -50,9 +47,9 @@ const explorations = [
         </p>
       </div>
 
-      <!-- Bloc focal large : visuel + banc interactif -->
+      <!-- Bloc focal large sans bordure : visuel + banc interactif -->
       <div class="mt-20 grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
-        <div class="overflow-hidden rounded-lg bg-surface lg:col-span-7">
+        <div class="overflow-hidden rounded-3xl bg-surface lg:col-span-7">
           <img
             src="/images/lab-silicon.webp"
             alt="Macro photographie d'un wafer en silicium sombre avec un reflet optique bleu cobalt sur un circuit"
@@ -72,41 +69,34 @@ const explorations = [
     </div>
   </section>
 
-  <!-- 3 CHANTIERS EN GRILLE ASYMÉTRIQUE 4/8 (ZÉRO CARTE FERMÉE) -->
-  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <!-- 3 CHANTIERS EN CARNET DE RECHERCHE ÉDITORIAL (ZÉRO BORDURE, ZÉRO CODE) -->
+  <section class="bg-surface py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-4">
-          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
-            Trois chantiers continus.
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
+        <div class="reveal-up lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Trois chantiers <em class="font-editorial">continus</em>.
           </h2>
-          <p class="mt-6 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
+          <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
             Chaque expérimentation répond à une contrainte réelle rencontrée sur le terrain.
           </p>
         </div>
 
-        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+        <div class="space-y-16 lg:col-span-8">
           {
             explorations.map((exp) => (
-              <article class="py-10 first:pt-0 last:pb-0">
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
-                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
-                    {exp.index}
-                  </span>
-                  <div class="sm:col-span-10">
-                    <h3 class="font-display text-xl font-semibold tracking-display text-ink sm:text-2xl">
-                      {exp.title}
-                    </h3>
-                    <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
-                      {exp.summary}
-                    </p>
-                    <div class="mt-5">
-                      <a href={exp.href} class="kinetic-link text-sm font-semibold text-ink">
-                        <span>{exp.linkLabel}</span>
-                        <span class="kinetic-arrow" aria-hidden="true">→</span>
-                      </a>
-                    </div>
-                  </div>
+              <article class="reveal-up">
+                <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                  {exp.title}
+                </h3>
+                <p class="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
+                  {exp.summary}
+                </p>
+                <div class="mt-5">
+                  <a href={exp.href} class="kinetic-link text-sm font-medium text-ink">
+                    <span>{exp.linkLabel}</span>
+                    <span class="kinetic-arrow" aria-hidden="true">→</span>
+                  </a>
                 </div>
               </article>
             ))
@@ -117,14 +107,14 @@ const explorations = [
   </section>
 
   <!-- PASSERELLE VERS LES SERVICES ENTREPRISE -->
-  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <section class="py-32 sm:py-40 lg:py-48">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
-            Vous cherchez une application concrète et fiable pour votre PME ?
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Vous cherchez une application concrète et <em class="font-editorial">fiable</em> pour votre PME ?
           </h2>
-          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+          <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
             Toute cette veille technique a un seul but : vous conseiller honnêtement et construire des outils simples qui fonctionnent du premier coup.
           </p>
         </div>
@@ -132,14 +122,14 @@ const explorations = [
         <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
           <a
             href="/services/integration-ia-harnais"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Voir l’intégration IA</span>
-            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
           <a
             href="/contact"
-            class="btn-tactile inline-flex items-center justify-center rounded-md border border-line bg-canvas px-5 py-3.5 text-sm font-medium text-ink hover:bg-surface hover:text-cta-text"
+            class="btn-tactile inline-flex items-center justify-center rounded-full bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
           >
             Me contacter
           </a>

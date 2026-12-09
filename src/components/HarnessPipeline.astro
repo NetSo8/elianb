@@ -1,59 +1,68 @@
 ---
-// Schéma interactif minimaliste sans bordure — Ligne de flux fluide
-// Pipeline : Données -> Extraction & Anonymisation locale -> Modèle IA encadré -> Action métier
+// Parcours fluide en courbe SVG organique — un point lumineux #225BFF circule d'étape en étape
+// Cliquer ou survoler un nœud révèle l'explication en langage naturel.
 const stages = [
   {
     id: 'source',
-    step: 'ENTRÉE',
+    step: 'Sources',
     title: 'Vos données (PDF, Emails, ERP)',
     detail:
       "Connexion directe à vos sources existantes (boîtes mail, devis fournisseurs, ERP, CRM) sans changer les habitudes de vos équipes.",
-    sample: 'IN  · devis_fournisseur_2026.pdf (14 pages) + email_client.eml',
+    sample: 'Devis fournisseur (14 pages) et demande client collectés automatiquement',
   },
   {
     id: 'extract',
-    step: 'FILTRE LOCAL',
+    step: 'Anonymisation',
     title: 'Extraction & Anonymisation locale',
     detail:
       "Nettoyage déterministe en code classique : les montants, IBAN et données sensibles sont masqués localement avant tout appel au modèle.",
-    sample: 'RUN · parse_pdf() -> redact_pii() -> 0 donnée brute exposée',
+    sample: 'Lecture du PDF et masquage des données sensibles avant toute analyse',
   },
   {
     id: 'harness',
-    step: 'HARNAIS IA',
+    step: 'Contrôle IA',
     title: 'Modèle IA encadré & vérifié',
     detail:
-      "Le modèle répond dans un schéma JSON strict vérifié par du code. Si une information manque dans la source, il signale « à vérifier » au lieu d'inventer.",
-    sample: 'CHK · schema_ok=true · citation="page 4, §2" · confiance=0.98',
+      "Le modèle répond dans un format strict vérifié par du code. Si une information manque dans la source, il signale « à vérifier » au lieu d'inventer.",
+    sample: 'Format validé · Source citée (page 4, §2) · Zéro approximation',
   },
   {
     id: 'action',
-    step: 'SORTIE MÉTIER',
+    step: 'Action métier',
     title: 'Action métier / Tableau de bord',
     detail:
       "Brouillon de réponse prêt à valider en un clic, écriture dans votre ERP ou mise à jour temps réel de votre tableau de bord opérationnel.",
-    sample: 'OUT · ERP synchronisé · brouillon prêt · contrôle humain actif',
+    sample: 'ERP synchronisé · Brouillon prêt · Validation humaine en un clic',
   },
 ];
 ---
 
 <div id="harness-pipeline" class="w-full">
-  <!-- Ligne de flux épurée sans aucune boîte encadrée -->
+  <!-- Courbe SVG organique avec point lumineux #225BFF circulant d'étape en étape -->
   <div class="relative">
-    <!-- Rail horizontal discret sur desktop -->
-    <div
-      class="pointer-events-none absolute top-2.5 right-0 left-0 hidden h-px bg-line/70 md:block"
+    <svg
+      viewBox="0 0 1000 72"
+      preserveAspectRatio="none"
+      class="pointer-events-none hidden h-16 w-full md:block"
+      fill="none"
       aria-hidden="true"
     >
-      <div
-        id="pipe-progress-line"
-        class="h-full origin-left bg-cta transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-        style="transform: scaleX(0.66)"
-      ></div>
-    </div>
+      <path
+        id="organic-flow-path"
+        d="M 40 36 C 175 6, 260 66, 375 36 C 490 6, 580 66, 700 36 C 815 6, 890 54, 960 36"
+        stroke="var(--border-subtle)"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <circle r="4.5" fill="var(--cta)" class="motion-reduce:hidden">
+        <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#organic-flow-path" />
+        </animateMotion>
+      </circle>
+    </svg>
 
     <div
-      class="grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-8"
+      class="grid grid-cols-1 gap-8 md:-mt-2 md:grid-cols-4 md:gap-8"
       role="tablist"
       aria-label="Étapes d'un harnais IA métier"
     >
@@ -67,26 +76,28 @@ const stages = [
             aria-controls="pipe-detail-panel"
             tabindex={idx === 2 ? '0' : '-1'}
             data-stage-index={idx}
-            class="pipe-stage group relative flex min-h-11 cursor-pointer flex-col items-start pt-0 text-left md:pt-8"
+            class="pipe-stage group relative flex min-h-11 cursor-pointer flex-col items-start text-left"
           >
+            <div class="flex items-center gap-2.5">
+              <span
+                class:list={[
+                  'pipe-dot h-2.5 w-2.5 rounded-full transition-all duration-300',
+                  idx === 2 ? 'scale-125 bg-cta' : 'bg-line group-hover:bg-cta-text',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <span
+                class:list={[
+                  'pipe-step text-xs font-medium transition-colors duration-200',
+                  idx === 2 ? 'text-cta-text' : 'text-ink-muted group-hover:text-cta-text',
+                ]}
+              >
+                {s.step}
+              </span>
+            </div>
             <span
               class:list={[
-                'pipe-dot hidden h-2.5 w-2.5 rounded-full transition-all duration-300 md:absolute md:top-1.5 md:left-0 md:block',
-                idx === 2 ? 'scale-125 bg-cta' : 'bg-line group-hover:bg-cta-text',
-              ]}
-              aria-hidden="true"
-            ></span>
-            <span
-              class:list={[
-                'pipe-step font-mono text-[11px] tracking-[0.06em] transition-colors duration-200',
-                idx === 2 ? 'text-cta-text' : 'text-ink-muted group-hover:text-cta-text',
-              ]}
-            >
-              {s.step}
-            </span>
-            <span
-              class:list={[
-                'pipe-title mt-2 font-display text-base font-semibold leading-snug transition-colors duration-200',
+                'pipe-title mt-2.5 font-display text-base font-semibold leading-snug transition-colors duration-200',
                 idx === 2 ? 'text-ink' : 'text-ink-secondary group-hover:text-ink',
               ]}
             >
@@ -103,13 +114,13 @@ const stages = [
     id="pipe-detail-panel"
     role="tabpanel"
     aria-labelledby="pipe-tab-harness"
-    class="mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl bg-surface p-8 sm:p-10 lg:grid-cols-12"
+    class="mt-12 grid grid-cols-1 items-center gap-8 rounded-3xl bg-surface p-8 sm:p-10 lg:grid-cols-12"
   >
     <p id="pipe-detail-text" class="max-w-[58ch] text-base leading-relaxed text-ink-secondary lg:col-span-7">
       {stages[2].detail}
     </p>
-    <div class="rounded-xl bg-canvas px-5 py-4 font-mono text-xs text-ink lg:col-span-5">
-      <code id="pipe-detail-sample" class="block break-words">{stages[2].sample}</code>
+    <div class="rounded-2xl bg-canvas px-5 py-4 text-sm leading-relaxed text-ink lg:col-span-5">
+      <span id="pipe-detail-sample" class="block">{stages[2].sample}</span>
     </div>
   </div>
 
@@ -137,7 +148,6 @@ const stages = [
     const panel = document.getElementById('pipe-detail-panel');
     const detailText = document.getElementById('pipe-detail-text');
     const detailSample = document.getElementById('pipe-detail-sample');
-    const progressLine = document.getElementById('pipe-progress-line');
 
     const activate = (idx) => {
       const stage = stages[idx];
@@ -167,10 +177,6 @@ const stages = [
         }
       });
 
-      if (progressLine) {
-        const ratio = stages.length > 1 ? idx / (stages.length - 1) : 1;
-        progressLine.style.transform = `scaleX(${Math.max(0.05, ratio)})`;
-      }
       if (panel) panel.setAttribute('aria-labelledby', `pipe-tab-${stage.id}`);
       if (detailText) detailText.textContent = stage.detail;
       if (detailSample) detailSample.textContent = stage.sample;

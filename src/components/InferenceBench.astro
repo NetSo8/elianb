@@ -5,7 +5,7 @@
 // - Simulateur de flux de tokens en direct à la cadence réelle sélectionnée (34.0 / 58.1 / 84.6 tok/s)
 ---
 
-<div class="flex h-full flex-col justify-between rounded-lg border border-line/70 bg-surface p-6 sm:p-8">
+<div class="flex h-full flex-col justify-between rounded-3xl bg-surface p-8 sm:p-10">
   <div>
     <div class="flex items-center justify-between gap-2">
       <p class="font-mono text-xs font-medium tracking-[0.04em] text-ink">
@@ -98,20 +98,20 @@
 
     <!-- Métriques clés interpolées -->
     <dl class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-      <div class="rounded-md bg-canvas px-3 py-3">
-        <dt class="font-mono text-xs tracking-[0.06em] text-ink-muted">LATENCE</dt>
+      <div class="rounded-xl bg-canvas px-3.5 py-3">
+        <dt class="text-xs text-ink-muted">Latence</dt>
         <dd id="bench-latency" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
           11.8 ms
         </dd>
       </div>
-      <div class="rounded-md bg-canvas px-3 py-3">
-        <dt class="font-mono text-xs tracking-[0.06em] text-ink-muted">DÉBIT</dt>
+      <div class="rounded-xl bg-canvas px-3.5 py-3">
+        <dt class="text-xs text-ink-muted">Débit</dt>
         <dd id="bench-tps" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
           84.6 tok/s
         </dd>
       </div>
-      <div class="rounded-md bg-canvas px-3 py-3">
-        <dt class="font-mono text-xs tracking-[0.06em] text-ink-muted">GAIN RAM</dt>
+      <div class="rounded-xl bg-canvas px-3.5 py-3">
+        <dt class="text-xs text-ink-muted">Gain mémoire</dt>
         <dd id="bench-saving" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
           -70 %
         </dd>

@@ -27,7 +27,7 @@ const isActive = (href: string) =>
   pathname === href || pathname === `${href}/`;
 ---
 
-<header class="sticky top-0 z-40 bg-canvas/80 backdrop-blur-md">
+<header class="sticky top-0 z-40 bg-transparent backdrop-blur-sm">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10 lg:px-12">
     <!-- Marque à gauche, ultra-épurée -->
     <a
@@ -80,17 +80,14 @@ const isActive = (href: string) =>
                       isActive(item.href) ? 'bg-surface-hover' : '',
                     ]}
                   >
-                    <div class="flex items-center justify-between">
-                      <span
-                        class:list={[
-                          'text-sm font-semibold transition-colors group-hover/item:text-cta-text',
-                          isActive(item.href) ? 'text-cta-text' : 'text-ink',
-                        ]}
-                      >
-                        {item.label}
-                      </span>
-                      <span class="font-mono text-xs text-ink-muted">{item.code}</span>
-                    </div>
+                    <span
+                      class:list={[
+                        'block text-sm font-semibold transition-colors group-hover/item:text-cta-text',
+                        isActive(item.href) ? 'text-cta-text' : 'text-ink',
+                      ]}
+                    >
+                      {item.label}
+                    </span>
                     <p class="mt-1 text-xs text-ink-secondary">
                       {item.short}
                     </p>

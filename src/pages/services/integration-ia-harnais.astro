@@ -106,24 +106,24 @@ const faqSchema = {
 
       <div class="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <h1 class="font-display text-3xl font-bold leading-[1.1] tracking-display text-ink sm:text-5xl">
-            Intégration IA en entreprise : passez du simple chat à des automatisations fiables.
+          <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Intégration IA en entreprise : des automatisations <em class="font-editorial">fiables</em>.
           </h1>
 
-          <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+          <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
             J'aide les PME à <strong class="font-semibold text-ink">Perpignan (66)</strong> et dans toute la France à intégrer l'intelligence artificielle là où elle rapporte vraiment du temps : lecture de documents, tri administratif, préparation de dossiers et recherche interne — encadrés par des <strong class="font-semibold text-ink">harnais IA</strong> garantissant fiabilité et confidentialité.
           </p>
 
           <div class="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="/contact?sujet=ia"
-              class="inline-flex items-center justify-center rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+              class="btn-tactile inline-flex items-center justify-center rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
             >
               Identifier mes gains de temps IA
             </a>
             <a
               href="/services/formation-ia-entreprise"
-              class="inline-flex items-center justify-center rounded-md border border-line bg-surface px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
+              class="btn-tactile inline-flex items-center justify-center rounded-full bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
             >
               Voir aussi : Formation IA équipes →
             </a>
@@ -131,7 +131,7 @@ const faqSchema = {
         </div>
 
         <figure class="lg:col-span-5">
-          <div class="overflow-hidden rounded-lg bg-surface">
+          <div class="overflow-hidden rounded-2xl bg-surface">
             <img
               src="/images/service-ia.webp"
               alt="Prismes en verre optique canalisant un fin faisceau lumineux bleu cobalt"
@@ -154,8 +154,8 @@ const faqSchema = {
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
 
-        <h2 class="font-display text-3xl font-semibold tracking-display text-ink sm:text-4xl">
-            Pourquoi copier-coller des textes dans un chatbot montre vite ses limites.
+        <h2 class="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Pourquoi copier-coller des textes dans un chatbot montre vite ses <em class="font-editorial">limites</em>.
           </h2>
 
           <div class="mt-6 max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
@@ -174,7 +174,7 @@ const faqSchema = {
         <div class="space-y-5 lg:col-span-5">
           {
             harnessPillars.map((p) => (
-              <div class="rounded-lg border border-line/70 bg-canvas p-7">
+              <div class="rounded-2xl bg-canvas p-7">
                 <h3 class="font-display text-lg font-semibold text-ink">{p.title}</h3>
                 <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{p.body}</p>
               </div>
@@ -198,7 +198,7 @@ const faqSchema = {
       <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
         {
           useCases.map((uc) => (
-            <article class="rounded-lg border border-line/70 bg-surface p-8 sm:p-10">
+            <article class="rounded-3xl bg-surface p-8 sm:p-10">
               <h3 class="font-display text-xl font-semibold tracking-display text-ink">
                 {uc.title}
               </h3>
@@ -226,7 +226,7 @@ const faqSchema = {
           </p>
         </div>
 
-        <div class="rounded-lg border border-line/70 bg-surface p-8 sm:p-10 lg:col-span-5">
+        <div class="rounded-3xl bg-surface p-8 sm:p-10 lg:col-span-5">
           <p class="font-mono text-xs tracking-[0.08em] text-ink-muted">
             DÉMARRER SANS RISQUE
           </p>

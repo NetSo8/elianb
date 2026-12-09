@@ -1,0 +1,389 @@
+---
+// Sculpture organique 3D vivante — conforme elianb-procedural-3d :
+// - Sphère topologique haute densité déformée par un shader 3D Simplex/Curl Noise lent et fluide
+// - Matériau soyeux/mat avec clearcoat subtil, éclairage studio 3 points et reflets #225BFF sur les courbes d'inflexion
+// - Respiration autonome, étirement à ressort amorti au curseur, rotation douce au scroll
+// - dpr <= 2, pause hors viewport (IntersectionObserver), zéro alloc dans la boucle, fallback SVG doux sur mobile
+---
+
+<div
+  id="organic-sculpture-root"
+  class="relative flex h-full min-h-[260px] w-full items-center justify-center select-none sm:min-h-[340px] lg:min-h-[520px]"
+  aria-hidden="true"
+>
+  <div id="organic-sculpture-mount" class="absolute inset-0 z-0 hidden"></div>
+
+  <!-- Fallback SVG organique doux (mobile, reduced-motion, ou échec WebGL) -->
+  <div
+    id="organic-sculpture-fallback"
+    class="relative z-10 flex w-full items-center justify-center px-4 py-6"
+  >
+    <svg viewBox="0 0 320 320" class="h-56 w-56 sm:h-64 sm:w-64" fill="none">
+      <defs>
+        <radialGradient id="org-grad" cx="38%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="var(--cta)" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="var(--tensor-node-mid)" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="var(--tensor-node-base)" stop-opacity="0.06" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M162 42 C 228 38, 276 92, 268 158 C 260 226, 206 278, 144 268 C 80 258, 38 202, 48 138 C 58 76, 104 46, 162 42 Z"
+        fill="url(#org-grad)"
+        stroke="var(--cta)"
+        stroke-opacity="0.35"
+        stroke-width="1.2"
+      />
+      <path
+        d="M154 78 C 204 76, 238 116, 232 162 C 226 210, 186 242, 142 234 C 98 226, 72 186, 80 142 C 88 98, 114 80, 154 78 Z"
+        stroke="var(--tensor-node-mid)"
+        stroke-opacity="0.45"
+        stroke-width="1"
+      />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initOrganicSculpture() {
+    const root = document.getElementById('organic-sculpture-root');
+    const mount = document.getElementById('organic-sculpture-mount');
+    const fallback = document.getElementById('organic-sculpture-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || 480;
+    const height = root.clientHeight || 520;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.2, 5.6);
+
+    // Sphère haute densité pour une déformation soyeuse sans facettes
+    const geometry = new THREE.SphereGeometry(1.58, 96, 96);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uHover: { value: 0 },
+      uBaseColor: { value: new THREE.Color('#E8E4DB') },
+      uShadowColor: { value: new THREE.Color('#B5B0A4') },
+      uAccentColor: { value: new THREE.Color('#225BFF') },
+      uIsDark: { value: 0 },
+    };
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      uniforms.uIsDark.value = isDark ? 1.0 : 0.0;
+      uniforms.uBaseColor.value.set(isDark ? '#24221E' : '#EAE6DD');
+      uniforms.uShadowColor.value.set(
+        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#3D3932' : '#B5B0A4')
+      );
+      uniforms.uAccentColor.value.set(
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+      );
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uHover;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        varying float vCurvature;
+
+        // 3D Simplex-style smooth curl/organic noise
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+        vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+        float snoise(vec3 v) {
+          const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+          const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+          vec3 i  = floor(v + dot(v, C.yyy));
+          vec3 x0 = v - i + dot(i, C.xxx);
+          vec3 g = step(x0.yzx, x0.xyz);
+          vec3 l = 1.0 - g;
+          vec3 i1 = min(g.xyz, l.zxy);
+          vec3 i2 = max(g.xyz, l.zxy);
+          vec3 x1 = x0 - i1 + C.xxx;
+          vec3 x2 = x0 - i2 + C.yyy;
+          vec3 x3 = x0 - D.yyy;
+          i = mod289(i);
+          vec4 p = permute(permute(permute(
+            i.z + vec4(0.0, i1.z, i2.z, 1.0))
+            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+          float n_ = 0.142857142857;
+          vec3 ns = n_ * D.wyz - D.xzx;
+          vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+          vec4 x_ = floor(j * ns.z);
+          vec4 y_ = floor(j - 7.0 * x_);
+          vec4 x = x_ * ns.x + ns.yyyy;
+          vec4 y = y_ * ns.x + ns.yyyy;
+          vec4 h = 1.0 - abs(x) - abs(y);
+          vec4 b0 = vec4(x.xy, y.xy);
+          vec4 b1 = vec4(x.zw, y.zw);
+          vec4 s0 = floor(b0) * 2.0 + 1.0;
+          vec4 s1 = floor(b1) * 2.0 + 1.0;
+          vec4 sh = -step(h, vec4(0.0));
+          vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+          vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+          vec3 p0 = vec3(a0.xy, h.x);
+          vec3 p1 = vec3(a0.zw, h.y);
+          vec3 p2 = vec3(a1.xy, h.z);
+          vec3 p3 = vec3(a1.zw, h.w);
+          vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+          p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+          vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+          m = m * m;
+          return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+        }
+
+        float disp(vec3 n) {
+          float t = uTime * 0.28;
+          float n1 = snoise(n * 1.15 + vec3(t, -t * 0.7, t * 0.4));
+          float n2 = snoise(n * 2.15 - vec3(t * 0.6, t * 0.8, -t * 0.5)) * 0.35;
+          float mousePull = dot(normalize(n), normalize(vec3(uMouse.x, -uMouse.y, 0.85)));
+          float stretch = smoothstep(0.2, 1.0, mousePull) * 0.24 * uHover;
+          return (n1 + n2) * 0.24 + stretch;
+        }
+
+        void main() {
+          vec3 n = normalize(normal);
+          float d = disp(n);
+          vec3 displaced = position + n * d;
+
+          // Approximation analytique de la normale déformée pour un rendu clearcoat soyeux
+          vec3 tangent = normalize(abs(n.y) < 0.99 ? cross(n, vec3(0.0, 1.0, 0.0)) : cross(n, vec3(1.0, 0.0, 0.0)));
+          vec3 bitangent = normalize(cross(n, tangent));
+          float eps = 0.04;
+          vec3 p1 = normalize(position + tangent * eps) * (1.58 + disp(normalize(n + tangent * eps)));
+          vec3 p2 = normalize(position + bitangent * eps) * (1.58 + disp(normalize(n + bitangent * eps)));
+          vec3 newNormal = normalize(cross(p1 - displaced, p2 - displaced));
+          if (dot(newNormal, n) < 0.0) newNormal = -newNormal;
+
+          vCurvature = d;
+          vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
+          vViewPos = -mvPos.xyz;
+          vNormal = normalize(normalMatrix * newNormal);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uShadowColor;
+        uniform vec3 uAccentColor;
+        uniform float uIsDark;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        varying float vCurvature;
+
+        void main() {
+          vec3 N = normalize(vNormal);
+          vec3 V = normalize(vViewPos);
+
+          // Éclairage studio doux 3 points
+          vec3 keyDir = normalize(vec3(0.6, 0.8, 0.7));
+          vec3 fillDir = normalize(vec3(-0.7, 0.2, 0.5));
+          vec3 rimDir = normalize(vec3(-0.3, -0.6, -0.8));
+
+          float key = max(dot(N, keyDir), 0.0);
+          float fill = max(dot(N, fillDir), 0.0) * 0.4;
+          float rim = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+
+          // Clearcoat spéculaire subtil
+          vec3 H = normalize(keyDir + V);
+          float clearcoat = pow(max(dot(N, H), 0.0), 42.0) * 0.32;
+
+          // Reflet bleu #225BFF uniquement sur les courbes d'inflexion / crêtes
+          float inflection = smoothstep(0.06, 0.28, vCurvature) * (0.35 + rim * 0.85);
+
+          vec3 col = mix(uShadowColor, uBaseColor, clamp(key * 0.75 + fill + 0.22, 0.0, 1.0));
+          col += vec3(clearcoat) * (uIsDark > 0.5 ? 0.55 : 0.85);
+          col = mix(col, uAccentColor, clamp(inflection * 0.78 + rim * 0.24, 0.0, 0.85));
+
+          gl_FragColor = vec4(col, 0.98);
+        }
+      `,
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    let targetMx = 0;
+    let targetMy = 0;
+    let curMx = 0;
+    let curMy = 0;
+    let velMx = 0;
+    let velMy = 0;
+    let isHovering = false;
+    let scrollRot = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      isHovering = true;
+    };
+    const onPointerLeave = () => {
+      targetMx = 0;
+      targetMy = 0;
+      isHovering = false;
+    };
+    const onScroll = () => {
+      scrollRot = window.scrollY * 0.0018;
+    };
+
+    root.addEventListener('pointermove', onPointerMove, { passive: true });
+    root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = true;
+    let isInViewport = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      // Ressort amorti pour l'inertie physique au curseur
+      const stiffness = 24.0;
+      const damping = 6.5;
+      velMx += ((targetMx - curMx) * stiffness - velMx * damping) * dt;
+      velMy += ((targetMy - curMy) * stiffness - velMy * damping) * dt;
+      curMx += velMx * dt;
+      curMy += velMy * dt;
+
+      uniforms.uTime.value += dt;
+      uniforms.uMouse.value.set(curMx, curMy);
+      uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * Math.min(1, dt * 4.5);
+
+      mesh.rotation.y = uniforms.uTime.value * 0.12 + scrollRot + curMx * 0.25;
+      mesh.rotation.x = curMy * 0.18 + Math.sin(uniforms.uTime.value * 0.35) * 0.08;
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    startLoop();
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('scroll', onScroll);
+      root.removeEventListener('pointermove', onPointerMove);
+      root.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initOrganicSculpture();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initOrganicSculpture();
+  });
+</script>

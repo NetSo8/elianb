@@ -3,8 +3,8 @@
 :root,
 [data-theme="light"] {
   --bg-canvas: #FAF9F6;
-  --bg-surface: #F4F3EF;
-  --bg-surface-hover: #ECEAE3;
+  --bg-surface: #F2F0EB;
+  --bg-surface-hover: #EAE7DF;
   --text-primary: #171614;
   --text-secondary: #5C5A54;
   --text-muted: #76736B;
@@ -20,8 +20,8 @@
 
 [data-theme="dark"] {
   --bg-canvas: #0D0C0A;
-  --bg-surface: #141311;
-  --bg-surface-hover: #1C1A17;
+  --bg-surface: #161512;
+  --bg-surface-hover: #1E1C18;
   --text-primary: #F5F3EE;
   --text-secondary: #A19E95;
   --text-muted: #848077;
@@ -50,6 +50,7 @@
 
   --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,6 +75,7 @@
 
 @layer base {
   html {
+    interpolate-size: allow-keywords;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -81,6 +83,23 @@
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
       color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 380ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        content-visibility 380ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
   }
 
   body {
@@ -131,6 +150,13 @@
 
 .tracking-display {
   letter-spacing: -0.03em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Grain photographique très discret (2.5% opacité) pour casser l'aplat numérique */

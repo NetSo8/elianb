@@ -1,42 +1,30 @@
 ---
-// Composant 3D procédural isolé — conforme elianb-procedural-3d :
-// - Intégration bord-perdu (alpha transparent + masque radial doux) sur fond #FAF9F6 (Light) et #0D0C0A (Dark)
-// - HUD interactif masqué sur mobile / fallback SVG (zéro promesse d'interaction trompeuse)
-// - Contrastes WCAG AA (>= 4.7:1) sur les légendes en Light et Dark Mode
+// Surface topographique fluide / onde soyeuse 3D — conforme elianb-procedural-3d :
+// - 100 % procédural (PlaneGeometry haute densité + Vertex/Fragment Shader GLSL simplex noise)
+// - Reflets doux #225BFF (Light) / #668FFF (Dark) sur les crêtes, ondulation fluide au survol
+// - Zéro texte par-dessus, fond 100 % transparent fondu dans la page
+// - dpr <= 2, pause hors viewport (IntersectionObserver), fallback SVG organique sur mobile / reduced-motion
 ---
 
 <div
   id="tensor-canvas-root"
-  class="group/tensor relative flex h-full min-h-[200px] w-full flex-col justify-center select-none sm:min-h-[260px] md:cursor-crosshair lg:min-h-[500px]"
+  class="relative flex h-full min-h-[240px] w-full items-center justify-center select-none sm:min-h-[300px] lg:min-h-[500px]"
+  aria-hidden="true"
 >
-  <!-- Conteneur WebGL fondu sans cadre dur -->
   <div
     id="tensor-webgl-mount"
     class="tensor-seamless-mask absolute inset-0 z-0 hidden"
-    aria-hidden="true"
   ></div>
 
-  <!-- Fallback SVG vectoriel minimaliste adaptatif (mobile, reduced-motion, ou échec WebGL) -->
+  <!-- Fallback SVG organique minimaliste (mobile, reduced-motion, ou échec WebGL) -->
   <div
     id="tensor-svg-fallback"
-    class="relative z-10 my-auto flex items-center justify-center px-4 py-6"
+    class="relative z-10 flex w-full items-center justify-center px-4 py-6"
   >
-    <svg
-      viewBox="0 0 320 200"
-      class="h-40 w-full max-w-[300px] sm:h-48"
-      fill="none"
-      role="img"
-      aria-label="Schéma géométrique illustrant une architecture logicielle structurée"
-    >
-      <g stroke="var(--border-subtle)" stroke-width="1.25">
-        <path d="M20 30H300M20 65H300M20 100H300M20 135H300M20 170H300" />
-        <path d="M40 12V188M90 12V188M140 12V188M190 12V188M240 12V188M290 12V188" />
-      </g>
-      <rect x="85" y="95" width="10" height="10" rx="2" fill="var(--tensor-node-mid)" />
-      <rect x="135" y="60" width="10" height="10" rx="2" fill="var(--cta)" opacity="0.55" />
-      <rect x="185" y="95" width="10" height="10" rx="2" fill="var(--cta)" />
-      <rect x="235" y="130" width="10" height="10" rx="2" fill="var(--cta)" opacity="0.65" />
-      <rect x="135" y="130" width="10" height="10" rx="2" fill="var(--tensor-node-mid)" />
+    <svg viewBox="0 0 360 220" class="h-44 w-full max-w-[340px] sm:h-52" fill="none">
+      <path d="M12 132 C 92 78, 168 168, 252 104 C 296 72, 326 96, 348 82" stroke="var(--border-subtle)" stroke-width="1.3" />
+      <path d="M12 148 C 96 92, 174 182, 258 118 C 300 86, 328 110, 348 96" stroke="var(--cta)" stroke-width="1.4" opacity="0.65" />
+      <path d="M12 116 C 88 64, 164 152, 246 90 C 290 58, 322 82, 348 68" stroke="var(--tensor-node-mid)" stroke-width="1.1" opacity="0.7" />
     </svg>
   </div>
 </div>
@@ -46,7 +34,6 @@
     const root = document.getElementById('tensor-canvas-root');
     const mount = document.getElementById('tensor-webgl-mount');
     const fallback = document.getElementById('tensor-svg-fallback');
-
     if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
 
     const isDesktop = window.matchMedia('(min-width: 768px)').matches;
@@ -83,7 +70,6 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
@@ -91,143 +77,143 @@
     fallback.classList.add('hidden');
 
     const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(31, width / height, 0.1, 100);
-    camera.position.set(9.4, 7.8, 10.6);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 4.2, 6.4);
     camera.lookAt(0, -0.1, 0);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 1.45);
-    scene.add(ambient);
+    const geometry = new THREE.PlaneGeometry(7.2, 7.2, 96, 96);
+    geometry.rotateX(-Math.PI * 0.5);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-    keyLight.position.set(6, 12, 6);
-    scene.add(keyLight);
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uHover: { value: 0 },
+      uBaseColor: { value: new THREE.Color('#E2DFD6') },
+      uMidColor: { value: new THREE.Color('#ABA69A') },
+      uPeakColor: { value: new THREE.Color('#225BFF') },
+    };
 
-    const rimLight = new THREE.DirectionalLight(0x225bff, 1.35);
-    rimLight.position.set(-7, 4, -6);
-    scene.add(rimLight);
-
-    const accentPoint = new THREE.PointLight(0x225bff, 2.2, 18);
-    accentPoint.position.set(0, 3.2, 3.2);
-    scene.add(accentPoint);
-
-    const NX = 12;
-    const NZ = 12;
-    const NY = 3;
-    const COUNT = NX * NZ * NY;
-    const SPACING = 0.52;
-
-    const geometry = new THREE.BoxGeometry(0.225, 0.225, 0.225);
-    const material = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.42,
-      metalness: 0.24,
-    });
-
-    const mesh = new THREE.InstancedMesh(geometry, material, COUNT);
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    scene.add(mesh);
-
-    const baseCoords = new Float32Array(COUNT * 3);
-    let idx = 0;
-    for (let iy = 0; iy < NY; iy++) {
-      for (let ix = 0; ix < NX; ix++) {
-        for (let iz = 0; iz < NZ; iz++) {
-          baseCoords[idx * 3] = (ix - (NX - 1) / 2) * SPACING;
-          baseCoords[idx * 3 + 1] = (iy - (NY - 1) / 2) * (SPACING * 0.92);
-          baseCoords[idx * 3 + 2] = (iz - (NZ - 1) / 2) * SPACING;
-          idx++;
-        }
-      }
-    }
-
-    const matrix = new THREE.Matrix4();
-    const position = new THREE.Vector3();
-    const euler = new THREE.Euler();
-    const quaternion = new THREE.Quaternion();
-    const scale = new THREE.Vector3(1, 1, 1);
-
-    const currentBase = new THREE.Color();
-    const currentMid = new THREE.Color();
-    const currentWave = new THREE.Color();
-
-    const targetBase = new THREE.Color();
-    const targetMid = new THREE.Color();
-    const targetWave = new THREE.Color();
-    const tempColor = new THREE.Color();
-
-    const syncTargetThemeColors = (instant = false) => {
+    const syncThemeColors = () => {
       const styles = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-
-      const baseHex = styles.getPropertyValue('--tensor-node-base').trim() || (isDark ? '#1F1D19' : '#DCD8CE');
-      const midHex = styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#433F38' : '#ABA69A');
-      const ctaHex = styles.getPropertyValue('--cta').trim() || (isDark ? '#1E4ED8' : '#225BFF');
-
-      targetBase.set(baseHex);
-      targetMid.set(midHex);
-      targetWave.set(ctaHex);
-      targetWave.multiplyScalar(isDark ? 1.75 : 1.45);
-
-      ambient.intensity = isDark ? 1.15 : 1.48;
-      keyLight.intensity = isDark ? 1.5 : 1.2;
-
-      if (instant) {
-        currentBase.copy(targetBase);
-        currentMid.copy(targetMid);
-        currentWave.copy(targetWave);
-      }
+      uniforms.uBaseColor.value.set(
+        styles.getPropertyValue('--tensor-node-base').trim() || (isDark ? '#1F1D19' : '#DCD8CE')
+      );
+      uniforms.uMidColor.value.set(
+        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#433F38' : '#ABA69A')
+      );
+      uniforms.uPeakColor.value.set(
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+      );
     };
+    syncThemeColors();
+    window.addEventListener('elianb-theme-change', syncThemeColors);
 
-    syncTargetThemeColors(true);
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uHover;
+        varying float vElevation;
+        varying vec2 vUv;
+        varying vec3 vNormalApprox;
 
-    const onThemeChange = () => {
-      syncTargetThemeColors(false);
-    };
-    window.addEventListener('elianb-theme-change', onThemeChange);
+        // 2D Simplex-like smooth value noise
+        vec2 hash2(vec2 p) {
+          p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+          return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+        }
 
-    const MAX_SHOCKS = 3;
-    const shocks = new Float32Array(MAX_SHOCKS * 3);
-    for (let s = 0; s < MAX_SHOCKS; s++) shocks[s * 3 + 2] = -999;
-    let shockCursor = 0;
+        float snoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(dot(hash2(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
+                dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+            mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
+                dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
 
-    let targetPointerX = 0;
-    let targetPointerY = 0;
-    let pointerX = 0;
-    let pointerY = 0;
+        float getElevation(vec2 p) {
+          float n1 = snoise(p * 0.42 + vec2(uTime * 0.22, -uTime * 0.16));
+          float n2 = snoise(p * 0.85 - vec2(uTime * 0.14, uTime * 0.19)) * 0.45;
+          float rippleDist = length(p - uMouse * 2.4);
+          float ripple = sin(rippleDist * 2.8 - uTime * 3.2) * exp(-rippleDist * 0.65) * 0.36 * uHover;
+          return (n1 + n2) * 0.85 + ripple;
+        }
+
+        void main() {
+          vUv = uv;
+          vec3 pos = position;
+          float e = getElevation(pos.xz);
+          pos.y = e;
+
+          float eps = 0.08;
+          float ex = getElevation(pos.xz + vec2(eps, 0.0));
+          float ez = getElevation(pos.xz + vec2(0.0, eps));
+          vNormalApprox = normalize(vec3(e - ex, eps, e - ez));
+          vElevation = e;
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uMidColor;
+        uniform vec3 uPeakColor;
+        varying float vElevation;
+        varying vec2 vUv;
+        varying vec3 vNormalApprox;
+
+        void main() {
+          vec3 lightDir = normalize(vec3(0.45, 0.85, 0.55));
+          float diff = max(dot(vNormalApprox, lightDir), 0.0);
+          float peak = smoothstep(0.15, 0.95, vElevation);
+
+          // Fines courbes de niveau topographiques
+          float contour = abs(fract(vElevation * 4.5) - 0.5);
+          float line = 1.0 - smoothstep(0.0, 0.055, contour);
+
+          vec3 col = mix(uBaseColor, uMidColor, clamp(diff * 0.85 + 0.15, 0.0, 1.0));
+          col = mix(col, uPeakColor, peak * 0.68 + line * peak * 0.35);
+          col = mix(col, uMidColor * 0.85, line * 0.28);
+
+          // Fondu radial doux sur les bords (zéro rectangle visible)
+          float edge = length(vUv - vec2(0.5)) * 2.0;
+          float alpha = (1.0 - smoothstep(0.55, 0.98, edge)) * 0.92;
+
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    let targetMx = 0;
+    let targetMy = 0;
     let isHovering = false;
-    let hoverEnergy = 0;
-
-    let elapsed = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = root.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      targetPointerX = Math.max(-1, Math.min(1, nx));
-      targetPointerY = Math.max(-1, Math.min(1, ny));
+      targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
       isHovering = true;
     };
-
     const onPointerLeave = () => {
-      targetPointerX = 0;
-      targetPointerY = 0;
+      targetMx = 0;
+      targetMy = 0;
       isHovering = false;
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      const rect = root.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      shocks[shockCursor * 3] = Math.max(-1, Math.min(1, nx)) * 2.8;
-      shocks[shockCursor * 3 + 1] = Math.max(-1, Math.min(1, ny)) * 2.8;
-      shocks[shockCursor * 3 + 2] = elapsed;
-      shockCursor = (shockCursor + 1) % MAX_SHOCKS;
     };
 
     root.addEventListener('pointermove', onPointerMove, { passive: true });
     root.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    root.addEventListener('pointerdown', onPointerDown, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => {
       const w = root.clientWidth;
@@ -247,83 +233,14 @@
     const animate = (now: number) => {
       if (!isVisible) return;
       rafId = requestAnimationFrame(animate);
-
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
-      elapsed += dt;
 
-      const colorLerp = Math.min(1, dt * 11);
-      currentBase.lerp(targetBase, colorLerp);
-      currentMid.lerp(targetMid, colorLerp);
-      currentWave.lerp(targetWave, colorLerp);
-
-      const spring = Math.min(1, dt * 8.5);
-      pointerX += (targetPointerX - pointerX) * spring;
-      pointerY += (targetPointerY - pointerY) * spring;
-      hoverEnergy += ((isHovering ? 1 : 0) - hoverEnergy) * Math.min(1, dt * 6);
-
-      camera.position.x = 9.4 + pointerX * 1.25;
-      camera.position.y = 7.8 - pointerY * 0.85;
-      camera.lookAt(0, -0.1, 0);
-
-      const wavePhase = elapsed * 1.35;
-      const focusX = pointerX * 2.8;
-      const focusZ = pointerY * 2.8;
-      accentPoint.position.set(focusX * 1.1, 2.6 + hoverEnergy * 1.2, focusZ * 1.1 + 1.8);
-      accentPoint.intensity = 1.6 + hoverEnergy * 2.4;
-
-      for (let i = 0; i < COUNT; i++) {
-        const bx = baseCoords[i * 3];
-        const by = baseCoords[i * 3 + 1];
-        const bz = baseCoords[i * 3 + 2];
-
-        const diag = (bx + bz) * 0.82 - wavePhase;
-        const primaryWave = Math.sin(diag) * 0.5 + 0.5;
-        const ambientPulse = Math.pow(primaryWave, 5.8) * 0.82;
-
-        const dx = bx - focusX;
-        const dz = bz - focusZ;
-        const cursorField = Math.exp(-(dx * dx + dz * dz) * 0.34) * 0.78 * hoverEnergy;
-
-        let shockBoost = 0;
-        for (let s = 0; s < MAX_SHOCKS; s++) {
-          const age = elapsed - shocks[s * 3 + 2];
-          if (age >= 0 && age < 1.8) {
-            const sx = bx - shocks[s * 3];
-            const sz = bz - shocks[s * 3 + 1];
-            const dist = Math.sqrt(sx * sx + sz * sz);
-            const ringRadius = age * 4.4;
-            const ringDiff = dist - ringRadius;
-            const ring = Math.exp(-(ringDiff * ringDiff) * 2.6) * (1 - age / 1.8);
-            shockBoost += ring * 0.95;
-          }
-        }
-
-        const activation = Math.min(1, ambientPulse + cursorField + shockBoost);
-
-        const lift = activation * 0.28;
-        const s = 0.64 + activation * 0.54;
-        const twist = activation * hoverEnergy * 0.65;
-
-        position.set(bx, by + lift, bz);
-        euler.set(twist * 0.5, twist, 0);
-        quaternion.setFromEuler(euler);
-        scale.set(s, s * (1 + activation * 0.18), s);
-        matrix.compose(position, quaternion, scale);
-        mesh.setMatrixAt(i, matrix);
-
-        if (activation > 0.48) {
-          const t = (activation - 0.48) / 0.52;
-          tempColor.copy(currentMid).lerp(currentWave, t);
-        } else {
-          const t = activation / 0.48;
-          tempColor.copy(currentBase).lerp(currentMid, t);
-        }
-        mesh.setColorAt(i, tempColor);
-      }
-
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      uniforms.uTime.value += dt;
+      const lerp = Math.min(1, dt * 5.0);
+      uniforms.uMouse.value.x += (targetMx - uniforms.uMouse.value.x) * lerp;
+      uniforms.uMouse.value.y += (targetMy - uniforms.uMouse.value.y) * lerp;
+      uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * lerp;
 
       renderer.render(scene, camera);
     };
@@ -334,7 +251,6 @@
       lastTime = performance.now();
       rafId = requestAnimationFrame(animate);
     };
-
     const stopLoop = () => {
       isVisible = false;
       if (rafId) {
@@ -343,38 +259,28 @@
       }
     };
 
-    const showFallback = () => {
-      mount.classList.add('hidden');
-      fallback.classList.remove('hidden');
-    };
-
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         isInViewport = Boolean(entry && entry.isIntersecting);
-        if (isInViewport && !document.hidden) {
-          startLoop();
-        } else {
-          stopLoop();
-        }
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
       },
       { threshold: 0.05 }
     );
     intersectionObserver.observe(root);
 
     const onVisibilityChange = () => {
-      if (document.hidden) {
-        stopLoop();
-      } else if (isInViewport) {
-        startLoop();
-      }
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
       stopLoop();
-      showFallback();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
@@ -384,10 +290,9 @@
       stopLoop();
       intersectionObserver.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener('elianb-theme-change', onThemeChange);
+      window.removeEventListener('elianb-theme-change', syncThemeColors);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerleave', onPointerLeave);
-      root.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
       geometry.dispose();

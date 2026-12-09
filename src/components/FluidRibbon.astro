@@ -1,0 +1,264 @@
+---
+// Interlude créatif plein écran — Champ de courbes / rubans fluides 3D (260px)
+// Réagit directement à la vitesse du scroll (amplification fluide puis retour au calme)
+// Strictement conforme elianb-procedural-3d : dpr <= 2, pause hors viewport, zéro alloc, fond 100 % transparent, fallback SVG mobile
+---
+
+<div
+  id="fluid-ribbon-root"
+  class="relative h-[260px] w-full overflow-hidden bg-transparent select-none"
+  aria-hidden="true"
+>
+  <div id="fluid-ribbon-mount" class="tensor-seamless-mask absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG organique (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="fluid-ribbon-fallback" class="flex h-full w-full items-center justify-center px-6">
+    <svg viewBox="0 0 900 200" class="h-full w-full max-w-5xl" fill="none">
+      <path d="M0 100 C 180 50, 320 150, 480 95 C 640 40, 760 140, 900 90" stroke="var(--border-subtle)" stroke-width="1.2" />
+      <path d="M0 112 C 200 62, 340 162, 500 106 C 660 52, 770 150, 900 102" stroke="var(--cta)" stroke-width="1.3" opacity="0.55" />
+      <path d="M0 88 C 160 40, 300 138, 460 84 C 620 30, 740 128, 900 78" stroke="var(--tensor-node-mid)" stroke-width="1" opacity="0.65" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initFluidRibbon() {
+    const root = document.getElementById('fluid-ribbon-root');
+    const mount = document.getElementById('fluid-ribbon-mount');
+    const fallback = document.getElementById('fluid-ribbon-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || 1200;
+    const height = root.clientHeight || 260;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 1.4, 9.5);
+    camera.lookAt(0, 0, 0);
+
+    // 16 courbes topographiques fluides en 3D
+    const LINES = 16;
+    const SEGMENTS = 120;
+    const verticesPerLine = SEGMENTS * 2;
+    const totalVertices = LINES * verticesPerLine;
+    const positions = new Float32Array(totalVertices * 3);
+    const lineIndexAttr = new Float32Array(totalVertices);
+
+    let v = 0;
+    for (let l = 0; l < LINES; l++) {
+      const z = ((l / (LINES - 1)) - 0.5) * 3.8;
+      const normL = l / (LINES - 1);
+      for (let s = 0; s < SEGMENTS; s++) {
+        const x0 = ((s / SEGMENTS) - 0.5) * 18.0;
+        const x1 = (((s + 1) / SEGMENTS) - 0.5) * 18.0;
+        positions[v * 3] = x0;
+        positions[v * 3 + 1] = 0;
+        positions[v * 3 + 2] = z;
+        lineIndexAttr[v] = normL;
+        v++;
+
+        positions[v * 3] = x1;
+        positions[v * 3 + 1] = 0;
+        positions[v * 3 + 2] = z;
+        lineIndexAttr[v] = normL;
+        v++;
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('aLine', new THREE.BufferAttribute(lineIndexAttr, 1));
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uScrollAmp: { value: 0 },
+      uBaseColor: { value: new THREE.Color('#ABA69A') },
+      uAccentColor: { value: new THREE.Color('#225BFF') },
+    };
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      uniforms.uBaseColor.value.set(
+        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#433F38' : '#ABA69A')
+      );
+      uniforms.uAccentColor.value.set(
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+      );
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        attribute float aLine;
+        uniform float uTime;
+        uniform float uScrollAmp;
+        varying float vPeak;
+        varying float vEdge;
+
+        void main() {
+          vec3 pos = position;
+          float phase = uTime * 0.85 + aLine * 3.14159;
+          float w1 = sin(pos.x * 0.42 + phase) * cos(pos.z * 0.7 - uTime * 0.45);
+          float w2 = sin(pos.x * 0.85 - phase * 0.65) * 0.35;
+          float amp = 0.48 + uScrollAmp * 1.15;
+          pos.y = (w1 + w2) * amp;
+
+          vPeak = smoothstep(0.15, 0.95, abs(pos.y));
+          vEdge = 1.0 - smoothstep(6.2, 9.0, abs(pos.x));
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uAccentColor;
+        varying float vPeak;
+        varying float vEdge;
+
+        void main() {
+          vec3 col = mix(uBaseColor, uAccentColor, vPeak * 0.82);
+          float alpha = (0.34 + vPeak * 0.56) * vEdge;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+
+    const lines = new THREE.LineSegments(geometry, material);
+    scene.add(lines);
+
+    let scrollVelocity = 0;
+    let lastScrollY = window.scrollY;
+    const onScroll = () => {
+      const dy = Math.abs(window.scrollY - lastScrollY);
+      lastScrollY = window.scrollY;
+      scrollVelocity = Math.min(1.6, scrollVelocity + dy * 0.015);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = false;
+    let isInViewport = false;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      scrollVelocity *= Math.max(0, 1 - dt * 3.8);
+      uniforms.uTime.value += dt * (1.0 + scrollVelocity * 1.5);
+      uniforms.uScrollAmp.value += (scrollVelocity - uniforms.uScrollAmp.value) * Math.min(1, dt * 5.5);
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initFluidRibbon();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initFluidRibbon();
+  });
+</script>
