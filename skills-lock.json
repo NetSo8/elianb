@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "impeccable": {
+      "commit": "9196bd73e0dd7c6b949ace432922ed1fbc1236e8",
+      "computedHash": "aa961604eb0ff06cbb77a93957b8cdf3d250a9effcd76ef034f8504ef668a340",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "threejs-webgl": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "30fd8428b0c7eff6a725a42a9aee9c39e3c319cd95f2557a1bbbe8ade1baefb3",
+      "skillPath": ".claude/skills/threejs-webgl/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

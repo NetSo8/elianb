@@ -1,0 +1,246 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact & Devis — Elian Bourdil, Développeur logiciel & Consultant IA à Perpignan (66) | ELIAN B."
+  description="Contactez Elian Bourdil à Perpignan (66) pour un projet de logiciel sur-mesure, une intégration IA en PME ou une formation IA entreprise. Réponse écrite sous 24h ouvrées."
+>
+  <section class="py-24 sm:py-32 lg:py-40">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="max-w-3xl">
+        <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-display text-ink sm:text-5xl lg:text-[3.5rem]">
+          Discutons simplement de votre besoin.
+        </h1>
+        <p class="mt-6 max-w-[56ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Pas de centre d'appels ni de formulaire interminable : votre message arrive directement dans ma boîte. Je vous réponds personnellement par écrit <strong class="font-semibold text-ink">sous 24h ouvrées</strong>.
+        </p>
+      </div>
+
+      <div class="mt-20 grid grid-cols-1 gap-16 border-t border-line pt-16 lg:grid-cols-12 lg:gap-20">
+        <!-- FORMULAIRE OUVERT -->
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-xl font-semibold tracking-display text-ink">
+            Envoyer un message rapide
+          </h2>
+          <p class="mt-2 max-w-[52ch] text-sm text-ink-secondary">
+            Décrivez votre contexte en quelques lignes, même si tout n'est pas encore défini techniquement.
+          </p>
+
+          <form id="contact-form" class="mt-8 space-y-6">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold text-ink">
+                  Nom &amp; Entreprise *
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Jean Dupont — Entreprise SAS"
+                  class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
+                />
+              </div>
+
+              <div>
+                <label for="contact-email" class="block text-xs font-semibold text-ink">
+                  Votre email professionnel *
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="jean@entreprise.fr"
+                  class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-topic" class="block text-xs font-semibold text-ink">
+                Type de besoin *
+              </label>
+              <select
+                id="contact-topic"
+                name="topic"
+                class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink focus:border-cta"
+              >
+                <option value="Développement logiciel / Outil sur-mesure">
+                  Développement logiciel / Outil métier sur-mesure
+                </option>
+                <option value="Intégration IA & Automatisation">
+                  Intégration IA &amp; Harnais d'automatisation
+                </option>
+                <option value="Formation IA en entreprise">
+                  Formation IA en entreprise (66 ou Visio)
+                </option>
+                <option value="Autre question / Premier échange">
+                  Autre question / Premier échange conseil
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-semibold text-ink">
+                Votre message *
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Bonjour Elian, nous souhaiterions automatiser / créer un outil / former notre équipe de..."
+                class="mt-2 w-full rounded-md border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-cta"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button
+                type="submit"
+                class="inline-flex cursor-pointer items-center justify-center rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+              >
+                Préparer et envoyer mon message →
+              </button>
+              <span class="font-mono text-xs text-ink-muted">
+                Confidentialité totale · Zéro relance abusive
+              </span>
+            </div>
+
+            <p
+              id="contact-feedback"
+              role="status"
+              class="hidden rounded-md bg-canvas p-4 text-xs leading-relaxed text-ink"
+            ></p>
+          </form>
+        </div>
+
+        <!-- COORDONNÉES DIRECTES & ZONE D'INTERVENTION -->
+        <aside class="divide-y divide-line border-t border-line lg:col-span-5 lg:border-t-0">
+          <div class="py-8 lg:pt-0">
+            <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">
+              EMAIL DIRECT
+            </p>
+            <a
+              href="mailto:contact@elianb.dev"
+              class="mt-3 block font-display text-2xl font-bold text-ink transition-colors hover:text-cta-text"
+            >
+              contact@elianb.dev
+            </a>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email="contact@elianb.dev"
+                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-canvas px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-surface hover:text-cta-text"
+              >
+                <span id="copy-email-label">Copier l'adresse email</span>
+              </button>
+              <a
+                href="mailto:contact@elianb.dev"
+                class="inline-flex min-h-11 items-center rounded-md px-3 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:text-cta-text"
+              >
+                Ouvrir ma messagerie ↗
+              </a>
+            </div>
+
+            <p class="mt-6 font-mono text-xs text-ink-muted">
+              Délai de réponse · <span class="tabular-nums text-ink">&lt; 24h ouvrées</span>
+            </p>
+          </div>
+
+          <div class="py-8">
+            <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">
+              ZONE D'INTERVENTION
+            </p>
+            <h2 class="mt-2.5 font-display text-lg font-semibold text-ink">
+              Perpignan, Pyrénées-Orientales (66) &amp; France entière
+            </h2>
+            <p class="mt-3 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
+              Rencontres sur site possibles à Perpignan, Rivesaltes, dans tout le département 66 et l'Occitanie. Suivi complet en visioconférence partout en France.
+            </p>
+
+            <div class="mt-6 flex items-center gap-6 font-mono text-xs">
+              <a
+                href="https://www.linkedin.com/in/elian-bourdil"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-ink transition-colors hover:text-cta-text"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/elianb"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-ink transition-colors hover:text-cta-text"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sujet = params.get('sujet');
+  const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement | null;
+
+  if (topicSelect && sujet) {
+    if (sujet === 'dev') topicSelect.selectedIndex = 0;
+    else if (sujet === 'ia') topicSelect.selectedIndex = 1;
+    else if (sujet === 'formation') topicSelect.selectedIndex = 2;
+  }
+
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = 'Adresse copiée ✓';
+        copyBtn.classList.add('text-cta-text');
+        setTimeout(() => {
+          copyLabel.textContent = "Copier l'adresse email";
+          copyBtn.classList.remove('text-cta-text');
+        }, 2200);
+      } catch {
+        copyLabel.textContent = email;
+      }
+    });
+  }
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('contact-feedback');
+
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const topic = String(data.get('topic') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+
+      const subject = encodeURIComponent(`[elianb.dev] ${topic} — ${name}`);
+      const body = encodeURIComponent(
+        `Nom / Entreprise : ${name}\nEmail : ${email}\nBesoin : ${topic}\n\nMessage :\n${message}`
+      );
+
+      window.location.href = `mailto:contact@elianb.dev?subject=${subject}&body=${body}`;
+
+      feedback.textContent =
+        "Votre logiciel de messagerie s'ouvre avec votre message pré-rempli vers contact@elianb.dev. Si rien ne s'affiche, copiez directement l'adresse ci-contre.";
+      feedback.classList.remove('hidden');
+    });
+  }
+</script>

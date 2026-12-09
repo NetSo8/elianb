@@ -1,0 +1,345 @@
+---
+const pathname = Astro.url.pathname;
+
+const serviceLinks = [
+  {
+    code: '01',
+    label: 'Développement logiciel sur-mesure',
+    short: 'Outils métier, applications web & automatisations',
+    href: '/services/developpement-logiciel',
+  },
+  {
+    code: '02',
+    label: 'Intégration IA & Harnais IA',
+    short: 'Workflows IA fiables, encadrés et confidentiels',
+    href: '/services/integration-ia-harnais',
+  },
+  {
+    code: '03',
+    label: 'Formation IA en entreprise',
+    short: 'Ateliers pratiques à Perpignan (66) & en France',
+    href: '/services/formation-ia-entreprise',
+  },
+];
+
+const isServicesActive = pathname.startsWith('/services');
+const isActive = (href: string) =>
+  pathname === href || pathname === `${href}/`;
+---
+
+<header class="sticky top-0 z-40 border-b border-line/70 bg-canvas/92 backdrop-blur-md">
+  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 sm:px-10">
+    <!-- Marque à gauche, ultra-épurée -->
+    <a
+      href="/"
+      class="font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
+    >
+      ELIAN B.
+    </a>
+
+    <!-- Navigation desktop -->
+    <div class="hidden items-center gap-8 md:flex">
+      <nav aria-label="Navigation principale" class="flex items-center gap-8">
+        <!-- Menu déroulant Services avec aria-expanded et fermeture Escape -->
+        <div id="desktop-services-menu" class="group relative" data-open="false">
+          <button
+            type="button"
+            id="desktop-services-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="desktop-services-panel"
+            class:list={[
+              'inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-medium transition-colors',
+              isServicesActive ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+            ]}
+          >
+            <span>Services</span>
+            <svg
+              viewBox="0 0 12 12"
+              class="h-3 w-3 transition-transform duration-200 group-data-[open=true]:rotate-180"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div
+            id="desktop-services-panel"
+            class="invisible absolute top-full left-0 z-50 w-84 pt-2 opacity-0 transition-all duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
+          >
+            <div class="rounded-lg border border-line bg-surface p-2 shadow-sm">
+              {
+                serviceLinks.map((item) => (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'group/item block rounded-md p-3.5 transition-colors hover:bg-surface-hover',
+                      isActive(item.href) ? 'bg-surface-hover' : '',
+                    ]}
+                  >
+                    <div class="flex items-center justify-between">
+                      <span
+                        class:list={[
+                          'text-sm font-semibold transition-colors group-hover/item:text-cta-text',
+                          isActive(item.href) ? 'text-cta-text' : 'text-ink',
+                        ]}
+                      >
+                        {item.label}
+                      </span>
+                      <span class="font-mono text-xs text-ink-muted">{item.code}</span>
+                    </div>
+                    <p class="mt-1 text-xs text-ink-secondary">
+                      {item.short}
+                    </p>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/lab"
+          class:list={[
+            'text-sm font-medium transition-colors',
+            isActive('/lab') ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+          ]}
+        >
+          Lab
+        </a>
+
+        <a
+          href="/a-propos"
+          class:list={[
+            'text-sm font-medium transition-colors',
+            isActive('/a-propos') ? 'text-cta-text' : 'text-ink-secondary hover:text-cta-text',
+          ]}
+        >
+          À propos
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Toggle Light / Dark -->
+        <button
+          type="button"
+          class="theme-toggle-btn inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:bg-surface-hover hover:text-cta-text"
+          aria-label="Basculer entre le thème clair et le thème sombre"
+          title="Changer de thème"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            class="theme-icon-sun hidden h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="3.5" />
+            <path
+              d="M10 2.5V4.2M10 15.8V17.5M17.5 10H15.8M4.2 10H2.5M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3M15.3 15.3L14.1 14.1M5.9 5.9L4.7 4.7"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 20 20"
+            class="theme-icon-moon h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path
+              d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <a
+          href="/contact"
+          class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-4 py-2 text-sm font-medium text-cta-ink hover:bg-cta-hover"
+        >
+          Contact
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation mobile (cibles tactiles >= 44px) -->
+    <div class="flex items-center gap-2.5 md:hidden">
+      <button
+        type="button"
+        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:text-cta-text"
+        aria-label="Basculer entre le thème clair et le thème sombre"
+      >
+        <svg
+          viewBox="0 0 20 20"
+          class="theme-icon-sun hidden h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="3.5" />
+          <path
+            d="M10 2.5V4.2M10 15.8V17.5M17.5 10H15.8M4.2 10H2.5M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3M15.3 15.3L14.1 14.1M5.9 5.9L4.7 4.7"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 20 20"
+          class="theme-icon-moon h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path
+            d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <a
+        href="/contact"
+        class="inline-flex min-h-11 items-center justify-center rounded-md bg-cta px-4 py-2 text-xs font-semibold text-cta-ink"
+      >
+        Contact
+      </a>
+
+      <details id="mobile-nav-details" class="group relative">
+        <summary
+          aria-label="Ouvrir le menu de navigation"
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-line bg-surface text-ink [&::-webkit-details-marker]:hidden"
+        >
+          <svg viewBox="0 0 18 18" class="h-4 w-4 group-open:hidden" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke-linecap="round" />
+          </svg>
+          <svg viewBox="0 0 18 18" class="hidden h-4 w-4 group-open:block" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <div class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-line bg-surface p-3 shadow-md">
+          <p class="px-2.5 pb-1.5 font-mono text-xs tracking-[0.06em] text-ink-muted">
+            Services
+          </p>
+          <div class="space-y-1">
+            {
+              serviceLinks.map((item) => (
+                <a
+                  href={item.href}
+                  class="block rounded-md px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+          <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
+            <a href="/lab" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+              Lab &amp; R&amp;D
+            </a>
+            <a href="/a-propos" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+              À propos
+            </a>
+            <a href="/contact" class="rounded-md px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface-hover">
+              Discuter d'un projet →
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  function syncThemeIcons(theme: string) {
+    document.querySelectorAll('.theme-icon-sun').forEach((el) => {
+      el.classList.toggle('hidden', theme !== 'dark');
+    });
+    document.querySelectorAll('.theme-icon-moon').forEach((el) => {
+      el.classList.toggle('hidden', theme === 'dark');
+    });
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D0C0A' : '#FAF9F6');
+  }
+
+  function applyTheme(theme: 'light' | 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('elianb-theme', theme);
+    } catch {}
+    syncThemeIcons(theme);
+    window.dispatchEvent(new CustomEvent('elianb-theme-change', { detail: { theme } }));
+  }
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  syncThemeIcons(initialTheme);
+
+  document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    try {
+      if (!localStorage.getItem('elianb-theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    } catch {}
+  });
+
+  // Accessibilité clavier & fermeture Escape / clic extérieur des menus
+  const servicesMenu = document.getElementById('desktop-services-menu');
+  const servicesBtn = document.getElementById('desktop-services-btn');
+  const mobileDetails = document.getElementById('mobile-nav-details') as HTMLDetailsElement | null;
+
+  const setServicesMenuOpen = (open: boolean) => {
+    if (!servicesMenu || !servicesBtn) return;
+    servicesMenu.dataset.open = String(open);
+    servicesBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  if (servicesMenu && servicesBtn) {
+    servicesMenu.addEventListener('mouseenter', () => setServicesMenuOpen(true));
+    servicesMenu.addEventListener('mouseleave', () => setServicesMenuOpen(false));
+    servicesBtn.addEventListener('click', () => {
+      const isOpen = servicesMenu.dataset.open === 'true';
+      setServicesMenuOpen(!isOpen);
+    });
+    servicesMenu.addEventListener('focusout', (e) => {
+      if (!servicesMenu.contains(e.relatedTarget as Node | null)) {
+        setServicesMenuOpen(false);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mobileDetails?.open) {
+        mobileDetails.open = false;
+      }
+      if (servicesMenu && servicesBtn && servicesMenu.dataset.open === 'true') {
+        setServicesMenuOpen(false);
+        servicesBtn.focus();
+      }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (mobileDetails?.open && !mobileDetails.contains(e.target as Node)) {
+      mobileDetails.open = false;
+    }
+    if (servicesMenu && servicesMenu.dataset.open === 'true' && !servicesMenu.contains(e.target as Node)) {
+      setServicesMenuOpen(false);
+    }
+  });
+</script>

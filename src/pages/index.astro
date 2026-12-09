@@ -1,0 +1,336 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TensorCanvas from '../components/TensorCanvas.astro';
+
+const principles = [
+  {
+    index: '01 /',
+    title: 'Un outil métier centralisé plutôt que des tableurs fragiles',
+    body: "Vos logiciels existants (CRM, ERP, comptabilité, emails) communiquent automatiquement. Une information saisie une seule fois met à jour tout votre suivi en temps\u00A0réel.",
+  },
+  {
+    index: '02 /',
+    title: 'Un logiciel qui vous appartient, sans licences par salarié',
+    body: "Vous financez un actif taillé pour vos équipes terrain et bureau, dont vous possédez 100 % du code source — sans abonnements qui explosent avec votre\u00A0croissance.",
+  },
+  {
+    index: '03 /',
+    title: 'Des workflows IA encadrés et confidentiels',
+    body: "L'IA est intégrée uniquement aux étapes rentables (tri, extraction, synthèse) via des harnais vérifiables, avec une formation concrète de vos\u00A0équipes.",
+  },
+];
+
+const services = [
+  {
+    index: '01 /',
+    title: 'Développement logiciel sur-mesure',
+    href: '/services/developpement-logiciel',
+    cadence: 'Première version livrée en 3 à 6 semaines',
+    description:
+      "Applications web métier, tableaux de bord opérationnels, portails clients et automatisations. Vous êtes propriétaire à 100 % d'un logiciel rapide qui simplifie le quotidien de vos\u00A0équipes.",
+  },
+  {
+    index: '02 /',
+    title: 'Intégration IA & Harnais IA',
+    href: '/services/integration-ia-harnais',
+    cadence: 'Prototype vérifiable sur vos dossiers en 1 à 2 semaines',
+    description:
+      "Des « harnais IA » qui encadrent les modèles sur vos documents internes pour garantir des résultats fiables, vérifiables et strictement\u00A0confidentiels.",
+  },
+  {
+    index: '03 /',
+    title: 'Formation IA en entreprise',
+    href: '/services/formation-ia-entreprise',
+    cadence: 'Ateliers pratiques de ½ journée à 2 jours · 66 & France',
+    description:
+      "Sessions 100 % pratiques construites sur vos vrais cas métier. Vos collaborateurs repartent autonomes avec des méthodes claires et des réflexes de confidentialité\u00A0solides.",
+  },
+];
+
+const steps = [
+  {
+    index: '01 /',
+    title: 'Audit gratuit & cadrage chiffré',
+    body: "En 30 minutes d'échange ciblé, on identifie où vos équipes perdent du temps et ce qui est rentable à construire. Vous recevez sous 48h un périmètre forfaitaire sans\u00A0surprise.",
+  },
+  {
+    index: '02 /',
+    title: 'Développement itératif & démos hebdomadaires',
+    body: "Pas d'effet tunnel pendant des mois. Vous testez une première version fonctionnelle très vite et on ajuste ensemble selon les retours réels de vos\u00A0utilisateurs.",
+  },
+  {
+    index: '03 /',
+    title: 'Livraison clé en main & autonomie complète',
+    body: "Mise en production propre, documentation claire et prise en main avec vos équipes. Vous gardez la maîtrise totale de votre outil et de son code\u00A0source.",
+  },
+];
+---
+
+<Layout
+  title="ELIAN B. — Elian Bourdil, Développeur logiciel sur-mesure & IA à Perpignan (66) & France"
+  description="Elian Bourdil, développeur logiciel indépendant à Perpignan (66). Création d'outils métier sur-mesure, intégration IA fiable (harnais IA) et formation IA pratique pour PME en France."
+  ogImage="/images/service-dev.webp"
+>
+  <!-- HERO PLEIN ÉCRAN — GRILLE SUISSE ASYMÉTRIQUE -->
+  <section class="flex min-h-[calc(100svh-5rem)] items-center py-16 sm:py-24">
+    <div class="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-display text-ink sm:text-5xl lg:text-[3.75rem]">
+            Logiciels sur-mesure &amp; IA pragmatique pour entreprises.
+          </h1>
+
+          <p class="mt-8 max-w-[52ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+            J'accompagne les dirigeants et PME à Perpignan et partout en France pour construire des outils métier durables, automatiser leurs tâches chronophages et former leurs équipes — en direct, sans complexité\u00A0inutile.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact"
+              class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            >
+              <span>Discuter de votre projet</span>
+              <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#services"
+              class="btn-tactile inline-flex items-center justify-center rounded-md border border-line bg-canvas px-6 py-3.5 text-sm font-semibold text-ink hover:bg-surface hover:text-cta-text"
+            >
+              Découvrir mes services
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <TensorCanvas />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 — CONSTAT & APPROCHE (GRILLE 4/8 OUVERTE, ZÉRO CARTE) -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl lg:text-[2.75rem]">
+            Supprimer les frictions qui ralentissent vos équipes.
+          </h2>
+          <p class="mt-6 max-w-[40ch] text-base leading-relaxed text-ink-secondary">
+            Un bon logiciel ne complique pas le quotidien : il s'efface devant votre métier et sécurise votre croissance.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+          {
+            principles.map((item) => (
+              <div class="py-10 first:pt-0 last:pb-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
+                    {item.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-display text-xl font-semibold tracking-display text-ink sm:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC FOCAL LARGE & CENTRÉ — RESPIRATION VISUELLE -->
+  <section class="py-8 sm:py-16">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <figure>
+        <div class="overflow-hidden rounded-lg bg-surface">
+          <img
+            src="/images/about-architecture.webp"
+            alt="Architecture contemporaine méditerranéenne en pierre calcaire et béton lisse"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            style="view-transition-name: photo-about-arch;"
+            class="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
+          />
+        </div>
+        <figcaption class="mt-5 flex flex-col justify-between gap-2 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <span>Elian Bourdil — Développeur indépendant à Perpignan (66)</span>
+          <span class="font-mono">Sur site en Occitanie · À distance partout en France</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — SERVICES (GRILLE 4/8 OUVERTE, LISTE INDEXÉE) -->
+  <section id="services" class="scroll-mt-24 border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl lg:text-[2.75rem]">
+            Trois leviers concrets de productivité.
+          </h2>
+          <p class="mt-6 max-w-[40ch] text-base leading-relaxed text-ink-secondary">
+            Des interventions claires, chiffrées au forfait avant démarrage et orientées retour sur investissement.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+          {
+            services.map((service) => (
+              <a
+                href={service.href}
+                class="group block py-10 transition-colors first:pt-0 last:pb-0"
+              >
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
+                    {service.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="font-display text-xl font-semibold tracking-display text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-2xl">
+                        {service.title}
+                      </h3>
+                      <span class="kinetic-arrow shrink-0 font-mono text-base text-ink-muted" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+                    <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
+                      {service.description}
+                    </p>
+                    <p class="mt-4 font-mono text-xs text-ink-muted">
+                      {service.cadence}
+                    </p>
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — MÉTHODE EN 3 ÉTAPES (GRILLE 5/7) -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl lg:text-[2.75rem]">
+            Une collaboration directe, du cadrage à la mise en route.
+          </h2>
+          <p class="mt-6 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
+            Vous échangez directement avec la personne qui analyse votre besoin, écrit le code et forme vos équipes.
+          </p>
+          <div class="mt-8">
+            <a href="/a-propos" class="kinetic-link text-sm font-semibold text-ink">
+              <span>Pourquoi travailler avec un indépendant</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-7 lg:border-t-0">
+          {
+            steps.map((step) => (
+              <div class="py-10 first:pt-0 last:pb-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
+                    {step.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-display text-xl font-semibold tracking-display text-ink">
+                      {step.title}
+                    </h3>
+                    <p class="mt-3 max-w-[56ch] text-base leading-relaxed text-ink-secondary">
+                      {step.body}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOC FOCAL LAB & R&D — RESPIRATION VISUELLE -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Un laboratoire R&amp;D en coulisses pour tester avant de conseiller.
+          </h2>
+          <p class="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+            En parallèle des missions clients, je maintiens un banc d'essai dédié à l'inférence IA locale, à l'optimisation mémoire et aux harnais déterministes. Pour votre PME, c'est la garantie de choix techniques éprouvés et\u00A0durables.
+          </p>
+          <div class="mt-8">
+            <a href="/lab" class="kinetic-link text-sm font-semibold text-ink">
+              <span>Explorer le Lab &amp; mes prototypes</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="/lab"
+          class="group block overflow-hidden rounded-lg bg-surface lg:col-span-6"
+          aria-label="Explorer le Lab R&D d'Elian Bourdil"
+        >
+          <img
+            src="/images/lab-silicon.webp"
+            alt="Macro photographie d'une puce en silicium sombre avec un subtil reflet bleu cobalt"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            style="view-transition-name: photo-lab-silicon;"
+            class="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:scale-[1.03]"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIMAX CONVERSION FINAL — OUVERT & AÉRÉ -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-3xl font-bold leading-[1.08] tracking-display text-ink sm:text-4xl lg:text-5xl">
+            Parlons de votre outil métier, d'une automatisation IA ou d'une formation.
+          </h2>
+          <p class="mt-6 max-w-[56ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+            Premier échange gratuit de 30 minutes avec Elian Bourdil pour évaluer la faisabilité et le retour sur investissement de votre projet. Réponse écrite sous 24h\u00A0ouvrées.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
+          <a
+            href="/contact"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          >
+            <span>Prendre contact</span>
+            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="mailto:contact@elianb.dev"
+            class="btn-tactile inline-flex items-center justify-center rounded-md border border-line bg-canvas px-5 py-4 font-mono text-xs font-medium text-ink hover:bg-surface hover:text-cta-text"
+          >
+            contact@elianb.dev
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

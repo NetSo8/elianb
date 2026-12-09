@@ -1,0 +1,54 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  index?: string;
+  heading?: string;
+  items: FaqItem[];
+}
+
+const {
+  heading = 'Questions fréquentes',
+  items,
+} = Astro.props;
+---
+
+<section class="border-t border-line py-28 sm:py-36 lg:py-44">
+  <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+    <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+          {heading}
+        </h2>
+      </div>
+
+      <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+        {
+          items.map((item, idx) => (
+            <details class="group py-7 first:pt-0 last:pb-0" open={idx === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                <h3 class="font-display text-base font-semibold text-ink transition-colors group-hover:text-cta-text sm:text-lg">
+                  {item.question}
+                </h3>
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center font-mono text-base text-ink-muted transition-transform duration-200 group-open:rotate-45 group-hover:text-cta-text"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <div class="pt-4">
+                <p class="max-w-[58ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
+                  {item.answer}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elianb.dev/sitemap-index.xml

@@ -1,0 +1,118 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-canvas">
+  <div class="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
+      <!-- Colonne identité & ancrage géographique -->
+      <div class="md:col-span-5">
+        <a
+          href="/"
+          class="font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
+        >
+          ELIAN B.
+        </a>
+        <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
+          Elian Bourdil — Développeur logiciel indépendant. Outils métier durables, intégration IA pragmatique et formation d'équipes.
+        </p>
+        <p class="mt-6 font-mono text-xs text-ink-muted">
+          Perpignan (66) · Occitanie &amp; France entière
+        </p>
+      </div>
+
+      <!-- Colonne Services -->
+      <div class="md:col-span-4">
+        <p class="font-mono text-xs font-medium tracking-[0.04em] text-ink-muted">
+          Services entreprise
+        </p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a
+              href="/services/developpement-logiciel"
+              class="text-ink-secondary transition-colors hover:text-cta-text"
+            >
+              Développement logiciel sur-mesure
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services/integration-ia-harnais"
+              class="text-ink-secondary transition-colors hover:text-cta-text"
+            >
+              Intégration IA &amp; Harnais IA
+            </a>
+          </li>
+          <li>
+            <a
+              href="/services/formation-ia-entreprise"
+              class="text-ink-secondary transition-colors hover:text-cta-text"
+            >
+              Formation IA en entreprise (66 &amp; France)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne Navigation & Contact direct -->
+      <div class="md:col-span-3">
+        <p class="font-mono text-xs font-medium tracking-[0.04em] text-ink-muted">
+          Navigation &amp; contact
+        </p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a href="/" class="text-ink-secondary transition-colors hover:text-cta-text">Accueil</a>
+          </li>
+          <li>
+            <a href="/lab" class="text-ink-secondary transition-colors hover:text-cta-text">Lab &amp; Veille R&amp;D</a>
+          </li>
+          <li>
+            <a href="/a-propos" class="text-ink-secondary transition-colors hover:text-cta-text">À propos</a>
+          </li>
+          <li>
+            <a href="/contact" class="text-ink-secondary transition-colors hover:text-cta-text">Contact &amp; Devis</a>
+          </li>
+        </ul>
+
+        <div class="mt-6 pt-2 text-sm">
+          <a
+            href="mailto:contact@elianb.dev"
+            class="font-mono text-xs font-medium text-ink transition-colors hover:text-cta-text"
+          >
+            contact@elianb.dev
+          </a>
+          <div class="mt-3 flex items-center gap-5 font-mono text-xs text-ink-secondary">
+            <a
+              href="https://github.com/elianb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-cta-text"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/elian-bourdil"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-cta-text"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre légale inférieure -->
+    <div class="mt-16 flex flex-col justify-between gap-4 border-t border-line pt-8 font-mono text-xs text-ink-muted sm:flex-row sm:items-center">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="tabular-nums">© {year} Elian Bourdil (ELIAN B.)</span>
+        <span>·</span>
+        <a href="/mentions-legales" class="text-ink-secondary transition-colors hover:text-cta-text">
+          Mentions légales &amp; Confidentialité
+        </a>
+      </div>
+      <span>Site statique éco-conçu · Zéro cookie publicitaire</span>
+    </div>
+  </div>
+</footer>

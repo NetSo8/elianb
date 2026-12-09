@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InferenceBench from '../components/InferenceBench.astro';
+
+const explorations = [
+  {
+    index: '01 /',
+    title: 'Inférence IA locale & quantification',
+    summary:
+      "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale, sans cloud externe. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour savoir quand un modèle compact suffit à traiter des documents d'entreprise en toute confidentialité.",
+    href: '/services/integration-ia-harnais',
+    linkLabel: 'Voir comment j’applique cela en PME',
+  },
+  {
+    index: '02 /',
+    title: 'Outils locaux haute performance & sobriété mémoire',
+    summary:
+      "Conception d'utilitaires systèmes, moteurs d'indexation instantanés et pipelines de traitement optimisés (C++20 / TypeScript) pour démarrer en quelques millisecondes — afin de bâtir des applications métier rapides et sobres en hébergement.",
+    href: '/services/developpement-logiciel',
+    linkLabel: 'Découvrir le développement sur-mesure',
+  },
+  {
+    index: '03 /',
+    title: 'Prototypes d’agents & harnais déterministes',
+    summary:
+      "Moteurs d'encadrement pour modèles IA : validation stricte de schémas de sortie, journaux rejouables étape par étape, plafonnement des coûts et tests de non-régression avant toute mise en production.",
+    href: '/services/integration-ia-harnais',
+    linkLabel: 'Explorer les harnais IA entreprise',
+  },
+];
+---
+
+<Layout
+  title="Lab & Veille R&D — Inférence IA locale, performance & prototypes | ELIAN B."
+  description="Le laboratoire personnel d'Elian Bourdil : explorations en inférence IA locale, optimisation logicielle et prototypes de harnais IA déterministes."
+  ogImage="/images/lab-silicon.webp"
+>
+  <!-- EN-TÊTE LAB ÉDITORIAL -->
+  <section class="py-24 sm:py-32 lg:py-40">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="max-w-4xl">
+        <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-display text-ink sm:text-5xl lg:text-[3.5rem]">
+          Un laboratoire personnel pour tester avant de conseiller.
+        </h1>
+        <p class="mt-8 max-w-[58ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Prototypes personnels, mesures matérielles et veille continue autour de l'inférence locale et de la sobriété logicielle — un terrain concret qui nourrit la fiabilité des{' '}
+          <a href="/services/developpement-logiciel" class="kinetic-link font-medium text-ink">
+            <span>outils développés pour mes clients</span>
+          </a>.
+        </p>
+      </div>
+
+      <!-- Bloc focal large : visuel + banc interactif -->
+      <div class="mt-20 grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="overflow-hidden rounded-lg bg-surface lg:col-span-7">
+          <img
+            src="/images/lab-silicon.webp"
+            alt="Macro photographie d'un wafer en silicium sombre avec un reflet optique bleu cobalt sur un circuit"
+            width="1376"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+            style="view-transition-name: photo-lab-silicon;"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div class="lg:col-span-5">
+          <InferenceBench />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 CHANTIERS EN GRILLE ASYMÉTRIQUE 4/8 (ZÉRO CARTE FERMÉE) -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Trois chantiers continus.
+          </h2>
+          <p class="mt-6 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
+            Chaque expérimentation répond à une contrainte réelle rencontrée sur le terrain.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+          {
+            explorations.map((exp) => (
+              <article class="py-10 first:pt-0 last:pb-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
+                    {exp.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-display text-xl font-semibold tracking-display text-ink sm:text-2xl">
+                      {exp.title}
+                    </h3>
+                    <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
+                      {exp.summary}
+                    </p>
+                    <div class="mt-5">
+                      <a href={exp.href} class="kinetic-link text-sm font-semibold text-ink">
+                        <span>{exp.linkLabel}</span>
+                        <span class="kinetic-arrow" aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSERELLE VERS LES SERVICES ENTREPRISE -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Vous cherchez une application concrète et fiable pour votre PME ?
+          </h2>
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+            Toute cette veille technique a un seul but : vous conseiller honnêtement et construire des outils simples qui fonctionnent du premier coup.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
+          <a
+            href="/services/integration-ia-harnais"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          >
+            <span>Voir l’intégration IA</span>
+            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/contact"
+            class="btn-tactile inline-flex items-center justify-center rounded-md border border-line bg-canvas px-5 py-3.5 text-sm font-medium text-ink hover:bg-surface hover:text-cta-text"
+          >
+            Me contacter
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

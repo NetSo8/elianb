@@ -1,0 +1,202 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  {
+    index: '01 /',
+    title: 'Parler vrai et chiffrer clairement',
+    body: "Pas de promesses magiques ni de jargon pour gonfler un devis. Si votre problème se résout en trois jours avec une automatisation simple plutôt qu'avec une usine à gaz, je vous le dis dès le premier rendez-vous.",
+  },
+  {
+    index: '02 /',
+    title: 'Construire du logiciel propre et durable',
+    body: "Un outil d'entreprise est un investissement sur plusieurs années. J'écris un code ordonné, rapide, économe en ressources et documenté, simple à faire évoluer dans le temps.",
+  },
+  {
+    index: '03 /',
+    title: 'Respecter la confidentialité de vos données',
+    body: "Qu'il s'agisse d'un logiciel métier ou d'une intégration IA, vos fichiers clients et votre savoir-faire restent sous votre contrôle, hébergés proprement et protégés par défaut.",
+  },
+];
+
+const comparisons = [
+  {
+    index: '01 /',
+    criterion: 'Interlocuteur au quotidien',
+    agency: 'Commercial, puis chef de projet, puis développeurs qui tournent.',
+    indep: 'Vous échangez en direct avec la personne qui conçoit, code et livre votre outil.',
+  },
+  {
+    index: '02 /',
+    criterion: 'Utilisation de votre budget',
+    agency: 'Une part importante finance la structure et les strates de gestion.',
+    indep: '100 % de votre investissement part dans l’analyse et la réalisation.',
+  },
+  {
+    index: '03 /',
+    criterion: 'Réactivité & ajustements',
+    agency: 'Tickets, comités et délais administratifs au moindre changement.',
+    indep: 'Circuit court immédiat : un appel ou un message suffit pour arbitrer et avancer.',
+  },
+  {
+    index: '04 /',
+    criterion: 'Choix technologiques',
+    agency: 'Tendance à vendre la solution la plus lourde ou des licences partenaires.',
+    indep: 'Conseil neutre : l’outil le plus simple, durable et rentable pour votre métier.',
+  },
+];
+---
+
+<Layout
+  title="À propos — Elian Bourdil, développeur logiciel indépendant à Perpignan (66) | ELIAN B."
+  description="Découvrez le parcours et l'approche d'Elian Bourdil, développeur logiciel indépendant basé à Perpignan (Pyrénées-Orientales, 66) : pragmatisme, transparence et outils durables."
+  ogImage="/images/about-architecture.webp"
+>
+  <!-- EN-TÊTE À PROPOS ÉDITORIAL (GRILLE 7/5) -->
+  <section class="py-24 sm:py-32 lg:py-40">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h1 class="font-display text-4xl font-bold leading-[1.06] tracking-display text-ink sm:text-5xl lg:text-[3.5rem]">
+            L’exigence technique au service de la simplicité quotidienne.
+          </h1>
+
+          <div class="mt-8 max-w-[58ch] space-y-5 text-base leading-relaxed text-ink-secondary">
+            <p>
+              Je m'appelle <strong class="font-semibold text-ink">Elian Bourdil</strong>, développeur logiciel indépendant installé à <strong class="font-semibold text-ink">Perpignan (66)</strong>. J'accompagne les dirigeants de PME et responsables opérationnels qui veulent moderniser leurs outils sans s'enfermer dans la complexité.
+            </p>
+            <p>
+              La technologie évolue vite, mais sur le terrain les besoins fondamentaux restent les mêmes : gagner du temps, éviter les erreurs coûteuses, maîtriser ses coûts fixes et garder le contrôle sur ses données.
+            </p>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-5">
+          <div class="overflow-hidden rounded-lg bg-surface">
+            <img
+              src="/images/about-architecture.webp"
+              alt="Architecture contemporaine méditerranéenne en pierre calcaire chaude et béton lisse"
+              width="1376"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+              style="view-transition-name: photo-about-arch;"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-5 flex items-center justify-between font-mono text-xs text-ink-muted">
+            <span>Perpignan (66000)</span>
+            <span>Occitanie &amp; France entière</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEURS & ENGAGEMENTS (GRILLE 4/8 OUVERTE) -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Trois engagements sur chaque mission.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+          {
+            values.map((v) => (
+              <article class="py-10 first:pt-0 last:pb-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1.5">
+                    {v.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-display text-xl font-semibold tracking-display text-ink sm:text-2xl">
+                      {v.title}
+                    </h3>
+                    <p class="mt-3 max-w-[58ch] text-base leading-relaxed text-ink-secondary">
+                      {v.body}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDÉPENDANT VS AGENCE (GRILLE 4/8 OUVERTE) -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Pourquoi un indépendant plutôt qu’une agence ?
+          </h2>
+        </div>
+
+        <div class="divide-y divide-line border-t border-line lg:col-span-8 lg:border-t-0">
+          {
+            comparisons.map((row) => (
+              <div class="py-9 first:pt-0 last:pb-0">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:gap-6">
+                  <span class="font-mono text-xs font-medium text-ink-muted sm:col-span-2 sm:pt-1">
+                    {row.index}
+                  </span>
+                  <div class="sm:col-span-10">
+                    <h3 class="font-display text-lg font-semibold text-ink">
+                      {row.criterion}
+                    </h3>
+                    <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                      <div>
+                        <span class="block font-mono text-xs text-ink-muted">Agence classique</span>
+                        <p class="mt-1.5 max-w-[34ch] text-sm leading-relaxed text-ink-secondary">{row.agency}</p>
+                      </div>
+                      <div>
+                        <span class="block font-mono text-xs font-medium text-ink">Avec ELIAN B.</span>
+                        <p class="mt-1.5 max-w-[34ch] text-sm leading-relaxed text-ink">{row.indep}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAS DE PAGE -->
+  <section class="border-t border-line py-28 sm:py-36 lg:py-44">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-3xl font-semibold leading-[1.1] tracking-display text-ink sm:text-4xl">
+            Faisons connaissance autour de votre projet.
+          </h2>
+          <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+            Autour d'un café à Perpignan ou lors d'un appel vidéo de 30 minutes, sans engagement.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-4 lg:col-span-5 lg:justify-end">
+          <a
+            href="/contact"
+            class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          >
+            Prendre contact →
+          </a>
+          <a
+            href="/lab"
+            class="btn-tactile inline-flex items-center justify-center rounded-md border border-line bg-canvas px-5 py-3.5 text-sm font-medium text-ink hover:bg-surface hover:text-cta-text"
+          >
+            Découvrir mon Lab R&amp;D
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,270 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+
+const useCases = [
+  {
+    code: 'CAS 01',
+    title: 'Applications web & outils métier internes',
+    description:
+      "Remplacement de fichiers tableurs complexes ou de logiciels vieillissants par une interface web claire et rapide : suivi de chantiers ou de dossiers, planification d'équipes, gestion de stocks spécifiques, génération automatique de devis ou de rapports PDF.",
+  },
+  {
+    code: 'CAS 02',
+    title: 'Connexion d’outils (API) & automatisation de processus',
+    description:
+      "Vos logiciels actuels ne se parlent pas ? Je crée des passerelles fiables entre votre CRM, votre outil de facturation, votre boutique en ligne et vos boîtes mail pour supprimer les doubles saisies, fiabiliser vos chiffres et déclencher vos alertes automatiquement.",
+  },
+  {
+    code: 'CAS 03',
+    title: 'Tableaux de bord opérationnels & portails clients',
+    description:
+      "Regroupement de vos indicateurs clés (marges, commandes en cours, délais, activité) sur un tableau de bord lisible en un coup d'œil, ou création d'un espace client sécurisé permettant à vos partenaires de suivre leurs demandes 24h/24.",
+  },
+  {
+    code: 'CAS 04',
+    title: 'Refonte & accélération d’outils lents ou instables',
+    description:
+      "Votre application existante rame, plante régulièrement ou bloque vos évolutions commerciales ? J'audite l'existant, corrige les goulets d'étranglement et modernise votre base technique sans interrompre votre activité quotidienne.",
+  },
+];
+
+const benefits = [
+  {
+    metric: '100 %',
+    label: 'PROPRIÉTÉ DU CODE',
+    text: "Contrairement à une location SaaS où tout s'arrête si vous cessez de payer, le code source développé appartient à votre entreprise. Pas de coût caché par nouvel utilisateur.",
+  },
+  {
+    metric: 'ZÉRO',
+    label: 'FONCTION INUTILE',
+    text: "Chaque écran correspond exactement au vocabulaire et aux gestes de vos collaborateurs. La prise en main se fait en quelques minutes au lieu de semaines de formation.",
+  },
+  {
+    metric: 'DURABLE',
+    label: 'ARCHITECTURE PROPRE',
+    text: "Un code sobre, documenté et bâti sur des technologies standards éprouvées (TypeScript, bases SQL robustes), facile à maintenir et à faire évoluer pendant des années.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Combien de temps faut-il pour développer un outil métier sur-mesure ?',
+    answer:
+      "Pour une automatisation ciblée ou une connexion entre vos logiciels existants, comptez généralement 1 à 2 semaines. Pour une application web métier complète (tableau de bord, gestion opérationnelle, espace client), une première version utilisable en conditions réelles est le plus souvent livrée entre 3 et 8 semaines. Nous découpons toujours le projet par étapes afin que vous voyiez et utilisiez le résultat très vite.",
+  },
+  {
+    question: 'Suis-je réellement propriétaire du logiciel et du code source à la fin ?',
+    answer:
+      "Oui, intégralement. Dès le règlement de la prestation, la cession des droits et l'intégralité du code source documenté vous reviennent. Vous n'êtes jamais prisonnier d'une licence propriétaire ni lié par un abonnement logiciel obligatoire par salarié.",
+  },
+  {
+    question: 'Comment sont calculés vos tarifs et comment obtenir un devis ?',
+    answer:
+      "Chaque projet fait l'objet d'un devis forfaitaire clair après un premier échange gratuit de cadrage (30 à 45 minutes). Vous connaissez le budget exact, les livrables et le calendrier avant de démarrer. Si votre besoin est évolutif, nous pouvons également fonctionner par petits lots validés ensemble au fil de l'eau.",
+  },
+  {
+    question: 'Qui assure l’hébergement, les sauvegardes et la maintenance après la livraison ?',
+    answer:
+      "Je m'occupe de déployer votre outil sur un hébergement professionnel sécurisé en France ou en Europe avec sauvegardes automatiques quotidiennes, à votre nom. Après la mise en service, une période de garantie couvre tout ajustement, et je propose un forfait de maintenance léger et optionnel si vous souhaitez me confier le suivi technique et les futures évolutions.",
+  },
+  {
+    question: 'Intervenez-vous uniquement à Perpignan ou aussi à distance ?',
+    answer:
+      "Basé à Perpignan, je me déplace directement dans votre entreprise dans toutes les Pyrénées-Orientales (66) et en région Occitanie pour comprendre vos processus sur le terrain. J'accompagne également des PME partout en France à distance avec la même rigueur et des démonstrations hebdomadaires en visio.",
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<Layout
+  title="Développeur logiciel à Perpignan (66) — Outils métier & applications web sur-mesure | ELIAN B."
+  description="Création de logiciels et applications web sur-mesure pour PME à Perpignan (66) et en France : outils métier internes, automatisations, tableaux de bord et connexions API. Devis clair."
+  ogImage="/images/service-dev.webp"
+  extraJsonLd={faqSchema}
+>
+  <!-- EN-TÊTE SERVICE ÉDITORIAL -->
+  <section class="py-20 sm:py-28 lg:py-32">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10">
+      <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
+        <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">Développement logiciel sur-mesure</span>
+      </nav>
+
+      <div class="mt-8 grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h1 class="font-display text-3xl font-bold leading-[1.1] tracking-display text-ink sm:text-5xl">
+            Développement logiciel &amp; outils métier sur-mesure pour PME.
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+            Basé à <strong class="font-semibold text-ink">Perpignan (Pyrénées-Orientales, 66)</strong> et disponible partout en France, je conçois des applications web robustes, des automatisations et des outils internes qui s'adaptent exactement à votre façon de travailler — pour éliminer les tâches répétitives et fiabiliser vos opérations.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="/contact?sujet=dev"
+              class="inline-flex items-center justify-center rounded-md bg-cta px-6 py-3.5 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+            >
+              Demander un cadrage &amp; devis gratuit
+            </a>
+            <a
+              href="/services/integration-ia-harnais"
+              class="inline-flex items-center justify-center rounded-md border border-line bg-surface px-5 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
+            >
+              Voir aussi : Intégration IA →
+            </a>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-5">
+          <div class="overflow-hidden rounded-lg bg-surface">
+            <img
+              src="/images/service-dev.webp"
+              alt="Blocs mécaniques en aluminium anodisé mat disposés avec précision sur une pierre claire"
+              width="1376"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+              style="view-transition-name: photo-service-dev;"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- POURQUOI LE SUR-MESURE EN PME -->
+  <section class="bg-surface py-28 lg:py-36">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+
+        <h2 class="font-display text-3xl font-semibold tracking-display text-ink sm:text-4xl">
+            Quand vos tableurs débordent et que les logiciels du commerce vous brident.
+          </h2>
+
+          <div class="mt-6 max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
+            <p>
+              Dans la majorité des TPE et PME, l'organisation informatique grandit par empilement : un logiciel de devis d'un côté, un logiciel comptable de l'autre, une boîte mail partagée et cinq fichiers Excel devenus si fragiles que plus personne n'ose toucher aux formules. Tant que l'équipe compte trois personnes, cela tient. Dès que l'activité accélère, chaque dossier demande des vérifications manuelles interminables.
+            </p>
+            <p>
+              Face à ce blocage, les logiciels « tout-en-un » du marché imposent souvent un dilemme frustrant : payer un abonnement mensuel élevé pour chaque collaborateur tout en devant tordre votre propre savoir-faire métier pour entrer dans leurs cases rigides.
+            </p>
+            <p>
+              Un <strong class="font-semibold text-ink">outil métier développé sur-mesure</strong> prend le problème à l'envers : on conserve vos logiciels existants qui fonctionnent bien, et l'on construit uniquement la pièce manquante — rapide, claire et connectée — qui fluidifie votre chaîne de valeur de bout en bout.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-5 lg:col-span-5">
+          {
+            benefits.map((b) => (
+              <div class="rounded-lg border border-line/70 bg-canvas p-7">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-display text-2xl font-bold text-ink">{b.metric}</span>
+                  <span class="font-mono text-xs tracking-[0.06em] text-ink-muted">{b.label}</span>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-ink-secondary">{b.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CE QUE JE CONÇOIS CONCRÈTEMENT -->
+  <section class="py-28 lg:py-36">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10">
+      <div class="max-w-2xl">
+
+        <h2 class="font-display text-3xl font-semibold tracking-display text-ink sm:text-4xl">
+          Des réalisations concrètes orientées gain de temps.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          useCases.map((uc) => (
+            <article class="rounded-lg border border-line/70 bg-surface p-8 sm:p-10">
+              <h3 class="font-display text-xl font-semibold tracking-display text-ink">
+                {uc.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {uc.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS QUALITÉ & MÉTHODE -->
+  <section class="pb-28 lg:pb-36">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+
+        <h2 class="font-display text-3xl font-semibold tracking-display text-ink sm:text-4xl">
+            Un interlocuteur unique qui comprend vos enjeux économiques.
+          </h2>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary">
+            En travaillant en direct avec un développeur indépendant expérimenté plutôt qu'avec une structure multipliant les intermédiaires commerciaux, chaque euro investi finance directement la qualité de votre outil. Je m'engage sur un langage clair, des démonstrations régulières et une application rapide qui ne laisse jamais vos équipes bloquées.
+          </p>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+            Et lorsque votre outil métier est prêt, nous pouvons facilement y greffer des briques d'<a href="/services/integration-ia-harnais" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">automatisation par IA encadrée</a> ou <a href="/services/formation-ia-entreprise" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">former vos équipes</a> pour démultiplier les gains de productivité.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-line/70 bg-surface p-8 sm:p-10 lg:col-span-5">
+          <p class="font-mono text-xs tracking-[0.08em] text-ink-muted">
+            VOTRE PROJET EN 3 POINTS
+          </p>
+          <ul class="mt-5 space-y-3.5 text-sm text-ink">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>Échange initial gratuit de 30 min (à Perpignan ou en visio)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>Proposition écrite chiffrée avec planning précis</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>Livraison clé en main, formation et code 100 % à vous</span>
+            </li>
+          </ul>
+          <a
+            href="/contact?sujet=dev"
+            class="mt-8 inline-flex w-full items-center justify-center rounded-md bg-cta px-5 py-3.5 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+          >
+            Parler de mon besoin logiciel →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + JSON-LD -->
+  <FaqSection
+    index="04 · FAQ"
+    heading="Questions fréquentes sur le développement sur-mesure"
+    items={faqs}
+  />
+</Layout>
