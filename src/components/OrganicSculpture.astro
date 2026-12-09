@@ -1,14 +1,14 @@
 ---
-// Sculpture organique 3D vivante — conforme elianb-procedural-3d :
-// - Sphère topologique haute densité déformée par un shader 3D Simplex/Curl Noise lent et fluide
-// - Matériau soyeux/mat avec clearcoat subtil, éclairage studio 3 points et reflets #225BFF sur les courbes d'inflexion
-// - Respiration autonome, étirement à ressort amorti au curseur, rotation douce au scroll
-// - dpr <= 2, pause hors viewport (IntersectionObserver), zéro alloc dans la boucle, fallback SVG doux sur mobile
+// Sculpture organique 3D vivante — Overdrive Direction A :
+// - Matériau porcelaine soyeuse avec dispersion Fresnel #225BFF (Light) / #668FFF (Dark) sur les courbes d'inflexion
+// - Attraction magnétique par ressort amorti + onde de choc radiale au clic
+// - Inclinaison douce couplée à la vélocité du scroll
+// - Strictement conforme elianb-procedural-3d (dpr <= 2, pause hors viewport, zéro alloc, fallback SVG mobile)
 ---
 
 <div
   id="organic-sculpture-root"
-  class="relative flex h-full min-h-[260px] w-full items-center justify-center select-none sm:min-h-[340px] lg:min-h-[520px]"
+  class="relative flex h-full min-h-[260px] w-full items-center justify-center select-none sm:min-h-[340px] md:cursor-grab md:active:cursor-grabbing lg:min-h-[520px]"
   aria-hidden="true"
 >
   <div id="organic-sculpture-mount" class="absolute inset-0 z-0 hidden"></div>
@@ -93,16 +93,17 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0, 0.2, 5.6);
+    camera.position.set(0, 0.15, 5.6);
 
-    // Sphère haute densité pour une déformation soyeuse sans facettes
     const geometry = new THREE.SphereGeometry(1.58, 96, 96);
 
     const uniforms = {
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
-      uBaseColor: { value: new THREE.Color('#E8E4DB') },
+      uPulseAge: { value: 10.0 },
+      uPulseDir: { value: new THREE.Vector3(0, 0, 1) },
+      uBaseColor: { value: new THREE.Color('#F0ECE3') },
       uShadowColor: { value: new THREE.Color('#B5B0A4') },
       uAccentColor: { value: new THREE.Color('#225BFF') },
       uIsDark: { value: 0 },
@@ -112,9 +113,9 @@
       const styles = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       uniforms.uIsDark.value = isDark ? 1.0 : 0.0;
-      uniforms.uBaseColor.value.set(isDark ? '#24221E' : '#EAE6DD');
+      uniforms.uBaseColor.value.set(isDark ? '#24221E' : '#F2EFE8');
       uniforms.uShadowColor.value.set(
-        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#3D3932' : '#B5B0A4')
+        styles.getPropertyValue('--tensor-node-mid').trim() || (isDark ? '#3D3932' : '#BEB9AD')
       );
       uniforms.uAccentColor.value.set(
         styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
@@ -130,11 +131,13 @@
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uHover;
+        uniform float uPulseAge;
+        uniform vec3 uPulseDir;
         varying vec3 vNormal;
         varying vec3 vViewPos;
         varying float vCurvature;
+        varying float vPulseRing;
 
-        // 3D Simplex-style smooth curl/organic noise
         vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
         vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
         vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
@@ -183,13 +186,21 @@
           return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
         }
 
+        float pulseWave(vec3 n) {
+          if (uPulseAge > 2.2) return 0.0;
+          float ang = acos(clamp(dot(n, normalize(uPulseDir)), -1.0, 1.0));
+          float front = uPulseAge * 2.6;
+          float diff = ang - front;
+          return exp(-diff * diff * 14.0) * (1.0 - uPulseAge / 2.2) * 0.22;
+        }
+
         float disp(vec3 n) {
-          float t = uTime * 0.28;
-          float n1 = snoise(n * 1.15 + vec3(t, -t * 0.7, t * 0.4));
-          float n2 = snoise(n * 2.15 - vec3(t * 0.6, t * 0.8, -t * 0.5)) * 0.35;
-          float mousePull = dot(normalize(n), normalize(vec3(uMouse.x, -uMouse.y, 0.85)));
-          float stretch = smoothstep(0.2, 1.0, mousePull) * 0.24 * uHover;
-          return (n1 + n2) * 0.24 + stretch;
+          float t = uTime * 0.26;
+          float n1 = snoise(n * 1.12 + vec3(t, -t * 0.72, t * 0.38));
+          float n2 = snoise(n * 2.2 - vec3(t * 0.58, t * 0.82, -t * 0.45)) * 0.34;
+          float mousePull = dot(n, normalize(vec3(uMouse.x, -uMouse.y, 0.82)));
+          float stretch = smoothstep(0.15, 1.0, mousePull) * 0.28 * uHover;
+          return (n1 + n2) * 0.23 + stretch + pulseWave(n);
         }
 
         void main() {
@@ -197,7 +208,6 @@
           float d = disp(n);
           vec3 displaced = position + n * d;
 
-          // Approximation analytique de la normale déformée pour un rendu clearcoat soyeux
           vec3 tangent = normalize(abs(n.y) < 0.99 ? cross(n, vec3(0.0, 1.0, 0.0)) : cross(n, vec3(1.0, 0.0, 0.0)));
           vec3 bitangent = normalize(cross(n, tangent));
           float eps = 0.04;
@@ -207,6 +217,7 @@
           if (dot(newNormal, n) < 0.0) newNormal = -newNormal;
 
           vCurvature = d;
+          vPulseRing = pulseWave(n) * 4.5;
           vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
           vViewPos = -mvPos.xyz;
           vNormal = normalize(normalMatrix * newNormal);
@@ -221,32 +232,37 @@
         varying vec3 vNormal;
         varying vec3 vViewPos;
         varying float vCurvature;
+        varying float vPulseRing;
 
         void main() {
           vec3 N = normalize(vNormal);
           vec3 V = normalize(vViewPos);
 
-          // Éclairage studio doux 3 points
-          vec3 keyDir = normalize(vec3(0.6, 0.8, 0.7));
-          vec3 fillDir = normalize(vec3(-0.7, 0.2, 0.5));
-          vec3 rimDir = normalize(vec3(-0.3, -0.6, -0.8));
+          // Éclairage studio porcelaine 3 points
+          vec3 keyDir = normalize(vec3(0.55, 0.85, 0.65));
+          vec3 fillDir = normalize(vec3(-0.75, 0.15, 0.5));
 
           float key = max(dot(N, keyDir), 0.0);
-          float fill = max(dot(N, fillDir), 0.0) * 0.4;
-          float rim = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+          float fill = max(dot(N, fillDir), 0.0) * 0.42;
+          float ndotv = max(dot(N, V), 0.0);
 
-          // Clearcoat spéculaire subtil
+          // Dispersion Fresnel soyeuse sur les bords rasants
+          float fresnel = pow(1.0 - ndotv, 3.0);
+          float fresnelSoft = pow(1.0 - ndotv, 1.8);
+
+          // Clearcoat porcelaine net
           vec3 H = normalize(keyDir + V);
-          float clearcoat = pow(max(dot(N, H), 0.0), 42.0) * 0.32;
+          float clearcoat = pow(max(dot(N, H), 0.0), 56.0) * 0.42;
 
-          // Reflet bleu #225BFF uniquement sur les courbes d'inflexion / crêtes
-          float inflection = smoothstep(0.06, 0.28, vCurvature) * (0.35 + rim * 0.85);
+          // Reflet bleu #225BFF sur les courbes d'inflexion + onde de choc au clic
+          float inflection = smoothstep(0.05, 0.28, vCurvature) * (0.3 + fresnelSoft * 0.85);
+          float accentMix = clamp(inflection * 0.72 + fresnel * 0.48 + vPulseRing * 0.65, 0.0, 0.92);
 
-          vec3 col = mix(uShadowColor, uBaseColor, clamp(key * 0.75 + fill + 0.22, 0.0, 1.0));
-          col += vec3(clearcoat) * (uIsDark > 0.5 ? 0.55 : 0.85);
-          col = mix(col, uAccentColor, clamp(inflection * 0.78 + rim * 0.24, 0.0, 0.85));
+          vec3 col = mix(uShadowColor, uBaseColor, clamp(key * 0.78 + fill + 0.22, 0.0, 1.0));
+          col += vec3(clearcoat) * (uIsDark > 0.5 ? 0.5 : 0.92);
+          col = mix(col, uAccentColor, accentMix);
 
-          gl_FragColor = vec4(col, 0.98);
+          gl_FragColor = vec4(col, 0.985);
         }
       `,
     });
@@ -262,6 +278,8 @@
     let velMy = 0;
     let isHovering = false;
     let scrollRot = 0;
+    let scrollTilt = 0;
+    let lastScrollY = window.scrollY;
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = root.getBoundingClientRect();
@@ -274,12 +292,23 @@
       targetMy = 0;
       isHovering = false;
     };
+    const onPointerDown = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      uniforms.uPulseDir.value.set(nx, ny, 0.85).normalize();
+      uniforms.uPulseAge.value = 0.0;
+    };
     const onScroll = () => {
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
       scrollRot = window.scrollY * 0.0018;
+      scrollTilt = Math.max(-0.35, Math.min(0.35, scrollTilt + dy * 0.0016));
     };
 
     root.addEventListener('pointermove', onPointerMove, { passive: true });
     root.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    root.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => {
@@ -303,20 +332,25 @@
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
 
-      // Ressort amorti pour l'inertie physique au curseur
-      const stiffness = 24.0;
-      const damping = 6.5;
+      // Ressort amorti pour l'attraction magnétique du curseur
+      const stiffness = 26.0;
+      const damping = 6.2;
       velMx += ((targetMx - curMx) * stiffness - velMx * damping) * dt;
       velMy += ((targetMy - curMy) * stiffness - velMy * damping) * dt;
       curMx += velMx * dt;
       curMy += velMy * dt;
 
-      uniforms.uTime.value += dt;
-      uniforms.uMouse.value.set(curMx, curMy);
-      uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * Math.min(1, dt * 4.5);
+      scrollTilt *= Math.max(0, 1 - dt * 4.5);
 
-      mesh.rotation.y = uniforms.uTime.value * 0.12 + scrollRot + curMx * 0.25;
-      mesh.rotation.x = curMy * 0.18 + Math.sin(uniforms.uTime.value * 0.35) * 0.08;
+      uniforms.uTime.value += dt;
+      if (uniforms.uPulseAge.value < 3.0) uniforms.uPulseAge.value += dt;
+      uniforms.uMouse.value.set(curMx, curMy);
+      uniforms.uHover.value += ((isHovering ? 1 : 0) - uniforms.uHover.value) * Math.min(1, dt * 4.8);
+
+      mesh.rotation.y = uniforms.uTime.value * 0.12 + scrollRot + curMx * 0.28;
+      mesh.rotation.x = curMy * 0.2 + scrollTilt + Math.sin(uniforms.uTime.value * 0.35) * 0.08;
+      mesh.position.x = curMx * 0.14 * uniforms.uHover.value;
+      mesh.position.y = -curMy * 0.12 * uniforms.uHover.value;
 
       renderer.render(scene, camera);
     };
@@ -370,6 +404,7 @@
       window.removeEventListener('scroll', onScroll);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerleave', onPointerLeave);
+      root.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
       geometry.dispose();

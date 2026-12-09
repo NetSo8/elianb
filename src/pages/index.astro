@@ -74,7 +74,9 @@ const methodSteps = [
       <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
           <h1 class="font-display text-[clamp(3rem,6vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-            Logiciels métier <em class="font-editorial">sur-mesure</em> &amp; IA fiable pour PME.
+            <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Logiciels métier</span></span>
+            <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms"><em class="font-editorial">sur-mesure</em> &amp; IA</span></span>
+            <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">fiable pour PME.</span></span>
           </h1>
 
           <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
@@ -139,12 +141,13 @@ const methodSteps = [
         </p>
       </div>
 
-      <div class="mt-20 space-y-6">
+      <div id="services-list" class="relative mt-20 space-y-6">
         {
-          services.map((service) => (
+          services.map((service, idx) => (
             <a
               href={service.href}
-              class="reveal-up group relative grid grid-cols-1 items-center gap-8 rounded-3xl p-6 transition-colors duration-300 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10"
+              data-service-idx={idx}
+              class="service-row reveal-up group relative grid grid-cols-1 items-center gap-8 rounded-3xl p-6 transition-colors duration-300 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10"
             >
               <div class="lg:col-span-5">
                 <h3 class="font-display text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-4xl">
@@ -155,14 +158,14 @@ const methodSteps = [
                 </p>
               </div>
 
-              <div class="lg:col-span-4">
-                <p class="max-w-[40ch] text-base leading-relaxed text-ink-secondary">
+              <div class="lg:col-span-5">
+                <p class="max-w-[42ch] text-base leading-relaxed text-ink-secondary">
                   {service.description}
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-6 lg:col-span-3 lg:justify-end">
-                <div class="aspect-[16/10] w-44 overflow-hidden rounded-2xl bg-surface transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none lg:w-40 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+              <div class="flex items-center justify-between gap-6 lg:col-span-2 lg:justify-end">
+                <div class="aspect-[16/10] w-44 overflow-hidden rounded-2xl bg-surface lg:hidden">
                   <img
                     src={service.image}
                     alt={service.imageAlt}
@@ -171,7 +174,7 @@ const methodSteps = [
                     loading="lazy"
                     decoding="async"
                     style={`view-transition-name: ${service.transitionName};`}
-                    class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:scale-105"
+                    class="h-full w-full object-cover"
                   />
                 </div>
                 <span
@@ -184,6 +187,28 @@ const methodSteps = [
             </a>
           ))
         }
+
+        <!-- Aperçu flottant à inertie (desktop uniquement, zéro impact lecture) -->
+        <div
+          id="service-floating-preview"
+          class="pointer-events-none fixed top-0 left-0 z-30 hidden aspect-[16/10] w-72 overflow-hidden rounded-3xl bg-surface opacity-0 shadow-2xl transition-opacity duration-300 lg:block"
+          aria-hidden="true"
+        >
+          {
+            services.map((service, idx) => (
+              <img
+                src={service.image}
+                alt=""
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                data-preview-img={idx}
+                class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -337,5 +362,80 @@ const methodSteps = [
         window.location.href = `mailto:${email}`;
       }
     });
+  }
+
+  // Aperçu flottant à inertie sur la liste Services (desktop, respecte reduced-motion)
+  const servicesList = document.getElementById('services-list');
+  const floatingPreview = document.getElementById('service-floating-preview');
+  if (
+    servicesList &&
+    floatingPreview &&
+    window.matchMedia('(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches
+  ) {
+    const rows = servicesList.querySelectorAll<HTMLElement>('.service-row');
+    const previewImgs = floatingPreview.querySelectorAll<HTMLImageElement>('[data-preview-img]');
+    let active = false;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
+
+    const tick = () => {
+      if (!active) {
+        rafId = 0;
+        return;
+      }
+      const dx = targetX - curX;
+      const dy = targetY - curY;
+      curX += dx * 0.14;
+      curY += dy * 0.14;
+      const tilt = Math.max(-6, Math.min(6, dx * 0.08));
+      floatingPreview.style.transform = `translate3d(${curX + 24}px, ${curY - 96}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener(
+        'pointerenter',
+        (e) => {
+          const idx = row.dataset.serviceIdx;
+          previewImgs.forEach((img) => {
+            img.style.opacity = img.dataset.previewImg === idx ? '1' : '0';
+          });
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!active) {
+            curX = targetX;
+            curY = targetY;
+            active = true;
+            floatingPreview.style.opacity = '1';
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          }
+        },
+        { passive: true }
+      );
+      row.addEventListener(
+        'pointermove',
+        (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+        },
+        { passive: true }
+      );
+    });
+
+    servicesList.addEventListener(
+      'pointerleave',
+      () => {
+        active = false;
+        floatingPreview.style.opacity = '0';
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { passive: true }
+    );
   }
 </script>
