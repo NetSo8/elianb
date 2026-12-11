@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL, SITE_BASE } from './src/config/site.ts';
 
 export default defineConfig({
-  site: 'https://elianb.dev',
-  base: '/',
+  site: SITE_URL,
+  base: SITE_BASE,
   output: 'static',
   devToolbar: { enabled: false },
   integrations: [sitemap()],

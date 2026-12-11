@@ -7,33 +7,27 @@ import RoiComparator from '../components/RoiComparator.astro';
 
 const services = [
   {
+    id: 'dev' as const,
     title: 'Développement logiciel sur-mesure',
     href: '/services/developpement-logiciel',
-    image: '/images/service-dev.webp',
-    transitionName: 'photo-service-dev',
-    imageAlt: 'Blocs mécaniques en aluminium anodisé usinés avec précision sur pierre claire',
     cadence: 'V1 livrée en 3 à 6 semaines',
     price: 'À partir de 3 500 € HT',
     description:
       "Applications web métier, tableaux de bord opérationnels, portails clients et connexions API. Vous détenez 100 % du code source, sans licence par utilisateur.",
   },
   {
+    id: 'ia' as const,
     title: 'Automatisation IA sécurisée pour PME',
     href: '/services/automatisation-ia-pme',
-    image: '/images/service-ia.webp',
-    transitionName: 'photo-service-ia',
-    imageAlt: 'Prismes optiques en verre réfractant un fin faisceau lumineux bleu cobalt',
     cadence: 'Prototype sur vos dossiers en 1 à 2 semaines',
     price: 'À partir de 1 500 € HT',
     description:
       "Workflows IA encadrés par du code déterministe sur vos documents internes : tri, extraction, synthèse et contrôle strict de la confidentialité.",
   },
   {
+    id: 'formation' as const,
     title: 'Formation IA en entreprise',
     href: '/services/formation-ia-entreprise',
-    image: '/images/service-formation.webp',
-    transitionName: 'photo-service-formation',
-    imageAlt: 'Espace de travail lumineux en chêne naturel baigné de lumière méditerranéenne',
     cadence: '½ journée à 2 jours · Perpignan 66 & France',
     price: 'À partir de 900 € HT / ½ journée',
     description:
@@ -155,47 +149,121 @@ const methodSteps = [
         </div>
       </div>
 
-      <div id="services-list" class="relative mt-16 space-y-4">
+      <div id="services-list" class="relative mt-16 space-y-5">
         {
           services.map((service, idx) => (
             <a
               href={service.href}
-              data-preview-src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${service.image}`}
-              data-preview-alt={service.imageAlt}
-              class="service-row reveal-up group relative grid grid-cols-1 items-center gap-6 rounded-3xl p-6 transition-colors duration-300 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10"
+              class="service-row reveal-up group relative grid grid-cols-1 items-center gap-6 rounded-3xl bg-surface/60 p-6 transition-colors duration-300 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10"
               style={`--reveal-delay: ${idx * 80}ms`}
             >
-              <div class="lg:col-span-5">
-                <h3 class="font-display text-2xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl lg:text-4xl">
+              <div class="lg:col-span-4">
+                <h3 class="font-display text-2xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
                   {service.title}
                 </h3>
                 <p class="mt-3 font-mono text-xs text-ink-muted">
                   {service.cadence}
                 </p>
-                <p class="mt-2 inline-block rounded-full bg-surface px-3 py-1 font-mono text-xs font-medium text-ink group-hover:bg-canvas">
+                <p class="mt-2 inline-block rounded-full bg-canvas px-3 py-1 font-mono text-xs font-medium text-ink">
                   {service.price}
                 </p>
-              </div>
-
-              <div class="lg:col-span-5 lg:col-start-7">
-                <p class="max-w-[44ch] text-base leading-relaxed text-ink-secondary">
+                <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
                   {service.description}
                 </p>
               </div>
 
-              <div class="flex items-center justify-between gap-6 lg:col-span-1 lg:justify-end">
-                <div class="aspect-[16/10] w-40 overflow-hidden rounded-2xl bg-surface lg:hidden">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width="1376"
-                    height="768"
-                    loading="lazy"
-                    decoding="async"
-                    style={`view-transition-name: ${service.transitionName};`}
-                    class="h-full w-full object-cover"
-                  />
-                </div>
+              <!-- Mini-mockup UI léger (HTML/CSS/SVG, lisible 375px → 1440px) -->
+              <div class="lg:col-span-7" aria-hidden="true">
+                {service.id === 'dev' && (
+                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-line"></span>
+                        <span class="h-2 w-2 rounded-full bg-line"></span>
+                        <span class="h-2 w-2 rounded-full bg-line"></span>
+                        <span class="ml-1.5 font-mono text-[10px] text-ink-muted sm:text-[11px]">PORTAIL MÉTIER · SUIVI DOSSIERS</span>
+                      </div>
+                      <span class="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink">Export 1 clic</span>
+                    </div>
+                    <div class="mt-3.5 grid grid-cols-3 gap-2.5 text-left">
+                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">EN COURS</p>
+                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">24</p>
+                      </div>
+                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">RELANCES</p>
+                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">5</p>
+                      </div>
+                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">EXPORT</p>
+                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">CSV/PDF</p>
+                      </div>
+                    </div>
+                    <div class="mt-3 space-y-1.5 text-xs">
+                      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2">
+                        <span class="font-medium text-ink">Lot #2026-112 · Menuiserie Roussillon</span>
+                        <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Validé · Facturé</span>
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2">
+                        <span class="font-medium text-ink">Chantier #2026-118 · Atelier Catalan</span>
+                        <span class="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">En cours</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {service.id === 'ia' && (
+                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
+                      <div class="flex items-center gap-2">
+                        <svg viewBox="0 0 16 16" class="h-3.5 w-3.5 text-ink-muted" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M4 2h5l3 3v9H4V2z" stroke-linejoin="round" />
+                          <path d="M9 2v3h3" stroke-linejoin="round" />
+                        </svg>
+                        <span class="font-mono text-[10px] text-ink-muted sm:text-[11px]">EXTRACTION · DEVIS_FOURNISSEUR.PDF</span>
+                      </div>
+                      <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Vérifié</span>
+                    </div>
+                    <div class="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div class="rounded-xl bg-surface/80 p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">MONTANT HT EXTRAIT</p>
+                        <p class="mt-1 font-display text-base font-bold text-ink">14 850,00 €</p>
+                      </div>
+                      <div class="rounded-xl bg-surface/80 p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">ÉCHÉANCE &amp; TVA</p>
+                        <p class="mt-1 font-display text-base font-bold text-ink">30 jours · 20 %</p>
+                      </div>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2 text-xs">
+                      <span class="text-ink-secondary">Contrôle déterministe : 100 % conforme</span>
+                      <span class="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">Source : p. 12</span>
+                    </div>
+                  </div>
+                )}
+
+                {service.id === 'formation' && (
+                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
+                      <span class="font-mono text-[10px] text-ink-muted sm:text-[11px]">ATELIER PRATIQUE · DOSSIER TYPE PME</span>
+                      <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Confidentialité &amp; RGPD</span>
+                    </div>
+                    <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <div class="rounded-xl bg-surface/60 p-3">
+                        <p class="font-mono text-[10px] text-ink-muted">AVANT L'ATELIER</p>
+                        <p class="mt-1 font-display text-base font-semibold text-ink-secondary">45 min / compte-rendu</p>
+                        <p class="mt-1 text-[11px] text-ink-muted">Saisie manuelle &amp; copier-coller</p>
+                      </div>
+                      <div class="rounded-xl bg-surface p-3">
+                        <p class="font-mono text-[10px] text-cta-text">APRÈS L'ATELIER</p>
+                        <p class="mt-1 font-display text-base font-bold text-ink">6 min / compte-rendu</p>
+                        <p class="mt-1 text-[11px] text-ink-secondary">Trame équipe validée &amp; reproductible</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div class="flex items-center justify-end lg:col-span-1">
                 <span
                   class="kinetic-arrow shrink-0 font-mono text-xl text-ink-muted transition-colors duration-200 group-hover:text-cta-text"
                   aria-hidden="true"
@@ -206,23 +274,6 @@ const methodSteps = [
             </a>
           ))
         }
-
-        <!-- Aperçu flottant unique à inertie (desktop uniquement, alt dynamique) -->
-        <div
-          id="service-floating-preview"
-          class="pointer-events-none fixed top-0 left-0 z-30 hidden aspect-[16/10] w-72 overflow-hidden rounded-3xl bg-surface opacity-0 shadow-2xl transition-opacity duration-300 lg:block"
-          aria-hidden="true"
-        >
-          <img
-            id="service-floating-img"
-            src="/images/service-dev.webp"
-            alt="Aperçu visuel du service sélectionné"
-            width="1376"
-            height="768"
-            decoding="async"
-            class="h-full w-full object-cover"
-          />
-        </div>
       </div>
     </div>
   </section>
@@ -361,81 +412,4 @@ const methodSteps = [
     });
   }
 
-  // Aperçu flottant unique à inertie sur la liste Services (desktop, respecte reduced-motion)
-  const servicesList = document.getElementById('services-list');
-  const floatingPreview = document.getElementById('service-floating-preview');
-  const floatingImg = document.getElementById('service-floating-img') as HTMLImageElement | null;
-  if (
-    servicesList &&
-    floatingPreview &&
-    floatingImg &&
-    window.matchMedia('(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches
-  ) {
-    const rows = servicesList.querySelectorAll<HTMLElement>('.service-row');
-    let active = false;
-    let targetX = 0;
-    let targetY = 0;
-    let curX = 0;
-    let curY = 0;
-    let rafId = 0;
-
-    const tick = () => {
-      if (!active) {
-        rafId = 0;
-        return;
-      }
-      const dx = targetX - curX;
-      const dy = targetY - curY;
-      curX += dx * 0.14;
-      curY += dy * 0.14;
-      const tilt = Math.max(-6, Math.min(6, dx * 0.08));
-      const clampedX = Math.max(16, Math.min(window.innerWidth - 312, curX + 24));
-      const clampedY = Math.max(16, Math.min(window.innerHeight - 200, curY - 96));
-      floatingPreview.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rows.forEach((row) => {
-      row.addEventListener(
-        'pointerenter',
-        (e) => {
-          const src = row.dataset.previewSrc;
-          if (src && floatingImg.getAttribute('src') !== src) {
-            floatingImg.setAttribute('src', src);
-          }
-          targetX = e.clientX;
-          targetY = e.clientY;
-          if (!active) {
-            curX = targetX;
-            curY = targetY;
-            active = true;
-            floatingPreview.style.opacity = '1';
-            if (!rafId) rafId = requestAnimationFrame(tick);
-          }
-        },
-        { passive: true }
-      );
-      row.addEventListener(
-        'pointermove',
-        (e) => {
-          targetX = e.clientX;
-          targetY = e.clientY;
-        },
-        { passive: true }
-      );
-    });
-
-    servicesList.addEventListener(
-      'pointerleave',
-      () => {
-        active = false;
-        floatingPreview.style.opacity = '0';
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      },
-      { passive: true }
-    );
-  }
 </script>

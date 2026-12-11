@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE_URL } from '../config/site';
 
 const values = [
   {
@@ -41,10 +42,10 @@ const comparisons = [
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': 'https://elianb.dev/a-propos#person',
+  '@id': `${SITE_URL}/a-propos#person`,
   name: 'Elian Bourdil',
   jobTitle: 'Développeur logiciel indépendant & Consultant IA',
-  url: 'https://elianb.dev/a-propos',
+  url: `${SITE_URL}/a-propos`,
   email: 'contact@elianb.dev',
   address: {
     '@type': 'PostalAddress',
@@ -91,9 +92,19 @@ const personSchema = {
   <section class="pb-20 sm:pb-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-center gap-10 rounded-3xl bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:gap-16">
-        <!-- Emplacement dédié portrait pro (remplacer par <img src="/images/portrait-elian.webp" ... /> dès la photo prête) -->
+        <!-- Emplacement dédié portrait pro : déposer la photo dans public/images/elian-bourdil.webp -->
         <div class="lg:col-span-4">
-          <div class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-canvas p-8 text-center">
+          <div class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-line/60 bg-canvas p-8 text-center">
+            <img
+              src="/images/elian-bourdil.webp"
+              alt="Elian Bourdil, développeur logiciel indépendant à Perpignan"
+              width="800"
+              height="1000"
+              loading="eager"
+              decoding="async"
+              onerror="this.classList.add('hidden')"
+              class="absolute inset-0 z-10 h-full w-full object-cover"
+            />
             <svg
               viewBox="0 0 120 120"
               fill="none"

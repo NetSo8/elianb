@@ -69,6 +69,7 @@ const isActive = (href: string) =>
           <div
             id="desktop-services-panel"
             aria-hidden="true"
+            inert
             class="invisible absolute top-full left-0 z-50 w-84 pt-2 opacity-0 transition-all duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
           >
             <div class="rounded-2xl bg-surface p-2 shadow-lg">
@@ -205,47 +206,63 @@ const isActive = (href: string) =>
         </svg>
       </button>
 
-      <details id="mobile-nav-details" class="group relative">
-        <summary
+      <div id="mobile-nav-wrapper" class="relative">
+        <button
+          type="button"
+          id="mobile-nav-toggle"
           aria-label="Ouvrir le menu de navigation"
-          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md text-ink-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-ink"
         >
-          <svg viewBox="0 0 18 18" class="h-4 w-4 group-open:hidden" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <svg id="mobile-icon-open" viewBox="0 0 18 18" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke-linecap="round" />
           </svg>
-          <svg viewBox="0 0 18 18" class="hidden h-4 w-4 group-open:block" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <svg id="mobile-icon-close" viewBox="0 0 18 18" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M4 4L14 14M14 4L4 14" stroke-linecap="round" />
           </svg>
-        </summary>
-        <div class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-3 shadow-lg">
-          <p class="px-2.5 pb-1.5 font-mono text-xs tracking-[0.06em] text-ink-muted">
-            Services
-          </p>
-          <div class="space-y-1">
-            {
-              serviceLinks.map((item) => (
-                <a
-                  href={item.href}
-                  class="block rounded-md px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
-                >
-                  {item.label}
-                </a>
-              ))
-            }
-          </div>
-          <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
-            <a href="/realisations" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
-              Réalisations
-            </a>
-            <a href="/a-propos" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
-              À propos
-            </a>
-            <a href="/contact" class="rounded-md px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface-hover">
-              Discuter d'un projet →
-            </a>
-          </div>
-        </div>
-      </details>
+        </button>
+
+        <div
+          id="mobile-nav-panel"
+          hidden
+          inert
+          aria-hidden="true"
+          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-3 shadow-lg"
+        ></div>
+
+        <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
+        <template id="mobile-nav-template">
+          <nav aria-label="Navigation mobile">
+            <p class="px-2.5 pb-1.5 font-mono text-xs tracking-[0.06em] text-ink-muted">
+              Services
+            </p>
+            <div class="space-y-1">
+              {
+                serviceLinks.map((item) => (
+                  <a
+                    href={item.href}
+                    class="block rounded-md px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
+                  >
+                    {item.label}
+                  </a>
+                ))
+              }
+            </div>
+            <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
+              <a href="/realisations" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+                Réalisations
+              </a>
+              <a href="/a-propos" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+                À propos
+              </a>
+              <a href="/contact" class="rounded-md px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface-hover">
+                Discuter d'un projet →
+              </a>
+            </div>
+          </nav>
+        </template>
+      </div>
     </div>
   </div>
 </header>
@@ -292,14 +309,53 @@ const isActive = (href: string) =>
   // Accessibilité clavier & fermeture Escape / clic extérieur des menus
   const servicesMenu = document.getElementById('desktop-services-menu');
   const servicesBtn = document.getElementById('desktop-services-btn');
-  const servicesPanel = document.getElementById('desktop-services-panel');
-  const mobileDetails = document.getElementById('mobile-nav-details') as HTMLDetailsElement | null;
-  const desktopNavContainer = document.getElementById('desktop-nav-container');
-  const mobileNavContainer = document.getElementById('mobile-nav-container');
+  const servicesPanel = document.getElementById('desktop-services-panel') as HTMLElement | null;
+  const mobileWrapper = document.getElementById('mobile-nav-wrapper');
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
+  const mobilePanel = document.getElementById('mobile-nav-panel') as HTMLElement | null;
+  const mobileTemplate = document.getElementById('mobile-nav-template') as HTMLTemplateElement | null;
+  const mobileIconOpen = document.getElementById('mobile-icon-open');
+  const mobileIconClose = document.getElementById('mobile-icon-close');
+  const desktopNavContainer = document.getElementById('desktop-nav-container') as HTMLElement | null;
+  const mobileNavContainer = document.getElementById('mobile-nav-container') as HTMLElement | null;
+
+  let isMobileOpen = false;
+
+  const setMobileMenuOpen = (open: boolean) => {
+    if (!mobileToggle || !mobilePanel) return;
+    isMobileOpen = open;
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileToggle.setAttribute('aria-label', open ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+    mobileIconOpen?.classList.toggle('hidden', open);
+    mobileIconClose?.classList.toggle('hidden', !open);
+
+    if (open) {
+      if (mobilePanel.childElementCount === 0 && mobileTemplate) {
+        mobilePanel.appendChild(mobileTemplate.content.cloneNode(true));
+      }
+      mobilePanel.hidden = false;
+      mobilePanel.inert = false;
+      mobilePanel.setAttribute('aria-hidden', 'false');
+    } else {
+      mobilePanel.hidden = true;
+      mobilePanel.inert = true;
+      mobilePanel.setAttribute('aria-hidden', 'true');
+      mobilePanel.replaceChildren();
+    }
+  };
+
+  mobileToggle?.addEventListener('click', () => setMobileMenuOpen(!isMobileOpen));
 
   const syncNavAria = (isDesktop: boolean) => {
-    if (desktopNavContainer) desktopNavContainer.setAttribute('aria-hidden', String(!isDesktop));
-    if (mobileNavContainer) mobileNavContainer.setAttribute('aria-hidden', String(isDesktop));
+    if (desktopNavContainer) {
+      desktopNavContainer.setAttribute('aria-hidden', String(!isDesktop));
+      desktopNavContainer.inert = !isDesktop;
+    }
+    if (mobileNavContainer) {
+      mobileNavContainer.setAttribute('aria-hidden', String(isDesktop));
+      mobileNavContainer.inert = isDesktop;
+    }
+    if (isDesktop && isMobileOpen) setMobileMenuOpen(false);
   };
 
   const mdQuery = window.matchMedia('(min-width: 768px)');
@@ -310,7 +366,10 @@ const isActive = (href: string) =>
     if (!servicesMenu || !servicesBtn) return;
     servicesMenu.dataset.open = String(open);
     servicesBtn.setAttribute('aria-expanded', String(open));
-    if (servicesPanel) servicesPanel.setAttribute('aria-hidden', String(!open));
+    if (servicesPanel) {
+      servicesPanel.setAttribute('aria-hidden', String(!open));
+      servicesPanel.inert = !open;
+    }
   };
 
   if (servicesMenu && servicesBtn) {
@@ -329,8 +388,9 @@ const isActive = (href: string) =>
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (mobileDetails?.open) {
-        mobileDetails.open = false;
+      if (isMobileOpen) {
+        setMobileMenuOpen(false);
+        mobileToggle?.focus();
       }
       if (servicesMenu && servicesBtn && servicesMenu.dataset.open === 'true') {
         setServicesMenuOpen(false);
@@ -340,8 +400,8 @@ const isActive = (href: string) =>
   });
 
   document.addEventListener('click', (e) => {
-    if (mobileDetails?.open && !mobileDetails.contains(e.target as Node)) {
-      mobileDetails.open = false;
+    if (isMobileOpen && mobileWrapper && !mobileWrapper.contains(e.target as Node)) {
+      setMobileMenuOpen(false);
     }
     if (servicesMenu && servicesMenu.dataset.open === 'true' && !servicesMenu.contains(e.target as Node)) {
       setServicesMenuOpen(false);
