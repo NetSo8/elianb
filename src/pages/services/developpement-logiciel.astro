@@ -136,18 +136,50 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- VISUEL FULL-BLEED (100vw × 45vh, PARALLAXE) -->
-  <section class="relative h-[45vh] min-h-[280px] w-full overflow-hidden bg-surface">
-    <img
-      src="/images/service-dev.webp"
-      alt="Blocs mécaniques en aluminium anodisé mat disposés avec précision sur une pierre claire"
-      width="1376"
-      height="768"
-      decoding="async"
-      fetchpriority="high"
-      style="view-transition-name: photo-service-dev;"
-      class="parallax-media h-[120%] w-full object-cover"
-    />
+  <!-- MOCKUP UI CONCRET : TABLEAU DE BORD MÉTIER CENTRALISÉ -->
+  <section class="pb-16 sm:pb-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="rounded-3xl bg-surface p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true"></span>
+            <span class="ml-2 font-mono text-xs text-ink-muted">APERÇU · PORTAIL DE SUIVI COMMANDES &amp; CHANTIERS</span>
+          </div>
+          <span class="rounded-full bg-canvas px-3 py-1 font-mono text-xs text-ink">Accès équipe illimité · 0 € / utilisateur</span>
+        </div>
+
+        <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl bg-canvas p-5">
+            <p class="font-mono text-[11px] text-ink-muted">DOSSIERS EN COURS</p>
+            <p class="mt-2 font-display text-2xl font-bold text-ink">24</p>
+            <p class="mt-1 text-xs text-ink-secondary">Synchronisés en temps réel</p>
+          </div>
+          <div class="rounded-2xl bg-canvas p-5">
+            <p class="font-mono text-[11px] text-ink-muted">DEVIS À RELANCER</p>
+            <p class="mt-2 font-display text-2xl font-bold text-ink">5</p>
+            <p class="mt-1 text-xs text-ink-secondary">Alerte automatique J+7</p>
+          </div>
+          <div class="rounded-2xl bg-canvas p-5">
+            <p class="font-mono text-[11px] text-ink-muted">EXPORT COMPTABLE</p>
+            <p class="mt-2 font-display text-2xl font-bold text-ink">1 clic</p>
+            <p class="mt-1 text-xs text-ink-secondary">Zéro ressaisie manuelle</p>
+          </div>
+        </div>
+
+        <div class="mt-5 divide-y divide-line overflow-hidden rounded-2xl bg-canvas text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+            <span class="font-medium text-ink">Menuiserie Roussillon · Lot #2026-112</span>
+            <span class="rounded-full bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Validé · Facturé</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+            <span class="font-medium text-ink">Atelier Catalan · Rénovation façade</span>
+            <span class="rounded-full bg-surface px-3 py-1 font-mono text-[11px] text-ink-secondary">En cours · Livraison 18/05</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- POURQUOI LE SUR-MESURE EN PME -->
@@ -160,17 +192,26 @@ const faqSchema = {
             Quand vos tableurs débordent et que les logiciels du commerce vous brident.
           </h2>
 
-          <div class="mt-6 max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
-            <p>
-              Dans la majorité des TPE et PME, l'organisation informatique grandit par empilement : un logiciel de devis d'un côté, un logiciel comptable de l'autre, une boîte mail partagée et cinq fichiers Excel devenus si fragiles que plus personne n'ose toucher aux formules. Tant que l'équipe compte trois personnes, cela tient. Dès que l'activité accélère, chaque dossier demande des vérifications manuelles interminables.
-            </p>
-            <p>
-              Face à ce blocage, les logiciels « tout-en-un » du marché imposent souvent un dilemme frustrant : payer un abonnement mensuel élevé pour chaque collaborateur tout en devant tordre votre propre savoir-faire métier pour entrer dans leurs cases rigides.
-            </p>
-            <p>
-              Un <strong class="font-semibold text-ink">outil métier développé sur-mesure</strong> prend le problème à l'envers : on conserve vos logiciels existants qui fonctionnent bien, et l'on construit uniquement la pièce manquante (rapide, claire et connectée) qui fluidifie votre chaîne de valeur de bout en bout.
-            </p>
-          </div>
+          <ul class="mt-7 max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
+            <li class="flex items-start gap-3.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>
+                <strong class="font-semibold text-ink">Sortir de l'empilement de tableurs :</strong> dès que l'équipe grandit, les fichiers Excel partagés deviennent fragiles et font perdre <strong class="font-semibold text-ink">plusieurs heures par semaine</strong> en vérifications manuelles.
+              </span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>
+                <strong class="font-semibold text-ink">Éviter la double peine des logiciels « tout-en-un » :</strong> vous payez une licence mensuelle par salarié tout en devant tordre votre organisation pour entrer dans leurs cases rigides.
+              </span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+              <span>
+                <strong class="font-semibold text-ink">Construire uniquement la pièce manquante :</strong> on conserve vos outils existants qui fonctionnent et on crée une application sur-mesure, <strong class="font-semibold text-ink">100 % à vous et sans licence par utilisateur</strong>.
+              </span>
+            </li>
+          </ul>
         </div>
 
         <div class="space-y-5 lg:col-span-5">
@@ -288,7 +329,7 @@ const faqSchema = {
             En travaillant en direct avec un développeur indépendant expérimenté plutôt qu'avec une structure multipliant les intermédiaires commerciaux, chaque euro investi finance directement la qualité de votre outil. Je m'engage sur un langage clair, des démonstrations régulières et une application rapide qui ne laisse jamais vos équipes bloquées.
           </p>
           <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-            Et lorsque votre outil métier est prêt, nous pouvons facilement y greffer des briques d'<a href="/services/integration-ia-harnais" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">automatisation par IA encadrée</a> ou <a href="/services/formation-ia-entreprise" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">former vos équipes</a> pour démultiplier les gains de productivité.
+            Basé à <strong class="font-semibold text-ink">Perpignan</strong>, j'interviens sur site dans vos locaux (Polygone Nord, Saint-Charles, Tecnosud, Rivesaltes et l'ensemble des <strong class="font-semibold text-ink">Pyrénées-Orientales 66</strong> / Occitanie) ainsi qu'à distance partout en France. Et lorsque votre outil métier est prêt, nous pouvons facilement y greffer des briques d'<a href="/services/automatisation-ia-pme" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">automatisation par IA encadrée</a> ou <a href="/services/formation-ia-entreprise" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">former vos équipes</a> pour démultiplier les gains de productivité.
           </p>
         </div>
 

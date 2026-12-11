@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const caseStudies = [
+  {
+    code: 'CAS 01 · BTP & MENUISERIE (66)',
+    title: 'Analyse automatique de devis fournisseurs & suivi de chantiers',
+    problem:
+      "Le dirigeant et son assistante passaient chaque semaine plus de 6 heures à recopier des lignes de devis fournisseurs (PDF de 10 à 30 pages) dans un tableur Excel fragile pour chiffrer leurs chantiers et vérifier les marges.",
+    solution:
+      "Déploiement d'un outil web privé connecté à la boîte mail achats : lecture automatique des devis PDF, vérification des montants et délais par du code strict, et génération d'une fiche de chiffrage prête à valider en un clic.",
+    impact: '6h30 gagnées / semaine',
+    impactNote: 'Zéro erreur de ressaisie · Code 100 % propriétaire',
+    serviceHref: '/services/automatisation-ia-pme',
+    serviceLabel: 'Voir le service Automatisation IA →',
+  },
+  {
+    code: 'CAS 02 · NÉGOCE & LOGISTIQUE (OCCITANIE)',
+    title: 'Remplacement de 5 fichiers Excel par un portail de suivi commandes',
+    problem:
+      "Une PME de 18 salariés gérait ses commandes clients, ses bons de livraison et ses relances sur 5 fichiers Excel partagés : conflits de versions, formules cassées et aucune visibilité en temps réel pour la direction.",
+    solution:
+      "Création d'une application métier sur-mesure (interface simple, accès par rôle, export comptable direct et alertes de retard) livrée en 5 semaines sans aucune licence mensuelle par utilisateur.",
+    impact: '9h gagnées / semaine',
+    impactNote: 'Équipe de 18 personnes · 0 € de licence par salarié',
+    serviceHref: '/services/developpement-logiciel',
+    serviceLabel: 'Voir le service Développement logiciel →',
+  },
+  {
+    code: 'CAS 03 · CABINET DE CONSEIL & SERVICES (PERPIGNAN)',
+    title: 'Formation IA opérationnelle pour une équipe de 10 collaborateurs',
+    problem:
+      "Certains salariés utilisaient des outils IA personnels sans cadre de confidentialité, tandis que le reste de l'équipe n'osait pas s'en servir par manque de méthode concrète sur leurs dossiers quotidiens.",
+    solution:
+      "Atelier pratique d'une journée sur site à Perpignan sur de vrais cas (comptes-rendus, réponses clients, synthèse de dossiers) + charte de confidentialité claire et bibliothèque de modèles internes.",
+    impact: '3h gagnées / salarié / semaine',
+    impactNote: 'Adoption immédiate · Cadre RGPD maîtrisé',
+    serviceHref: '/services/formation-ia-entreprise',
+    serviceLabel: 'Voir le service Formation IA →',
+  },
+];
+---
+
+<Layout
+  title="Réalisations & Cas clients PME à Perpignan (66) | ELIAN B."
+  description="Exemples concrets de logiciels sur-mesure, d'automatisations IA sécurisées et de formations déployés pour des PME à Perpignan (66), en Occitanie et en France."
+>
+  <section class="pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
+        <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
+        <span class="mx-2">/</span>
+        <span class="text-ink">Réalisations</span>
+      </nav>
+
+      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h1 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Des cas concrets, mesurés en heures gagnées chaque semaine.
+          </h1>
+        </div>
+        <div class="lg:col-span-5 lg:self-end">
+          <p class="max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
+            Voici trois exemples représentatifs (anonymisés par confidentialité client) montrant comment un outil simple ou une automatisation bien cadrée transforme le quotidien d'une PME.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="space-y-10">
+        {
+          caseStudies.map((cs) => (
+            <article class="rounded-3xl bg-canvas p-8 sm:p-10 lg:p-12">
+              <div class="flex flex-wrap items-baseline justify-between gap-4">
+                <span class="font-mono text-xs tracking-[0.06em] text-ink-muted">{cs.code}</span>
+                <span class="rounded-full bg-surface px-4 py-1.5 font-mono text-xs font-medium text-ink">
+                  {cs.impact}
+                </span>
+              </div>
+
+              <h2 class="mt-4 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-3xl">
+                {cs.title}
+              </h2>
+
+              <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div class="rounded-2xl bg-surface p-6">
+                  <p class="font-mono text-xs text-ink-muted">01 · PROBLÈME MÉTIER</p>
+                  <p class="mt-3 text-base leading-relaxed text-ink-secondary">{cs.problem}</p>
+                </div>
+                <div class="rounded-2xl bg-surface p-6">
+                  <p class="font-mono text-xs text-ink-muted">02 · SOLUTION LIVRÉE</p>
+                  <p class="mt-3 text-base leading-relaxed text-ink-secondary">{cs.solution}</p>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+                <p class="font-mono text-xs text-ink-muted">{cs.impactNote}</p>
+                <a
+                  href={cs.serviceHref}
+                  class="text-sm font-medium text-ink transition-colors hover:text-cta-text"
+                >
+                  {cs.serviceLabel}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+            Vous avez un processus similaire à fluidifier ?
+          </h2>
+          <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+            Prenons 30 minutes pour regarder votre cas concret : je vous dis franchement ce qui est rentable à automatiser et avec quel budget.
+          </p>
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+          <a
+            href="/contact#reserver"
+            class="btn-tactile inline-flex w-full items-center justify-center rounded-full bg-cta px-8 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover sm:w-auto"
+          >
+            Réserver un audit gratuit (30 min) →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

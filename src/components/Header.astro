@@ -10,9 +10,9 @@ const serviceLinks = [
   },
   {
     code: '02',
-    label: 'Intégration IA & Harnais IA',
-    short: 'Workflows IA fiables, encadrés et confidentiels',
-    href: '/services/integration-ia-harnais',
+    label: 'Automatisation IA pour PME',
+    short: 'Workflows IA sécurisés, encadrés et confidentiels',
+    href: '/services/automatisation-ia-pme',
   },
   {
     code: '03',
@@ -38,7 +38,7 @@ const isActive = (href: string) =>
     </a>
 
     <!-- Navigation desktop -->
-    <div class="hidden items-center gap-8 md:flex">
+    <div id="desktop-nav-container" class="hidden items-center gap-8 md:flex">
       <nav aria-label="Navigation principale" class="flex items-center gap-8">
         <!-- Menu déroulant Services avec aria-expanded et fermeture Escape -->
         <div id="desktop-services-menu" class="group relative" data-open="false">
@@ -68,6 +68,7 @@ const isActive = (href: string) =>
 
           <div
             id="desktop-services-panel"
+            aria-hidden="true"
             class="invisible absolute top-full left-0 z-50 w-84 pt-2 opacity-0 transition-all duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
           >
             <div class="rounded-2xl bg-surface p-2 shadow-lg">
@@ -99,13 +100,13 @@ const isActive = (href: string) =>
         </div>
 
         <a
-          href="/lab"
+          href="/realisations"
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive('/lab') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            isActive('/realisations') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          Lab
+          Réalisations
         </a>
 
         <a
@@ -168,14 +169,7 @@ const isActive = (href: string) =>
     </div>
 
     <!-- Navigation mobile (discrète, cibles tactiles >= 44px) -->
-    <div class="flex items-center gap-1 md:hidden">
-      <a
-        href="/contact"
-        class="inline-flex min-h-11 items-center px-3 text-sm text-ink-muted transition-colors hover:text-cta-text"
-      >
-        Contact
-      </a>
-
+    <div id="mobile-nav-container" class="flex items-center gap-1 md:hidden" aria-hidden="true">
       <button
         type="button"
         class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-cta-text"
@@ -240,8 +234,8 @@ const isActive = (href: string) =>
             }
           </div>
           <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
-            <a href="/lab" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
-              Lab &amp; R&amp;D
+            <a href="/realisations" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+              Réalisations
             </a>
             <a href="/a-propos" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
               À propos
@@ -298,12 +292,25 @@ const isActive = (href: string) =>
   // Accessibilité clavier & fermeture Escape / clic extérieur des menus
   const servicesMenu = document.getElementById('desktop-services-menu');
   const servicesBtn = document.getElementById('desktop-services-btn');
+  const servicesPanel = document.getElementById('desktop-services-panel');
   const mobileDetails = document.getElementById('mobile-nav-details') as HTMLDetailsElement | null;
+  const desktopNavContainer = document.getElementById('desktop-nav-container');
+  const mobileNavContainer = document.getElementById('mobile-nav-container');
+
+  const syncNavAria = (isDesktop: boolean) => {
+    if (desktopNavContainer) desktopNavContainer.setAttribute('aria-hidden', String(!isDesktop));
+    if (mobileNavContainer) mobileNavContainer.setAttribute('aria-hidden', String(isDesktop));
+  };
+
+  const mdQuery = window.matchMedia('(min-width: 768px)');
+  syncNavAria(mdQuery.matches);
+  mdQuery.addEventListener('change', (e) => syncNavAria(e.matches));
 
   const setServicesMenuOpen = (open: boolean) => {
     if (!servicesMenu || !servicesBtn) return;
     servicesMenu.dataset.open = String(open);
     servicesBtn.setAttribute('aria-expanded', String(open));
+    if (servicesPanel) servicesPanel.setAttribute('aria-hidden', String(!open));
   };
 
   if (servicesMenu && servicesBtn) {

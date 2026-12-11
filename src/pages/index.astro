@@ -13,16 +13,18 @@ const services = [
     transitionName: 'photo-service-dev',
     imageAlt: 'Blocs mécaniques en aluminium anodisé usinés avec précision sur pierre claire',
     cadence: 'V1 livrée en 3 à 6 semaines',
+    price: 'À partir de 3 500 € HT',
     description:
       "Applications web métier, tableaux de bord opérationnels, portails clients et connexions API. Vous détenez 100 % du code source, sans licence par utilisateur.",
   },
   {
-    title: 'Intégration IA & Harnais fiables',
-    href: '/services/integration-ia-harnais',
+    title: 'Automatisation IA sécurisée pour PME',
+    href: '/services/automatisation-ia-pme',
     image: '/images/service-ia.webp',
     transitionName: 'photo-service-ia',
     imageAlt: 'Prismes optiques en verre réfractant un fin faisceau lumineux bleu cobalt',
     cadence: 'Prototype sur vos dossiers en 1 à 2 semaines',
+    price: 'À partir de 1 500 € HT',
     description:
       "Workflows IA encadrés par du code déterministe sur vos documents internes : tri, extraction, synthèse et contrôle strict de la confidentialité.",
   },
@@ -33,6 +35,7 @@ const services = [
     transitionName: 'photo-service-formation',
     imageAlt: 'Espace de travail lumineux en chêne naturel baigné de lumière méditerranéenne',
     cadence: '½ journée à 2 jours · Perpignan 66 & France',
+    price: 'À partir de 900 € HT / ½ journée',
     description:
       "Ateliers pratiques sur vos vrais dossiers métier (administratif, commercial, gestion) pour rendre vos équipes autonomes dès le lendemain.",
   },
@@ -80,10 +83,10 @@ const methodSteps = [
 
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-2xl">
-        <h1 class="font-display text-[clamp(3rem,6vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Logiciels métier{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">sur-mesure &amp; IA{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">fiable pour PME.</span></span>
+        <h1 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.06] tracking-[-0.035em] text-ink">
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Développeur logiciel{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">sur-mesure &amp; Automatisation{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">IA pour PME à Perpignan (66).</span></span>
         </h1>
 
         <p class="mt-7 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
@@ -92,7 +95,7 @@ const methodSteps = [
 
         <div class="mt-9 flex flex-wrap items-center gap-6">
           <a
-            href="/contact"
+            href="/contact#reserver"
             class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Réserver un audit gratuit (30 min)</span>
@@ -119,7 +122,7 @@ const methodSteps = [
       <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
         <div class="reveal-up lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-            Comment un harnais IA transforme vos dossiers en actions fiables.
+            Comment l'automatisation IA transforme vos dossiers en actions fiables.
           </h2>
           <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
             Un harnais IA est un cadre de contrôle qui empêche l'IA d'inventer. Voici en 4 étapes comment vos données restent encadrées du début à la fin.
@@ -168,6 +171,9 @@ const methodSteps = [
                 </h3>
                 <p class="mt-3 font-mono text-xs text-ink-muted">
                   {service.cadence}
+                </p>
+                <p class="mt-2 inline-block rounded-full bg-surface px-3 py-1 font-mono text-xs font-medium text-ink group-hover:bg-canvas">
+                  {service.price}
                 </p>
               </div>
 
@@ -315,7 +321,7 @@ const methodSteps = [
 
         <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center lg:col-span-5 lg:col-start-8 lg:justify-end">
           <a
-            href="/contact"
+            href="/contact#reserver"
             class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Discuter de votre projet (30 min offertes)</span>

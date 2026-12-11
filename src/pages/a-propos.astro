@@ -38,11 +38,32 @@ const comparisons = [
     indep: 'Conseil neutre : l’outil le plus simple, durable et rentable pour votre métier.',
   },
 ];
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://elianb.dev/a-propos#person',
+  name: 'Elian Bourdil',
+  jobTitle: 'Développeur logiciel indépendant & Consultant IA',
+  url: 'https://elianb.dev/a-propos',
+  email: 'contact@elianb.dev',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Perpignan',
+    postalCode: '66000',
+    addressRegion: 'Occitanie',
+    addressCountry: 'FR',
+  },
+  sameAs: [
+    'https://github.com/elianb',
+    'https://www.linkedin.com/in/elian-bourdil',
+  ],
+};
 ---
 
 <Layout
   title="À propos · Elian Bourdil, Développeur Perpignan | ELIAN B."
   description="Découvrez le parcours et l'approche d'Elian Bourdil, développeur logiciel indépendant basé à Perpignan (Pyrénées-Orientales, 66) : pragmatisme, transparence et outils durables."
+  extraJsonLd={personSchema}
   ogImage="/images/about-architecture.webp"
 >
   <!-- EN-TÊTE À PROPOS ÉDITORIAL -->
@@ -66,18 +87,41 @@ const comparisons = [
     </div>
   </section>
 
-  <!-- VISUEL ARCHITECTURE FULL-BLEED (100vw × 48vh, PARALLAXE) -->
-  <section class="relative h-[48vh] min-h-[280px] w-full overflow-hidden bg-surface">
-    <img
-      src="/images/about-architecture.webp"
-      alt="Architecture contemporaine méditerranéenne en pierre calcaire chaude et béton lisse"
-      width="1376"
-      height="768"
-      decoding="async"
-      fetchpriority="high"
-      style="view-transition-name: photo-about-arch;"
-      class="parallax-media h-[120%] w-full object-cover"
-    />
+  <!-- PORTRAIT PRO & PARCOURS TERRAIN -->
+  <section class="pb-20 sm:pb-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-center gap-10 rounded-3xl bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:gap-16">
+        <!-- Emplacement dédié portrait pro (remplacer par <img src="/images/portrait-elian.webp" ... /> dès la photo prête) -->
+        <div class="lg:col-span-4">
+          <div class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-canvas p-8 text-center">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              aria-hidden="true"
+              class="h-20 w-20 text-line"
+            >
+              <circle cx="60" cy="44" r="20" stroke="currentColor" stroke-width="1.5" />
+              <path d="M24 102C24 82 40 70 60 70C80 70 96 82 96 102" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <p class="mt-5 font-display text-base font-semibold text-ink">Elian Bourdil</p>
+            <p class="mt-1 font-mono text-xs text-ink-muted">Perpignan (66) · Indépendant</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">PARCOURS TERRAIN &amp; APPROCHE PRAGMATIQUE</p>
+          <h2 class="mt-3 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-3xl">
+            Un profil technique qui parle le langage de votre activité.
+          </h2>
+          <p class="mt-5 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+            Avant d'écrire la moindre ligne de code, je prends le temps d'observer comment travaillent réellement vos équipes : vos devis, vos relances, vos fichiers Excel et vos contraintes terrain. Mon rôle n'est pas de vous vendre une technologie à la mode, mais de livrer un outil fiable qui vous fait gagner du temps dès la première semaine.
+          </p>
+          <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
+            En parallèle de mes missions en entreprise, je teste en continu les nouveaux modèles d'IA et architectures légères dans mon <a href="/lab" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">Lab R&amp;D</a> afin de ne recommander à mes clients que des solutions éprouvées et durables.
+          </p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- VALEURS & ENGAGEMENTS (FOND TONAL DOUX, ZÉRO BORDURE) -->
