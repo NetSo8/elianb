@@ -11,6 +11,11 @@ function prefixBasePaths(base) {
   return {
     name: 'prefix-base-paths',
     hooks: {
+      'astro:config:setup': ({ command, updateConfig }) => {
+        if (command === 'dev') {
+          updateConfig({ base: '/' });
+        }
+      },
       'astro:build:done': ({ dir }) => {
         if (!base || base === '/') return;
         const cleanBase = base.replace(/\/$/, '');

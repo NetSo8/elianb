@@ -1,369 +1,70 @@
 ---
-// Comparateur interactif d'inférence locale (Overdrive Edition) :
-// - Interpolation numérique fluide (rAF borné avec arrêt immédiat) lors du changement de quantification
-// - Barres mémoire animées uniquement via transform: scaleX() (zéro layout thrashing)
-// - Simulateur de flux de tokens en direct à la cadence réelle sélectionnée (34.0 / 58.1 / 84.6 tok/s)
+// Encart éditorial clair orienté dirigeant (remplace l'ancien benchmark technique VRAM/GGUF)
+const pillars = [
+  {
+    label: 'Confidentialité',
+    title: 'Vos données restent chez vous',
+    description:
+      "L'IA fonctionne sur un serveur dédié dans vos locaux ou hébergé en France : vos devis, contrats et fichiers clients ne partent jamais vers des plateformes tierces.",
+  },
+  {
+    label: 'Réactivité',
+    title: 'Fluide au quotidien pour vos équipes',
+    description:
+      "Des réponses en moins d'une seconde sur un matériel compact et sobre, pensé pour accompagner vos collaborateurs sans temps d'attente.",
+  },
+  {
+    label: 'Budget maîtrisé',
+    title: 'Un coût fixe, sans surprise',
+    description:
+      "Aucune facturation au nombre de messages ou d'utilisateurs : votre outil grandit avec votre entreprise sans faire exploser vos frais mensuels.",
+  },
+];
 ---
 
-<div class="flex h-full flex-col justify-between rounded-3xl bg-surface p-8 sm:p-10">
-  <div>
-    <div class="flex items-center justify-between gap-2">
-      <p class="font-mono text-xs font-medium tracking-[0.04em] text-ink">
-        Modèle 8B local
-      </p>
-      <span class="font-mono text-xs text-ink-muted">24 Go VRAM</span>
-    </div>
+<div class="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-surface p-8 sm:p-10">
+  <!-- Décoration géométrique éditoriale discrète (neutres chauds, zéro bleu décoratif) -->
+  <svg
+    viewBox="0 0 320 180"
+    fill="none"
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-8 -top-6 h-44 w-72 text-line opacity-60"
+  >
+    <circle cx="240" cy="40" r="110" stroke="currentColor" stroke-width="1" />
+    <circle cx="240" cy="40" r="76" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+    <circle cx="240" cy="40" r="42" stroke="currentColor" stroke-width="1" />
+    <line x1="110" y1="40" x2="310" y2="40" stroke="currentColor" stroke-width="1" opacity="0.5" />
+    <line x1="240" y1="0" x2="240" y2="165" stroke="currentColor" stroke-width="1" opacity="0.5" />
+  </svg>
 
-    <!-- Sélecteur interactif de précision (seul l'onglet actif ou survolé utilise --cta) -->
-    <div
-      class="mt-5 grid grid-cols-3 gap-1.5 rounded-md bg-canvas p-1.5"
-      role="tablist"
-      aria-label="Précision de quantification"
-    >
-      <button
-        type="button"
-        id="tab-fp16"
-        role="tab"
-        aria-selected="false"
-        aria-controls="bench-panel"
-        tabindex="-1"
-        data-quant="fp16"
-        class="quant-tab btn-tactile min-h-11 cursor-pointer rounded-md px-3 py-2 font-mono text-xs text-ink-secondary hover:text-cta-text"
-      >
-        FP16
-      </button>
-      <button
-        type="button"
-        id="tab-int8"
-        role="tab"
-        aria-selected="false"
-        aria-controls="bench-panel"
-        tabindex="-1"
-        data-quant="int8"
-        class="quant-tab btn-tactile min-h-11 cursor-pointer rounded-md px-3 py-2 font-mono text-xs text-ink-secondary hover:text-cta-text"
-      >
-        INT8
-      </button>
-      <button
-        type="button"
-        id="tab-int4"
-        role="tab"
-        aria-selected="true"
-        aria-controls="bench-panel"
-        tabindex="0"
-        data-quant="int4"
-        class="quant-tab btn-tactile min-h-11 cursor-pointer rounded-md bg-cta px-3 py-2 font-mono text-xs font-medium text-cta-ink"
-      >
-        INT4 · GGUF
-      </button>
-    </div>
+  <div class="relative">
+    <p class="font-mono text-xs font-medium tracking-[0.04em] text-ink-muted">
+      En pratique pour votre PME
+    </p>
+    <h3 class="mt-2 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+      Ce que nos tests garantissent sur le terrain
+    </h3>
 
-    <div id="bench-panel" role="tabpanel" aria-labelledby="tab-int4">
-    <!-- Barre d'allocation VRAM animée sur le compositeur GPU (scaleX) -->
-    <div class="mt-6">
-      <div class="flex items-center justify-between font-mono text-xs">
-        <span class="text-ink-secondary">Empreinte mémoire</span>
-        <span id="bench-vram-label" class="font-medium tabular-nums text-ink">4.8 Go / 24 Go</span>
-      </div>
-
-      <div class="relative mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-canvas">
-        <!-- Total (Poids + KV-Cache) en gris pierre moyen -->
-        <div
-          id="bench-bar-total"
-          class="absolute inset-0 origin-left bg-ink-muted transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style="transform: scaleX(0.20)"
-          title="Poids + KV-Cache"
-        ></div>
-        <!-- Poids seuls en encre principale -->
-        <div
-          id="bench-bar-weights"
-          class="absolute inset-0 origin-left bg-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style="transform: scaleX(0.16)"
-          title="Poids du modèle"
-        ></div>
-      </div>
-
-      <div class="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-ink-muted">
-        <span class="inline-flex items-center gap-1.5">
-          <span class="h-2 w-2 rounded-full bg-ink"></span>Poids
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="h-2 w-2 rounded-full bg-ink-muted"></span>KV-Cache
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <span class="h-2 w-2 rounded-full border border-line bg-canvas"></span>Libre
-        </span>
-      </div>
-    </div>
-
-    <!-- Métriques clés interpolées -->
-    <dl class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-      <div class="rounded-xl bg-canvas px-3.5 py-3">
-        <dt class="text-xs text-ink-muted">Latence</dt>
-        <dd id="bench-latency" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
-          11.8 ms
-        </dd>
-      </div>
-      <div class="rounded-xl bg-canvas px-3.5 py-3">
-        <dt class="text-xs text-ink-muted">Débit</dt>
-        <dd id="bench-tps" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
-          84.6 tok/s
-        </dd>
-      </div>
-      <div class="rounded-xl bg-canvas px-3.5 py-3">
-        <dt class="text-xs text-ink-muted">Gain mémoire</dt>
-        <dd id="bench-saving" class="mt-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-ink sm:text-[13px]">
-          -70 %
-        </dd>
-      </div>
-    </dl>
-
-    <!-- Simulateur interactif de génération de tokens à cadence réelle -->
-    <div class="mt-6 rounded-md bg-canvas p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          id="bench-stream-btn"
-          class="kinetic-link min-h-11 cursor-pointer font-mono text-xs font-medium text-ink"
-        >
-          <span id="bench-stream-btn-label">Tester la vitesse en direct</span>
-          <span class="kinetic-arrow" aria-hidden="true">→</span>
-        </button>
-        <span id="bench-stream-stats" aria-live="polite" class="font-mono text-xs tabular-nums text-ink-muted">
-          42 tokens · prêt
-        </span>
-      </div>
-
-      <pre
-        id="bench-stream-output"
-        class="mt-3 min-h-[4.25rem] whitespace-pre-wrap font-mono text-xs leading-relaxed text-ink-secondary [overflow-wrap:anywhere]"
-      >{`{"dossier":"DEVIS-2026-084","statut":"conforme","montant_ht":4850,"delai_jours":15}`}</pre>
-    </div>
+    <div class="mt-8 space-y-5">
+      {
+        pillars.map((item, idx) => (
+          <div class="rounded-2xl bg-canvas p-5">
+            <div class="flex items-baseline justify-between gap-3">
+              <p class="font-display text-base font-semibold text-ink">{item.title}</p>
+              <span class="shrink-0 font-mono text-[11px] text-ink-muted">
+                0{idx + 1} · {item.label}
+              </span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
     </div>
   </div>
 
-  <p id="bench-note" class="mt-5 text-xs leading-relaxed text-ink-secondary">
-    Quantification 4-bit calibrée : débit maximal et exécution fluide sur une station locale compacte.
+  <p class="relative mt-6 text-xs leading-relaxed text-ink-muted">
+    Chaque architecture est éprouvée en conditions réelles au Lab avant d'être déployée chez un client.
   </p>
 </div>
-
-<script>
-  type QuantKey = 'fp16' | 'int8' | 'int4';
-
-  interface ProfileData {
-    vramNum: number;
-    weightsScale: number;
-    totalScale: number;
-    latencyNum: number;
-    tpsNum: number;
-    savingNum: number;
-    note: string;
-  }
-
-  const PROFILES: Record<QuantKey, ProfileData> = {
-    fp16: {
-      vramNum: 16.2,
-      weightsScale: 0.62,
-      totalScale: 0.68,
-      latencyNum: 29.4,
-      tpsNum: 34.0,
-      savingNum: 0,
-      note: 'Précision native 16-bit : référence haute fidélité, limitée par la bande passante mémoire.',
-    },
-    int8: {
-      vramNum: 8.9,
-      weightsScale: 0.33,
-      totalScale: 0.37,
-      latencyNum: 17.2,
-      tpsNum: 58.1,
-      savingNum: -45,
-      note: 'Quantification 8-bit : compromis équilibré divisant presque par deux l’empreinte VRAM.',
-    },
-    int4: {
-      vramNum: 4.8,
-      weightsScale: 0.16,
-      totalScale: 0.2,
-      latencyNum: 11.8,
-      tpsNum: 84.6,
-      savingNum: -70,
-      note: 'Quantification 4-bit calibrée : débit maximal et exécution fluide sur une station locale compacte.',
-    },
-  };
-
-  // Échantillon réaliste d'extraction structurée PME (42 tokens simulés)
-  const SAMPLE_TOKENS = [
-    '{', '"dossier"', ':', '"DEVIS-2026-084"', ',',
-    ' "client"', ':', '"Menuiserie Roussillon"', ',',
-    '\n  "montant_ht"', ':', ' 4850', ',',
-    ' "tva_verifiee"', ':', ' true', ',',
-    '\n  "delai_jours"', ':', ' 15', ',',
-    ' "action"', ':', '"valider_commande"', '}'
-  ];
-  const TOTAL_SIM_TOKENS = 42;
-
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.quant-tab');
-  const tabPanel = document.getElementById('bench-panel');
-  const vramLabel = document.getElementById('bench-vram-label');
-  const barWeights = document.getElementById('bench-bar-weights');
-  const barTotal = document.getElementById('bench-bar-total');
-  const latencyEl = document.getElementById('bench-latency');
-  const tpsEl = document.getElementById('bench-tps');
-  const savingEl = document.getElementById('bench-saving');
-  const noteEl = document.getElementById('bench-note');
-
-  const streamBtn = document.getElementById('bench-stream-btn');
-  const streamBtnLabel = document.getElementById('bench-stream-btn-label');
-  const streamStats = document.getElementById('bench-stream-stats');
-  const streamOutput = document.getElementById('bench-stream-output');
-
-  let currentKey: QuantKey = 'int4';
-  let currentVals = { ...PROFILES.int4 };
-  let counterRaf = 0;
-  let streamTimer = 0;
-
-  const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function renderMetrics(vals: ProfileData) {
-    if (vramLabel) vramLabel.textContent = `${vals.vramNum.toFixed(1)} Go / 24 Go`;
-    if (latencyEl) latencyEl.textContent = `${vals.latencyNum.toFixed(1)} ms`;
-    if (tpsEl) tpsEl.textContent = `${vals.tpsNum.toFixed(1)} tok/s`;
-    if (savingEl) {
-      const rounded = Math.round(vals.savingNum);
-      savingEl.textContent = rounded === 0 ? '0 % (réf.)' : `${rounded} %`;
-    }
-  }
-
-  function animateCounters(target: ProfileData) {
-    if (counterRaf) cancelAnimationFrame(counterRaf);
-
-    if (prefersReducedMotion()) {
-      currentVals = { ...target };
-      renderMetrics(currentVals);
-      return;
-    }
-
-    const startVals = { ...currentVals };
-    const startTime = performance.now();
-    const duration = 340;
-
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const ease = 1 - Math.pow(1 - progress, 4);
-
-      currentVals.vramNum = startVals.vramNum + (target.vramNum - startVals.vramNum) * ease;
-      currentVals.latencyNum = startVals.latencyNum + (target.latencyNum - startVals.latencyNum) * ease;
-      currentVals.tpsNum = startVals.tpsNum + (target.tpsNum - startVals.tpsNum) * ease;
-      currentVals.savingNum = startVals.savingNum + (target.savingNum - startVals.savingNum) * ease;
-
-      renderMetrics(currentVals);
-
-      if (progress < 1) {
-        counterRaf = requestAnimationFrame(step);
-      } else {
-        counterRaf = 0;
-      }
-    };
-
-    counterRaf = requestAnimationFrame(step);
-  }
-
-  function runTokenStream() {
-    if (!streamOutput || !streamStats || !streamBtnLabel) return;
-    if (streamTimer) window.clearTimeout(streamTimer);
-
-    const profile = PROFILES[currentKey];
-    if (prefersReducedMotion()) {
-      const estMs = Math.round((TOTAL_SIM_TOKENS / profile.tpsNum) * 1000);
-      streamOutput.textContent = SAMPLE_TOKENS.join('');
-      streamStats.textContent = `${TOTAL_SIM_TOKENS} tok en ~${estMs} ms`;
-      streamBtnLabel.textContent = 'Relancer la simulation';
-      streamTimer = 0;
-      return;
-    }
-    // Intervalle par chunk proportionnel au débit réel en tok/s
-    const tokensPerChunk = TOTAL_SIM_TOKENS / SAMPLE_TOKENS.length;
-    const msPerChunk = Math.max(14, (tokensPerChunk / profile.tpsNum) * 1000);
-
-    let chunkIdx = 0;
-    const startedAt = performance.now();
-    streamOutput.textContent = '';
-    streamBtnLabel.textContent = 'Génération en cours…';
-
-    const emitNext = () => {
-      if (chunkIdx < SAMPLE_TOKENS.length) {
-        streamOutput.textContent += SAMPLE_TOKENS[chunkIdx];
-        chunkIdx++;
-        const emittedTokens = Math.min(
-          TOTAL_SIM_TOKENS,
-          Math.round((chunkIdx / SAMPLE_TOKENS.length) * TOTAL_SIM_TOKENS)
-        );
-        const elapsedMs = Math.round(performance.now() - startedAt);
-        streamStats.textContent = `${emittedTokens}/${TOTAL_SIM_TOKENS} tok · ${elapsedMs} ms`;
-        streamTimer = window.setTimeout(emitNext, msPerChunk);
-      } else {
-        const totalMs = Math.round(performance.now() - startedAt);
-        streamStats.textContent = `${TOTAL_SIM_TOKENS} tok en ${totalMs} ms`;
-        streamBtnLabel.textContent = 'Relancer la simulation';
-        streamTimer = 0;
-      }
-    };
-
-    emitNext();
-  }
-
-  function selectProfile(key: QuantKey, autoStream = false) {
-    const p = PROFILES[key];
-    if (!p) return;
-    currentKey = key;
-
-    tabs.forEach((btn) => {
-      const active = btn.dataset.quant === key;
-      btn.setAttribute('aria-selected', String(active));
-      btn.setAttribute('tabindex', active ? '0' : '-1');
-      if (active) {
-        if (tabPanel && btn.id) tabPanel.setAttribute('aria-labelledby', btn.id);
-        btn.classList.remove('text-ink-secondary', 'hover:text-cta-text');
-        btn.classList.add('bg-cta', 'text-cta-ink', 'font-medium');
-      } else {
-        btn.classList.remove('bg-cta', 'text-cta-ink', 'font-medium');
-        btn.classList.add('text-ink-secondary', 'hover:text-cta-text');
-      }
-    });
-
-    if (barWeights) barWeights.style.transform = `scaleX(${p.weightsScale})`;
-    if (barTotal) barTotal.style.transform = `scaleX(${p.totalScale})`;
-    if (noteEl) noteEl.textContent = p.note;
-
-    animateCounters(p);
-    if (autoStream) runTokenStream();
-  }
-
-  const tabList = Array.from(tabs);
-  tabList.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.quant as QuantKey | undefined;
-      if (key) selectProfile(key, true);
-    });
-    btn.addEventListener('keydown', (e) => {
-      let nextIdx = -1;
-      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabList.length;
-      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabList.length) % tabList.length;
-      else if (e.key === 'Home') nextIdx = 0;
-      else if (e.key === 'End') nextIdx = tabList.length - 1;
-      if (nextIdx >= 0) {
-        e.preventDefault();
-        const targetBtn = tabList[nextIdx];
-        const key = targetBtn?.dataset.quant as QuantKey | undefined;
-        if (targetBtn && key) {
-          targetBtn.focus();
-          selectProfile(key, true);
-        }
-      }
-    });
-  });
-
-  if (streamBtn) {
-    streamBtn.addEventListener('click', () => runTokenStream());
-  }
-</script>
