@@ -105,26 +105,31 @@
 
     const material = new THREE.ShaderMaterial({
       uniforms,
-      wireframe: true,
       transparent: true,
       depthWrite: false,
+      side: THREE.DoubleSide,
       vertexShader: `
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uHover;
         uniform float uPulseAges[4];
+        varying float vElev;
         varying float vHighlight;
+        varying float vPulseGlow;
         varying float vFade;
+        varying vec2 vWorldXZ;
 
         void main() {
           vec3 pos = position;
-          float t = uTime * 0.45;
+          float t = uTime * 0.48;
 
-          float ambient = sin(pos.x * 0.38 + t) * cos(pos.z * 0.55 - t * 0.6) * 0.36;
+          float ambient = sin(pos.x * 0.36 + t) * cos(pos.z * 0.54 - t * 0.62) * 0.38;
+          ambient += cos(length(pos.xz) * 0.55 - t * 0.9) * 0.16;
 
-          vec2 mouseWorld = vec2(uMouse.x * 8.0, uMouse.y * 3.0);
+          vec2 mouseWorld = vec2(uMouse.x * 8.2, uMouse.y * 3.2);
           float mDist = length(pos.xz - mouseWorld);
-          float mouseWave = exp(-mDist * mDist * 0.14) * 0.65 * uHover;
+          float mouseWave = exp(-mDist * mDist * 0.12) * 0.85 * uHover;
+          float mouseRipple = sin(mDist * 2.6 - uTime * 3.8) * exp(-mDist * 0.4) * 0.18 * uHover;
 
           // Jusqu'à 4 ondes concentriques simultanées #225BFF (sans jamais couper la précédente)
           float r = length(pos.xz);
@@ -133,19 +138,22 @@
           for (int i = 0; i < 4; i++) {
             float age = uPulseAges[i];
             if (age < 2.6) {
-              float front = age * 5.8;
+              float front = age * 6.2;
               float diff = r - front;
-              float env = exp(-diff * diff * 0.55) * (1.0 - age / 2.6);
-              pulseWave += env * 0.95;
+              float env = exp(-diff * diff * 0.52) * (1.0 - age / 2.6);
+              pulseWave += env * 1.15;
               pulseGlow += env;
             }
           }
 
-          pos.y = ambient + mouseWave + pulseWave;
+          pos.y = ambient + mouseWave + mouseRipple + pulseWave;
 
-          vHighlight = clamp(pulseGlow * 1.15 + exp(-mDist * mDist * 0.16) * uHover * 0.75 + smoothstep(0.24, 0.75, pos.y) * 0.35, 0.0, 1.0);
-          float distX = smoothstep(12.0, 6.0, abs(pos.x));
-          float distZ = smoothstep(5.0, 2.2, abs(pos.z));
+          vElev = pos.y;
+          vPulseGlow = clamp(pulseGlow * 1.25, 0.0, 1.0);
+          vWorldXZ = position.xz;
+          vHighlight = clamp(vPulseGlow + exp(-mDist * mDist * 0.15) * uHover * 0.85 + smoothstep(0.28, 0.85, pos.y) * 0.4, 0.0, 1.0);
+          float distX = smoothstep(12.0, 5.5, abs(pos.x));
+          float distZ = smoothstep(5.0, 2.0, abs(pos.z));
           vFade = distX * distZ;
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
@@ -155,12 +163,26 @@
         uniform vec3 uLineColor;
         uniform vec3 uAccentColor;
         uniform float uBaseOpacity;
+        varying float vElev;
         varying float vHighlight;
+        varying float vPulseGlow;
         varying float vFade;
+        varying vec2 vWorldXZ;
 
         void main() {
+          // Iso-contours + anneaux radiaux interférométriques
+          float contourCoord = vElev * 4.8;
+          float contourDist = abs(fract(contourCoord - 0.5) - 0.5) / max(fwidth(contourCoord), 0.001);
+          float contourLine = 1.0 - smoothstep(0.0, 1.35, contourDist);
+
+          float radialCoord = length(vWorldXZ) * 1.15;
+          float radialDist = abs(fract(radialCoord - 0.5) - 0.5) / max(fwidth(radialCoord), 0.001);
+          float radialLine = (1.0 - smoothstep(0.0, 1.2, radialDist)) * 0.45;
+
+          float lineMask = clamp(contourLine + radialLine + vPulseGlow * 0.35, 0.0, 1.0);
           vec3 col = mix(uLineColor, uAccentColor, vHighlight);
-          float alpha = mix(uBaseOpacity, 0.85, vHighlight) * vFade;
+          float alpha = lineMask * mix(uBaseOpacity * 1.15, 0.94, vHighlight) * vFade;
+          if (alpha < 0.01) discard;
           gl_FragColor = vec4(col, alpha);
         }
       `,

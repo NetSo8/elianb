@@ -100,27 +100,44 @@
 
       const material = new THREE.ShaderMaterial({
         uniforms,
-        wireframe: true,
         transparent: true,
         depthWrite: false,
+        side: THREE.DoubleSide,
         vertexShader: `
           uniform float uTime;
           uniform vec2 uMouse;
           uniform float uHover;
+          varying float vElev;
           varying float vHighlight;
           varying float vFade;
+          varying vec2 vWorldXZ;
 
           void main() {
             vec3 pos = position;
-            float t = uTime * 0.42;
-            float wave = sin(pos.x * 0.4 + t) * cos(pos.z * 0.6 - t * 0.55) * 0.4;
-            vec2 mWorld = vec2(uMouse.x * 8.0, uMouse.y * 2.5);
-            float dist = length(pos.xz - mWorld);
-            float mWave = exp(-dist * dist * 0.15) * 0.6 * uHover;
-            pos.y = wave + mWave;
+            float t = uTime * 0.52;
 
-            vHighlight = clamp(exp(-dist * dist * 0.18) * uHover * 0.85 + smoothstep(0.22, 0.68, pos.y) * 0.45, 0.0, 1.0);
-            vFade = smoothstep(12.0, 6.0, abs(pos.x)) * smoothstep(4.0, 1.8, abs(pos.z));
+            // Torsion hélicoïdale architecturale + crêtes harmoniques
+            float twist = sin(pos.x * 0.16 + t * 0.55) * 0.55;
+            float s = sin(twist);
+            float c = cos(twist);
+            float rz = pos.z * c;
+            float ry = pos.z * s * 0.42;
+
+            float w1 = sin(pos.x * 0.36 + t) * cos(pos.z * 0.58 - t * 0.62) * 0.52;
+            float w2 = cos((pos.x * 0.62 - pos.z * 0.44) - t * 0.85) * 0.28;
+
+            vec2 mWorld = vec2(uMouse.x * 8.5, uMouse.y * 2.8);
+            float dist = length(pos.xz - mWorld);
+            float mWave = exp(-dist * dist * 0.13) * 0.95 * uHover;
+            float mRipple = sin(dist * 2.8 - uTime * 4.0) * exp(-dist * 0.45) * 0.22 * uHover;
+
+            pos.z = rz;
+            pos.y = ry + w1 + w2 + mWave + mRipple;
+
+            vElev = pos.y;
+            vWorldXZ = position.xz;
+            vHighlight = clamp(exp(-dist * dist * 0.15) * uHover * 1.1 + smoothstep(0.32, 0.95, pos.y) * 0.55, 0.0, 1.0);
+            vFade = smoothstep(12.0, 5.2, abs(position.x)) * smoothstep(4.0, 1.4, abs(position.z));
             gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
           }
         `,
@@ -128,12 +145,30 @@
           uniform vec3 uLineColor;
           uniform vec3 uAccentColor;
           uniform float uBaseOpacity;
+          uniform float uTime;
+          varying float vElev;
           varying float vHighlight;
           varying float vFade;
+          varying vec2 vWorldXZ;
 
           void main() {
-            vec3 col = mix(uLineColor, uAccentColor, vHighlight);
-            float alpha = mix(uBaseOpacity, 0.82, vHighlight) * vFade;
+            // Iso-contours anti-aliasés + fibres longitudinales
+            float contourCoord = vElev * 5.2;
+            float contourDist = abs(fract(contourCoord - 0.5) - 0.5) / max(fwidth(contourCoord), 0.001);
+            float contourLine = 1.0 - smoothstep(0.0, 1.35, contourDist);
+
+            float fiberCoord = vWorldXZ.y * 2.4;
+            float fiberDist = abs(fract(fiberCoord - 0.5) - 0.5) / max(fwidth(fiberCoord), 0.001);
+            float fiberLine = (1.0 - smoothstep(0.0, 1.2, fiberDist)) * 0.52;
+
+            // Veine d'énergie cobalt traversant le ruban
+            float vein = exp(-pow(sin(vWorldXZ.x * 0.22 - uTime * 0.65 + vElev * 0.9), 2.0) * 26.0);
+            float lineMask = clamp(contourLine + fiberLine, 0.0, 1.0);
+            float accent = clamp(vHighlight + vein * contourLine * 0.85, 0.0, 1.0);
+
+            vec3 col = mix(uLineColor, uAccentColor, accent);
+            float alpha = lineMask * mix(uBaseOpacity * 1.15, 0.92, accent) * vFade;
+            if (alpha < 0.01) discard;
             gl_FragColor = vec4(col, alpha);
           }
         `,
