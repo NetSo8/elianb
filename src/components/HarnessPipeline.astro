@@ -1,96 +1,58 @@
 ---
-// Parcours éditorial en 4 étapes lisibles d'un seul coup d'œil pour les dirigeants
+// Parcours éditorial en 4 étapes — Typographie libre et espace blanc (zéro cadre, zéro ligne interne)
 const stages = [
   {
-    num: '01',
-    step: 'Vos documents',
-    title: 'Devis, emails et outils actuels',
+    title: 'Collecte de vos sources existantes',
     detail:
-      "Connexion directe à vos sources existantes (boîtes mail, PDF, ERP, CRM) sans changer les habitudes de vos équipes.",
+      "Connexion directe à vos boîtes mail, devis PDF, tableurs et logiciels actuels sans bouleverser les habitudes de vos équipes.",
   },
   {
-    num: '02',
-    step: 'Protection',
-    title: 'Données sensibles masquées',
+    title: 'Protection & confidentialité',
     detail:
-      "Les informations confidentielles (noms, montants, IBAN) sont automatiquement protégées localement avant toute analyse.",
+      "Les informations sensibles (noms, montants, coordonnées bancaires) sont protégées automatiquement avant tout traitement.",
   },
   {
-    num: '03',
-    step: 'Contrôle',
-    title: 'Une IA cadrée par vos règles',
+    title: 'Vérification & structuration',
     detail:
-      "Le système suit un cadre strict. Si une information manque dans le document, il signale « à vérifier » au lieu d'inventer.",
+      "Vos données sont nettoyées et contrôlées selon vos règles métier. Si une information manque, le système la signale au lieu d'inventer.",
   },
   {
-    num: '04',
-    step: 'Validation',
-    title: 'Vous gardez toujours la main',
+    title: 'Mise à jour & validation en un clic',
     detail:
-      "Brouillon de réponse prêt à relire ou mise à jour dans votre outil de gestion : vos équipes valident en un clic.",
+      "Tableaux de bord à jour, fiches prêtes à relire ou synchronisation avec votre gestion : vos équipes gardent toujours le dernier mot.",
   },
 ];
 ---
 
 <div class="w-full">
-  <!-- Fil organique décoratif en neutres chauds reliant les 4 étapes -->
-  <div class="relative">
-    <svg
-      viewBox="0 0 1000 56"
-      preserveAspectRatio="none"
-      class="pointer-events-none hidden h-12 w-full md:block"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M 40 28 C 175 6, 260 50, 375 28 C 490 6, 580 50, 700 28 C 815 6, 890 44, 960 28"
-        stroke="var(--tensor-node-mid)"
-        stroke-opacity="0.45"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-dasharray="5 6"
-      />
-      <circle cx="125" cy="24" r="3.5" fill="var(--text-muted)" />
-      <circle cx="375" cy="28" r="3.5" fill="var(--text-muted)" />
-      <circle cx="625" cy="32" r="3.5" fill="var(--text-muted)" />
-      <circle cx="875" cy="30" r="3.5" fill="var(--text-muted)" />
-    </svg>
+  <ol class="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2">
+    {
+      stages.map((s) => (
+        <li>
+          <h3 class="font-display text-lg font-semibold leading-snug text-ink">
+            {s.title}
+          </h3>
+          <p class="mt-2.5 max-w-[42ch] text-sm leading-relaxed text-ink-secondary">
+            {s.detail}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
 
-    <ol class="grid grid-cols-1 gap-6 md:mt-2 md:grid-cols-2 lg:grid-cols-4">
-      {
-        stages.map((s) => (
-          <li class="flex flex-col justify-between rounded-2xl bg-surface p-6 sm:p-7">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-ink-muted">{s.step}</span>
-                <span class="font-mono text-xs text-ink-muted">{s.num}</span>
-              </div>
-              <h3 class="mt-3 font-display text-lg font-semibold leading-snug text-ink">
-                {s.title}
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-                {s.detail}
-              </p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-
-  <!-- 3 métriques d'impact business en Geist Mono -->
-  <dl class="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-3">
+  <!-- 3 métriques d'impact business en typographie libre -->
+  <dl class="mt-20 grid grid-cols-1 gap-10 sm:grid-cols-3">
     <div>
       <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">0 €</dt>
-      <dd class="mt-2 text-base text-ink-secondary">de licence mensuelle par salarié</dd>
+      <dd class="mt-2 text-sm text-ink-secondary">de licence mensuelle par salarié</dd>
     </div>
     <div>
       <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">100 %</dt>
-      <dd class="mt-2 text-base text-ink-secondary">propriété du code source livré</dd>
+      <dd class="mt-2 text-sm text-ink-secondary">propriété du code source livré</dd>
     </div>
     <div>
       <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">100 %</dt>
-      <dd class="mt-2 text-base text-ink-secondary">données maîtrisées &amp; confidentielles</dd>
+      <dd class="mt-2 text-sm text-ink-secondary">données maîtrisées &amp; confidentielles</dd>
     </div>
   </dl>
 </div>

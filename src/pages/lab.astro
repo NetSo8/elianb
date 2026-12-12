@@ -1,7 +1,8 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import InferenceBench from '../components/InferenceBench.astro';
 import MeshBand3D from '../components/MeshBand3D.astro';
+import NeuralDataSculpture from '../components/NeuralDataSculpture.astro';
 
 const explorations = [
   {
@@ -50,25 +51,36 @@ const explorations = [
     </div>
   </section>
 
-  <!-- VISUEL MACRO FULL-BLEED (100vw × 45vh, PARALLAXE) -->
-  <section class="relative h-[45vh] min-h-[280px] w-full overflow-hidden bg-surface">
-    <img
-      src="/images/lab-silicon.webp"
-      alt="Macro photographie d'un wafer en silicium sombre avec un reflet optique bleu cobalt sur un circuit"
-      width="1376"
-      height="768"
-      decoding="async"
-      fetchpriority="high"
-      style="view-transition-name: photo-lab-silicon;"
-      class="parallax-media h-[120%] w-full object-cover"
-    />
+  <!-- SCULPTURE 3D MONUMENTALE PILOTÉE AU SCROLL (STYLE APPLE) -->
+  <section class="border-t border-line">
+    <NeuralDataSculpture />
   </section>
 
-  <!-- BANC D'INFÉRENCE EN GRILLE ASYMÉTRIQUE 4 / 7 -->
-  <section class="py-24 sm:py-28 lg:py-36">
+  <!-- VISUEL MACRO ASYMÉTRIQUE (PARALLAXE FLUIDE) -->
+  <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12">
-        <div class="reveal-up lg:col-span-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="scroll-parallax-frame aspect-[16/9] bg-surface lg:col-span-9 lg:col-start-4">
+          <img
+            src="/images/editorial-data-flow.jpg"
+            alt="Strates de verre cannelé translucide et pierre calcaire traversées par un fin faisceau bleu encre"
+            width="1376"
+            height="768"
+            loading="eager"
+            decoding="async"
+            data-parallax-speed="28"
+            class="scroll-parallax-img h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANC D'INFÉRENCE EN GRILLE ASYMÉTRIQUE 4 / 7 (STICKY GAUCHE) -->
+  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
             Mesurer la quantification en direct.
           </h2>
@@ -83,11 +95,11 @@ const explorations = [
     </div>
   </section>
 
-  <!-- 3 CHANTIERS EN CARNET DE RECHERCHE ÉDITORIAL (ZÉRO BORDURE, ZÉRO CODE) -->
-  <section class="bg-surface py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-20">
-        <div class="reveal-up lg:col-span-4">
+  <!-- 3 CHANTIERS EN CARNET DE RECHERCHE ÉDITORIAL (COLONNE GAUCHE STICKY) -->
+  <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
             Trois chantiers continus.
           </h2>
@@ -147,14 +159,14 @@ const explorations = [
         <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
           <a
             href="/services/automatisation-ia-pme"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Automatisation IA pour PME</span>
             <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
           <a
             href="/contact"
-            class="btn-tactile inline-flex items-center justify-center rounded-full bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+            class="btn-tactile inline-flex items-center justify-center rounded-lg bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
           >
             Me contacter
           </a>

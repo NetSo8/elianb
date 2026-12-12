@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import ContactMeshCanvas from '../components/ContactMeshCanvas.astro';
 
@@ -46,7 +46,7 @@ const nextSteps = [
           </h1>
         </div>
         <div class="lg:col-span-4 lg:text-right">
-          <p class="inline-flex items-center gap-2.5 rounded-full bg-surface px-4 py-2 font-mono text-xs text-ink">
+          <p class="inline-flex items-center gap-2.5 bg-surface px-4 py-2 font-mono text-xs text-ink">
             <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
             <span>Disponible · Perpignan (66) &amp; France</span>
           </p>
@@ -97,7 +97,7 @@ const nextSteps = [
       <!-- RÉSERVATION DIRECTE 30 MIN -->
       <div
         id="reserver"
-        class="relative mt-14 overflow-hidden rounded-3xl bg-surface p-8 scroll-mt-24 sm:p-12 lg:mt-16"
+        class="relative mt-14 overflow-hidden bg-surface p-8 scroll-mt-24 sm:p-12 lg:mt-16"
       >
         <svg
           viewBox="0 0 280 180"
@@ -127,14 +127,14 @@ const nextSteps = [
               href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover lg:w-auto"
+              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-cta px-8 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover lg:w-auto"
             >
               <span>Choisir un créneau (30 min)</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a
               href="mailto:contact@elianb.dev"
-              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-canvas px-7 py-3.5 text-sm font-medium text-ink hover:text-cta-text lg:w-auto"
+              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-canvas px-7 py-3.5 text-sm font-medium text-ink hover:text-cta-text lg:w-auto"
             >
               <span>Écrire par email</span>
               <span aria-hidden="true">↗</span>
@@ -166,7 +166,7 @@ const nextSteps = [
           {
             nextSteps.map((s, idx) => (
               <li
-                class="reveal-up flex items-start gap-6 rounded-2xl bg-surface p-6 sm:p-7"
+                class="reveal-up flex items-start gap-6 bg-surface p-6 sm:p-7"
                 style={`--reveal-delay: ${idx * 80}ms`}
               >
                 <span class="font-mono text-xs font-medium text-ink-muted">{s.step}</span>

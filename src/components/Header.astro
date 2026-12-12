@@ -1,22 +1,22 @@
----
+﻿---
 const pathname = Astro.url.pathname;
 
 const serviceLinks = [
   {
     code: '01',
-    label: 'Développement logiciel sur-mesure',
-    short: 'Outils métier, applications web & automatisations',
+    label: 'Outils métier & centralisation de données',
+    short: 'Tableaux de bord, portails internes & sources unifiées',
     href: '/services/developpement-logiciel',
   },
   {
     code: '02',
-    label: 'Automatisation IA pour PME',
-    short: 'Workflows IA sécurisés, encadrés et confidentiels',
+    label: 'Automatisation de flux & IA pour PME',
+    short: 'Collecte, tri et vérification automatique de vos dossiers',
     href: '/services/automatisation-ia-pme',
   },
   {
     code: '03',
-    label: 'Formation IA en entreprise',
+    label: 'Formation Data & IA en entreprise',
     short: 'Ateliers pratiques à Perpignan (66) & en France',
     href: '/services/formation-ia-entreprise',
   },
@@ -27,7 +27,7 @@ const isActive = (href: string) =>
   pathname === href || pathname === `${href}/`;
 ---
 
-<header class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm">
   <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-6 sm:px-10 lg:px-16">
     <!-- Marque à gauche, ultra-épurée -->
     <a
@@ -72,14 +72,14 @@ const isActive = (href: string) =>
             inert
             class="invisible absolute top-full left-0 z-50 w-84 pt-2 opacity-0 transition-all duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
           >
-            <div class="rounded-2xl bg-surface p-2 shadow-lg">
+            <div class="rounded-xl border border-line bg-canvas divide-y divide-line overflow-hidden">
               {
                 serviceLinks.map((item) => (
                   <a
                     href={item.href}
                     class:list={[
-                      'group/item block rounded-md p-3.5 transition-colors hover:bg-surface-hover',
-                      isActive(item.href) ? 'bg-surface-hover' : '',
+                      'group/item block p-4 transition-colors hover:bg-surface',
+                      isActive(item.href) ? 'bg-surface' : '',
                     ]}
                   >
                     <span
@@ -134,7 +134,7 @@ const isActive = (href: string) =>
       <!-- Toggle Light / Dark discret -->
       <button
         type="button"
-        class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-cta-text"
+        class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-cta-text"
         aria-label="Basculer entre le thème clair et le thème sombre"
         title="Changer de thème"
       >
@@ -173,7 +173,7 @@ const isActive = (href: string) =>
     <div id="mobile-nav-container" class="flex items-center gap-1 md:hidden" aria-hidden="true">
       <button
         type="button"
-        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-cta-text"
+        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-cta-text"
         aria-label="Basculer entre le thème clair et le thème sombre"
       >
         <svg
@@ -213,7 +213,7 @@ const isActive = (href: string) =>
           aria-label="Ouvrir le menu de navigation"
           aria-expanded="false"
           aria-controls="mobile-nav-panel"
-          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:text-ink"
+          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-ink"
         >
           <svg id="mobile-icon-open" viewBox="0 0 18 18" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke-linecap="round" />
@@ -228,7 +228,7 @@ const isActive = (href: string) =>
           hidden
           inert
           aria-hidden="true"
-          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-3 shadow-lg"
+          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-canvas p-3"
         ></div>
 
         <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
@@ -237,12 +237,12 @@ const isActive = (href: string) =>
             <p class="px-2.5 pb-1.5 font-mono text-xs tracking-[0.06em] text-ink-muted">
               Services
             </p>
-            <div class="space-y-1">
+            <div class="divide-y divide-line">
               {
                 serviceLinks.map((item) => (
                   <a
                     href={item.href}
-                    class="block rounded-md px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-hover hover:text-cta-text"
+                    class="block px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface hover:text-cta-text"
                   >
                     {item.label}
                   </a>
@@ -250,13 +250,13 @@ const isActive = (href: string) =>
               }
             </div>
             <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
-              <a href="/realisations" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+              <a href="/realisations" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
                 Réalisations
               </a>
-              <a href="/a-propos" class="rounded-md px-2.5 py-2.5 text-ink-secondary hover:bg-surface-hover hover:text-cta-text">
+              <a href="/a-propos" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
                 À propos
               </a>
-              <a href="/contact" class="rounded-md px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface-hover">
+              <a href="/contact" class="px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface">
                 Discuter d'un projet →
               </a>
             </div>

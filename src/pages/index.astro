@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import DenseMeshCanvas from '../components/DenseMeshCanvas.astro';
 import HarnessPipeline from '../components/HarnessPipeline.astro';
@@ -8,53 +8,56 @@ import RoiComparator from '../components/RoiComparator.astro';
 const services = [
   {
     id: 'dev' as const,
-    title: 'Développement logiciel sur-mesure',
+    title: 'Outils métier & centralisation de données',
     href: '/services/developpement-logiciel',
+    image: '/images/editorial-dev.jpg',
+    imageAlt: 'Sculpture architecturale brutaliste en béton brut sous lumière matinale',
     cadence: 'V1 livrée en 3 à 6 semaines',
     price: 'À partir de 3 500 € HT',
     description:
-      "Applications web métier, tableaux de bord opérationnels, portails clients et connexions API. Vous détenez 100 % du code source, sans licence par utilisateur.",
+      "Tableaux de bord de pilotage, portails internes et connexion de vos sources de données. Fini les fichiers Excel éparpillés : vos données sont fiables, à jour et 100 % à vous.",
+    layout: 'left-wide' as const,
   },
   {
     id: 'ia' as const,
-    title: 'Automatisation IA sécurisée pour PME',
+    title: 'Automatisation de flux de données & IA',
     href: '/services/automatisation-ia-pme',
+    image: '/images/editorial-ia.jpg',
+    imageAlt: 'Monolithes brutalistes séparés par un fin faisceau bleu encre',
     cadence: 'Prototype sur vos dossiers en 1 à 2 semaines',
     price: 'À partir de 1 500 € HT',
     description:
-      "Workflows IA encadrés par du code déterministe sur vos documents internes : tri, extraction, synthèse et contrôle strict de la confidentialité.",
+      "Collecte, tri, extraction et vérification automatique de vos documents (devis, factures, emails) vers vos outils de gestion, avec contrôle strict de la confidentialité.",
+    layout: 'right-offset' as const,
   },
   {
     id: 'formation' as const,
-    title: 'Formation IA en entreprise',
+    title: 'Formation Data & IA en entreprise',
     href: '/services/formation-ia-entreprise',
+    image: '/images/editorial-formation.jpg',
+    imageAlt: 'Volumes architecturaux brutalistes en pierre claire et ombres géométriques',
     cadence: '½ journée à 2 jours · Perpignan 66 & France',
     price: 'À partir de 900 € HT / ½ journée',
     description:
-      "Ateliers pratiques sur vos vrais dossiers métier (administratif, commercial, gestion) pour rendre vos équipes autonomes dès le lendemain.",
+      "Ateliers pratiques sur vos vrais dossiers (administratif, commercial, gestion) pour apprendre à exploiter vos données et l'IA en toute sécurité dès le lendemain.",
+    layout: 'left-offset' as const,
   },
 ];
 
 const methodSteps = [
   {
-    phase: 'Cadrage',
     title: 'Premier échange offert & cadrage forfaitaire',
     body: "On analyse vos tâches répétitives et vos outils actuels. Vous recevez un périmètre clair et un budget ferme avant de démarrer.",
-    offsetClass: 'md:mt-0',
     delay: '0ms',
   },
   {
-    phase: 'Itérations',
     title: 'Avancement itératif avec démonstrations régulières',
     body: "Vous testez rapidement une première version fonctionnelle sur vos vrais cas métier et on ajuste en direct selon les retours de votre équipe.",
-    offsetClass: 'md:mt-14',
     delay: '120ms',
   },
   {
-    phase: 'Mise en route',
     title: 'Déploiement, prise en main équipe et transfert complet du code',
     body: "Hébergement sécurisé à votre nom, documentation pratique, formation des utilisateurs et cession intégrale du code source.",
-    offsetClass: 'md:mt-28',
     delay: '240ms',
   },
 ];
@@ -78,19 +81,19 @@ const methodSteps = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-2xl">
         <h1 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.06] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Développeur logiciel{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">sur-mesure &amp; Automatisation{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">IA pour PME à Perpignan (66).</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Ingénierie de données,{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">outils métier &amp; automatisation{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 220ms">pour PME à Perpignan (66).</span></span>
         </h1>
 
         <p class="mt-7 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
-          J'aide les entreprises à Perpignan et partout en France à remplacer leurs tableurs fragiles, automatiser leurs workflows IA et former leurs équipes, en direct et sans&nbsp;intermédiaire.
+          J'aide les entreprises à Perpignan et partout en France à structurer leurs données, remplacer leurs tableurs fragiles et automatiser leurs flux de travail, en direct et sans&nbsp;intermédiaire.
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-6">
           <a
             href="/contact#reserver"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Réserver un audit gratuit (30 min)</span>
             <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
@@ -103,23 +106,23 @@ const methodSteps = [
           </a>
         </div>
 
-        <p class="mt-10 font-mono text-xs text-ink-muted">
+        <p class="mt-10 font-mono text-xs tabular-nums text-ink-muted">
           Interlocuteur direct · Code 100 % propriétaire · Réponse écrite &lt; 24h
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 2. PIPELINE HARNAIS IA (ÉDITORIAL ASYMÉTRIQUE 4 / 7 DÉCALÉ) -->
-  <section class="py-24 sm:py-28 lg:py-36">
+  <!-- 2. PIPELINE HARNAIS IA (COLONNE GAUCHE STICKY PENDANT QUE LA DROITE DÉFILE) -->
+  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
-        <div class="reveal-up lg:col-span-4">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-            Comment l'automatisation IA transforme vos dossiers en actions fiables.
+            Comment vos données brutes deviennent des décisions fiables.
           </h2>
           <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
-            Un harnais IA est un cadre de contrôle qui empêche l'IA d'inventer. Voici en 4 étapes comment vos données restent encadrées du début à la fin.
+            Vos informations sont collectées, vérifiées et structurées automatiquement selon vos règles métier. Aucune ressaisie manuelle, aucune improvisation.
           </p>
         </div>
 
@@ -130,147 +133,120 @@ const methodSteps = [
     </div>
   </section>
 
-  <!-- 3. INTERLUDE FULL-ART #1 (100vw × 45vh, ZÉRO TEXTE, CHAMP DE 2 500 MICRO-VECTEURS) -->
+  <!-- 3. INTERLUDE FULL-ART #1 (100vw × 45vh, ZÉRO TEXTE, CHAMP DE 3 000 AIGUILLES 3D) -->
   <VectorFieldCanvas />
 
-  <!-- 4. SERVICES (LISTE ÉDITORIALE LARGE ASYMÉTRIQUE — ZÉRO IMAGE DUPLIQUÉE) -->
-  <section id="services" class="scroll-mt-20 py-24 sm:py-28 lg:py-36">
+  <!-- 4. SERVICES (MISE EN PAGE ÉDITORIALE ASYMÉTRIQUE CASSANT LA GRILLE + VISUELS ORGANIQUES PARALLAXE) -->
+  <section id="services" class="scroll-mt-20 border-t border-line py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="reveal-up lg:col-span-5">
-          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-            Trois interventions ciblées, chiffrées au forfait.
-          </h2>
-        </div>
-        <div class="reveal-up lg:col-span-5 lg:col-start-8 lg:self-end" style="--reveal-delay: 80ms">
-          <p class="max-w-[42ch] text-lg leading-relaxed text-ink-secondary">
-            Chaque mission vise un gain de temps mesurable pour vos équipes, sans abonnement logiciel caché.
-          </p>
-        </div>
+      <div class="reveal-up max-w-[65ch]">
+        <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+          Trois interventions ciblées, chiffrées au forfait.
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-secondary">
+          Chaque mission vise un gain de temps mesurable pour vos équipes, sans abonnement logiciel caché.
+        </p>
       </div>
 
-      <div id="services-list" class="relative mt-16 space-y-5">
+      <div id="services-list" class="mt-20 space-y-28 lg:mt-28 lg:space-y-40">
         {
           services.map((service, idx) => (
             <a
               href={service.href}
-              class="service-row reveal-up group relative grid grid-cols-1 items-center gap-6 rounded-3xl bg-surface/60 p-6 transition-colors duration-300 hover:bg-surface sm:p-10 lg:grid-cols-12 lg:gap-10"
+              class="service-row reveal-up group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
               style={`--reveal-delay: ${idx * 80}ms`}
             >
-              <div class="lg:col-span-4">
-                <h3 class="font-display text-2xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
-                  {service.title}
-                </h3>
-                <p class="mt-3 font-mono text-xs text-ink-muted">
-                  {service.cadence}
-                </p>
-                <p class="mt-2 inline-block rounded-full bg-canvas px-3 py-1 font-mono text-xs font-medium text-ink">
-                  {service.price}
-                </p>
-                <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-ink-secondary sm:text-base">
-                  {service.description}
-                </p>
-              </div>
-
-              <!-- Mini-mockup UI léger (HTML/CSS/SVG, lisible 375px → 1440px) -->
-              <div class="lg:col-span-7" aria-hidden="true">
-                {service.id === 'dev' && (
-                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
-                      <div class="flex items-center gap-1.5">
-                        <span class="h-2 w-2 rounded-full bg-line"></span>
-                        <span class="h-2 w-2 rounded-full bg-line"></span>
-                        <span class="h-2 w-2 rounded-full bg-line"></span>
-                        <span class="ml-1.5 font-mono text-[10px] text-ink-muted sm:text-[11px]">PORTAIL MÉTIER · SUIVI DOSSIERS</span>
-                      </div>
-                      <span class="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink">Export 1 clic</span>
-                    </div>
-                    <div class="mt-3.5 grid grid-cols-3 gap-2.5 text-left">
-                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">EN COURS</p>
-                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">24</p>
-                      </div>
-                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">RELANCES</p>
-                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">5</p>
-                      </div>
-                      <div class="rounded-xl bg-surface/80 p-2.5 sm:p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">EXPORT</p>
-                        <p class="mt-1 font-display text-lg font-bold text-ink sm:text-xl">CSV/PDF</p>
-                      </div>
-                    </div>
-                    <div class="mt-3 space-y-1.5 text-xs">
-                      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2">
-                        <span class="font-medium text-ink">Lot #2026-112 · Menuiserie Roussillon</span>
-                        <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Validé · Facturé</span>
-                      </div>
-                      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2">
-                        <span class="font-medium text-ink">Chantier #2026-118 · Atelier Catalan</span>
-                        <span class="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">En cours</span>
-                      </div>
-                    </div>
+              {service.layout === 'right-offset' ? (
+                <>
+                  <div class="scroll-parallax-frame aspect-[16/10] bg-surface lg:col-span-7 lg:col-start-1">
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      width="1376"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
+                      data-parallax-speed="28"
+                      class="scroll-parallax-img h-full w-full object-cover"
+                    />
                   </div>
-                )}
-
-                {service.id === 'ia' && (
-                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
-                      <div class="flex items-center gap-2">
-                        <svg viewBox="0 0 16 16" class="h-3.5 w-3.5 text-ink-muted" fill="none" stroke="currentColor" stroke-width="1.5">
-                          <path d="M4 2h5l3 3v9H4V2z" stroke-linejoin="round" />
-                          <path d="M9 2v3h3" stroke-linejoin="round" />
-                        </svg>
-                        <span class="font-mono text-[10px] text-ink-muted sm:text-[11px]">EXTRACTION · DEVIS_FOURNISSEUR.PDF</span>
-                      </div>
-                      <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Vérifié</span>
-                    </div>
-                    <div class="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <div class="rounded-xl bg-surface/80 p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">MONTANT HT EXTRAIT</p>
-                        <p class="mt-1 font-display text-base font-bold text-ink">14 850,00 €</p>
-                      </div>
-                      <div class="rounded-xl bg-surface/80 p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">ÉCHÉANCE &amp; TVA</p>
-                        <p class="mt-1 font-display text-base font-bold text-ink">30 jours · 20 %</p>
-                      </div>
-                    </div>
-                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface/60 px-3 py-2 text-xs">
-                      <span class="text-ink-secondary">Contrôle déterministe : 100 % conforme</span>
-                      <span class="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">Source : p. 12</span>
-                    </div>
+                  <div class="lg:col-span-4 lg:col-start-9">
+                    <h3 class="font-display text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
+                      {service.title}
+                    </h3>
+                    <p class="mt-3 font-mono text-xs tabular-nums text-ink-muted">
+                      {service.price} · {service.cadence}
+                    </p>
+                    <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+                      {service.description}
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors group-hover:text-cta-text">
+                      <span>Découvrir cette intervention</span>
+                      <span class="kinetic-arrow font-mono" aria-hidden="true">→</span>
+                    </span>
                   </div>
-                )}
-
-                {service.id === 'formation' && (
-                  <div class="rounded-2xl border border-line/70 bg-canvas p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
-                      <span class="font-mono text-[10px] text-ink-muted sm:text-[11px]">ATELIER PRATIQUE · DOSSIER TYPE PME</span>
-                      <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">Confidentialité &amp; RGPD</span>
-                    </div>
-                    <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <div class="rounded-xl bg-surface/60 p-3">
-                        <p class="font-mono text-[10px] text-ink-muted">AVANT L'ATELIER</p>
-                        <p class="mt-1 font-display text-base font-semibold text-ink-secondary">45 min / compte-rendu</p>
-                        <p class="mt-1 text-[11px] text-ink-muted">Saisie manuelle &amp; copier-coller</p>
-                      </div>
-                      <div class="rounded-xl bg-surface p-3">
-                        <p class="font-mono text-[10px] text-cta-text">APRÈS L'ATELIER</p>
-                        <p class="mt-1 font-display text-base font-bold text-ink">6 min / compte-rendu</p>
-                        <p class="mt-1 text-[11px] text-ink-secondary">Trame équipe validée &amp; reproductible</p>
-                      </div>
-                    </div>
+                </>
+              ) : service.layout === 'left-offset' ? (
+                <>
+                  <div class="lg:col-span-4 lg:col-start-2">
+                    <h3 class="font-display text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
+                      {service.title}
+                    </h3>
+                    <p class="mt-3 font-mono text-xs tabular-nums text-ink-muted">
+                      {service.price} · {service.cadence}
+                    </p>
+                    <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+                      {service.description}
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors group-hover:text-cta-text">
+                      <span>Découvrir cette intervention</span>
+                      <span class="kinetic-arrow font-mono" aria-hidden="true">→</span>
+                    </span>
                   </div>
-                )}
-              </div>
-
-              <div class="flex items-center justify-end lg:col-span-1">
-                <span
-                  class="kinetic-arrow shrink-0 font-mono text-xl text-ink-muted transition-colors duration-200 group-hover:text-cta-text"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              </div>
+                  <div class="scroll-parallax-frame aspect-[16/10] bg-surface lg:col-span-6 lg:col-start-7">
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      width="1376"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
+                      data-parallax-speed="24"
+                      class="scroll-parallax-img h-full w-full object-cover"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div class="lg:col-span-5">
+                    <h3 class="font-display text-2xl font-bold leading-[1.12] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-cta-text sm:text-3xl">
+                      {service.title}
+                    </h3>
+                    <p class="mt-3 font-mono text-xs tabular-nums text-ink-muted">
+                      {service.price} · {service.cadence}
+                    </p>
+                    <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
+                      {service.description}
+                    </p>
+                    <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors group-hover:text-cta-text">
+                      <span>Découvrir cette intervention</span>
+                      <span class="kinetic-arrow font-mono" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  <div class="scroll-parallax-frame aspect-[16/10] bg-surface lg:col-span-6 lg:col-start-7">
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      width="1376"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
+                      data-parallax-speed="22"
+                      class="scroll-parallax-img h-full w-full object-cover"
+                    />
+                  </div>
+                </>
+              )}
             </a>
           ))
         }
@@ -278,61 +254,66 @@ const methodSteps = [
     </div>
   </section>
 
-  <!-- 5. MÉTHODE (ESCALIER ASYMÉTRIQUE) + LAB & SIMULATEUR 3 ANS -->
-  <section class="py-24 sm:py-28 lg:py-36">
+  <!-- 5. MÉTHODE (COLONNE STICKY À GAUCHE + ÉTAPES EN TYPOGRAPHIE LIBRE À DROITE) -->
+  <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="reveal-up lg:col-span-5">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
             Du premier appel à la mise en production.
           </h2>
-        </div>
-        <div class="reveal-up lg:col-span-5 lg:col-start-8 lg:self-end" style="--reveal-delay: 80ms">
-          <a href="/a-propos" class="kinetic-link text-sm font-medium text-ink">
-            <span>Travailler en direct avec un indépendant</span>
-            <span class="kinetic-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <ol class="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-12">
-        {
-          methodSteps.map((step) => (
-            <li
-              class:list={['reveal-up rounded-3xl bg-surface p-8 sm:p-9', step.offsetClass]}
-              style={`--reveal-delay: ${step.delay}`}
-            >
-              <p class="font-mono text-xs font-medium text-ink-muted">
-                {step.phase}
-              </p>
-              <h3 class="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-ink">
-                {step.title}
-              </h3>
-              <p class="mt-3 max-w-[36ch] text-base leading-relaxed text-ink-secondary">
-                {step.body}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-
-      <!-- Simulateur 3 ans décalé à droite (grille asymétrique 4 / 7) -->
-      <div class="mt-24 grid grid-cols-1 items-center gap-14 lg:mt-32 lg:grid-cols-12 lg:gap-12">
-        <div class="reveal-up lg:col-span-4">
-          <h2 class="font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Mesurer le coût réel avant de choisir sa technologie.
-          </h2>
-          <p class="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink-secondary">
-            Mon Lab R&amp;D teste l'inférence locale et la sobriété logicielle pour recommander l'architecture la plus rentable sur 3 ans.
+          <p class="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink-secondary">
+            Un déroulement simple, sans intermédiaire commercial et sans surprise sur le budget.
           </p>
-          <div class="mt-7">
+          <div class="mt-8">
+            <a href="/a-propos" class="kinetic-link text-sm font-medium text-ink">
+              <span>Travailler en direct avec un indépendant</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <ol class="space-y-14 lg:col-span-6 lg:col-start-7">
+          {
+            methodSteps.map((step) => (
+              <li class="reveal-up" style={`--reveal-delay: ${step.delay}`}>
+                <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                  {step.title}
+                </h3>
+                <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+                  {step.body}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPARATIF SAAS VS SUR-MESURE (SEUL VRAI TABLEAU SOBRE) & LAB R&D -->
+  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-14">
+        <div class="reveal-up lg:col-span-7">
+          <RoiComparator />
+        </div>
+
+        <div class="reveal-up lg:col-span-4 lg:col-start-9" style="--reveal-delay: 100ms">
+          <h2 class="font-display text-[clamp(1.75rem,2.8vw,2.25rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-ink">
+            Mesurer le coût réel avant de choisir votre outil.
+          </h2>
+          <p class="mt-5 max-w-[42ch] text-base leading-relaxed text-ink-secondary">
+            Dans mon Lab R&amp;D, je teste en continu les approches les plus sobres et fiables pour vous recommander la solution la plus rentable sur 3 ans.
+          </p>
+          <div class="mt-6">
             <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
               <span>Explorer le Lab R&amp;D</span>
               <span class="kinetic-arrow" aria-hidden="true">→</span>
             </a>
           </div>
           <figure class="mt-8">
-            <div class="aspect-[16/9] overflow-hidden rounded-2xl bg-surface">
+            <div class="aspect-[16/9] overflow-hidden bg-surface">
               <img
                 src="/images/lab-silicon.webp"
                 alt="Macro photographie d'une puce en silicium sombre illustrant le laboratoire R&D d'inférence locale"
@@ -345,35 +326,29 @@ const methodSteps = [
               />
             </div>
             <figcaption class="mt-3 font-mono text-xs text-ink-muted">
-              Lab R&amp;D · Inférence locale &amp; sobriété matérielle
+              Lab R&amp;D — Inférence locale &amp; sobriété matérielle
             </figcaption>
           </figure>
-        </div>
-
-        <div class="reveal-up lg:col-span-7 lg:col-start-6" style="--reveal-delay: 100ms">
-          <RoiComparator />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. CONVERSION FINALE (LARGE ESPACE OUVERT ASYMÉTRIQUE) -->
-  <section class="py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-6">
-          <h2 class="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
-            Un outil à bâtir, un workflow IA à sécuriser ou une équipe à former ?
-          </h2>
-          <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
-            Premier échange direct avec Elian Bourdil pour faire le point sereinement sur votre besoin et chiffrer votre gain de temps.
-          </p>
-        </div>
+  <!-- 7. CONVERSION FINALE (ÉDITORIAL CENTRÉ RESPIRANT) -->
+  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <div class="reveal-up">
+        <h2 class="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
+          Des données à structurer, un flux à automatiser ou une équipe à former ?
+        </h2>
+        <p class="mx-auto mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
+          Premier échange direct avec Elian Bourdil pour faire le point sereinement sur votre besoin et chiffrer votre gain de temps.
+        </p>
 
-        <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center lg:col-span-5 lg:col-start-8 lg:justify-end">
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href="/contact#reserver"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Discuter de votre projet (30 min offertes)</span>
             <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
@@ -382,7 +357,7 @@ const methodSteps = [
             type="button"
             id="home-copy-email"
             data-email="contact@elianb.dev"
-            class="btn-tactile inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-surface px-5 py-3.5 font-mono text-xs font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+            class="btn-tactile inline-flex min-h-12 cursor-pointer items-center justify-center px-4 py-3 font-mono text-xs font-medium text-ink underline decoration-line underline-offset-4 hover:text-cta-text"
           >
             <span id="home-copy-label">contact@elianb.dev</span>
           </button>

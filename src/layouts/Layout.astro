@@ -317,6 +317,53 @@ const extraSchemas = extraJsonLd
           { passive: true }
         );
       }
+
+      // Parallaxe organique ultra-fluide au scroll (.scroll-parallax-img, lerp rAF global)
+      const scrollParallaxImgs = Array.from(document.querySelectorAll<HTMLImageElement>('.scroll-parallax-img'));
+      if (
+        scrollParallaxImgs.length > 0 &&
+        window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches
+      ) {
+        const items = scrollParallaxImgs
+          .filter((img) => img.parentElement)
+          .map((img) => ({
+            img,
+            frame: img.parentElement as HTMLElement,
+            speed: Number(img.dataset.parallaxSpeed || 24),
+            currentY: 0,
+            targetY: 0,
+          }));
+
+        let lerpRaf = 0;
+
+        const updateTargets = () => {
+          const vh = window.innerHeight || 1;
+          for (const item of items) {
+            const rect = item.frame.getBoundingClientRect();
+            const progress = ((rect.top + rect.height * 0.5) / vh) * 2 - 1;
+            const clamped = Math.max(-1.2, Math.min(1.2, progress));
+            item.targetY = clamped * item.speed;
+          }
+          if (!lerpRaf) lerpRaf = requestAnimationFrame(tick);
+        };
+
+        const tick = () => {
+          let moving = false;
+          for (const item of items) {
+            const diff = item.targetY - item.currentY;
+            if (Math.abs(diff) > 0.08) {
+              item.currentY += diff * 0.1;
+              item.img.style.transform = `translate3d(0, ${item.currentY.toFixed(2)}px, 0) scale(1.08)`;
+              moving = true;
+            }
+          }
+          lerpRaf = moving ? requestAnimationFrame(tick) : 0;
+        };
+
+        window.addEventListener('scroll', updateTargets, { passive: true });
+        window.addEventListener('resize', updateTargets, { passive: true });
+        updateTargets();
+      }
     </script>
   </body>
 </html>
