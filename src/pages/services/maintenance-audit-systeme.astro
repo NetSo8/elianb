@@ -1,7 +1,8 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
 import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 import { SITE_URL } from '../../config/site';
 
 const interventions = [
@@ -78,8 +79,8 @@ const serviceSchema = {
             Dépannage matériel et logiciel, audit de postes, optimisation Windows et gestion de parc pour indépendants et PME, avec un interlocuteur technique direct.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
-            <MagneticButton href="/contact#reserver">
-              <span>Demander une intervention</span>
+            <MagneticButton href="/contact">
+              <span>Écrire un message</span>
             </MagneticButton>
             <a href="/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
               <span>Développement C# / .NET →</span>
@@ -122,17 +123,18 @@ const serviceSchema = {
 
   <FaqSection items={faqs} heading="Questions fréquentes sur la maintenance informatique" />
 
-  <section class="border-t border-line bg-surface py-24 sm:py-32">
-    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
         Besoin d’un dépannage ou d’un audit de parc ?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Écrivez-moi ou réservez un créneau de 30 minutes pour faire le point sur vos postes et vos priorités.
+        Écrivez-moi directement pour faire le point sur vos postes et vos priorités.
       </p>
       <div class="mt-9">
-        <MagneticButton href="/contact#reserver">
-          <span>Réserver 30 minutes</span>
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
         </MagneticButton>
       </div>
     </div>

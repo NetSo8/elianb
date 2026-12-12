@@ -11,11 +11,10 @@ const topics = [
 ---
 
 <Layout
-  title="Contact · Échange direct 30 min | ELIAN B."
-  description="Contactez Elian Bourdil pour un projet de développement logiciel natif (C# / .NET), d'ingénierie système ou de maintenance informatique PME à Perpignan (66) et à distance en France."
+  title="Contact · Échange direct par écrit | ELIAN B."
+  description="Contactez Elian Bourdil par email pour un projet de développement logiciel natif (C# / .NET), d'ingénierie système Windows ou de maintenance informatique PME. Perpignan (66) & France."
 >
   <section class="relative min-h-[calc(100svh-4rem)] overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
-    <!-- Globe 3D filaire et ponctué ultra-discret en arrière-plan -->
     <ContactGlobe3D />
 
     <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
@@ -24,21 +23,20 @@ const topics = [
           <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Parlons de{' '}</span></span>
           <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">votre besoin.</span></span>
         </h1>
-        <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Pas de formulaire commercial ni d'intermédiaire. Choisissez un sujet, réservez 30 minutes ou écrivez directement.
+        <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          Je privilégie les échanges par écrit pour étudier précisément votre contexte et vous répondre clairement sous 24h ouvrées.
         </p>
       </div>
 
-      <!-- ESPACE UNIFIÉ ET FLUIDE (ZÉRO BOÎTE, ZÉRO BOUTON PILULE BORDURÉ) -->
+      <!-- ESPACE UNIFIÉ ET FLUIDE (ÉCRIT DIRECT, ZÉRO BOÎTE) -->
       <div id="reserver" class="mt-20 grid grid-cols-1 gap-16 border-t border-line pt-14 lg:grid-cols-12 lg:gap-16">
-        <!-- Colonne gauche : Échange direct 30 min -->
+        <!-- Colonne gauche : Choisir le sujet & ouvrir un message pré-rempli -->
         <div class="lg:col-span-6">
           <h2 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Réserver un échange (30 min)
+            Envoyer un message
           </h2>
 
-          <!-- Sélecteur typographique épuré (filet inférieur actif, zéro boîte) -->
-          <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4" role="group" aria-label="Sujet de l'échange">
+          <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4" role="group" aria-label="Sujet du message">
             {
               topics.map((t, idx) => (
                 <button
@@ -58,23 +56,23 @@ const topics = [
           </div>
 
           <p class="mt-7 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-            Un appel direct pour comprendre votre contexte, vos contraintes terrain et chiffrer une première piste réaliste.
+            Décrivez simplement votre besoin, votre environnement actuel ou le problème rencontré. Je vous réponds par écrit avec un premier diagnostic clair (un échange téléphonique reste possible si nécessaire).
           </p>
 
           <div class="mt-10">
             <MagneticButton
               id="contact-booking-link"
-              href="mailto:contact@elianb.dev?subject=Échange%2030%20min%20—%20Logiciel%20natif%20(C%23%20%2F%20.NET)"
+              href="mailto:contact@elianb.dev?subject=Contact%20—%20Logiciel%20natif%20(C%23%20%2F%20.NET)"
             >
-              <span>Proposer un créneau</span>
+              <span>Écrire un message</span>
             </MagneticButton>
           </div>
         </div>
 
-        <!-- Colonne droite : Email monumental cliquable/copiable -->
+        <!-- Colonne droite : Adresse email directe copiable -->
         <div class="lg:col-span-5 lg:col-start-8">
           <h2 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-            Écrire directement
+            Adresse directe
           </h2>
 
           <div class="mt-7">
@@ -92,10 +90,6 @@ const topics = [
               </span>
             </button>
           </div>
-
-          <p class="mt-6 max-w-[42ch] text-base leading-relaxed text-ink-secondary">
-            Décrivez simplement l'outil qui vous freine ou le processus que vous voulez rendre plus rapide et autonome.
-          </p>
 
           <dl class="mt-10 space-y-3 border-t border-line pt-6 text-sm text-ink-secondary">
             <div class="flex justify-between gap-4">
@@ -131,7 +125,7 @@ const topics = [
       btn.classList.add('border-cta', 'text-ink');
       const topic = btn.dataset.topic || 'Projet logiciel';
       if (bookingLink) {
-        bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Échange 30 min — ${topic}`)}`;
+        bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Contact — ${topic}`)}`;
       }
     });
   });

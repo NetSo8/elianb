@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import DenseMeshCanvas from '../components/DenseMeshCanvas.astro';
 import MagneticButton from '../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 
 const services = [
   {
@@ -63,8 +64,8 @@ const services = [
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
-          <MagneticButton href="/contact#reserver">
-            <span>Réserver 30 minutes</span>
+          <MagneticButton href="/contact">
+            <span>Écrire un message</span>
           </MagneticButton>
           <a href="#expertises" class="kinetic-link text-sm font-medium text-ink-secondary">
             <span>Voir les expertises</span>
@@ -255,20 +256,21 @@ const services = [
     </div>
   </section>
 
-  <!-- 5. CTA FINAL MONUMENTAL & CENTRÉ -->
-  <section class="border-t border-line bg-surface py-32 lg:py-44">
-    <div class="mx-auto max-w-4xl px-6 text-center sm:px-10">
+  <!-- 5. CTA FINAL MONUMENTAL & CENTRÉ + BUS SYSTÈME ANIMÉ DISCRET -->
+  <section class="relative overflow-hidden border-t border-line bg-surface py-32 lg:py-44">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10">
       <div class="reveal-up">
         <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
           Parlons de votre besoin.
         </h2>
         <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-          Un échange direct de 30 minutes, sans engagement, pour faire le point sur votre parc informatique, votre infrastructure ou votre projet logiciel.
+          Écrivez-moi directement pour faire le point sur votre parc informatique, votre infrastructure ou votre projet logiciel. Réponse claire sous 24h ouvrées.
         </p>
 
         <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">
-          <MagneticButton href="/contact#reserver">
-            <span>Réserver 30 minutes</span>
+          <MagneticButton href="/contact">
+            <span>Écrire un message</span>
           </MagneticButton>
           <button
             type="button"

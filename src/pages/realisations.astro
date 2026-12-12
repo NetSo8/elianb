@@ -1,6 +1,7 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
 import MagneticButton from '../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 ---
 
 <Layout
@@ -33,17 +34,18 @@ import MagneticButton from '../components/MagneticButton.astro';
     </div>
   </section>
 
-  <section class="border-t border-line bg-surface py-28 sm:py-36">
-    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+  <section class="relative overflow-hidden border-t border-line bg-surface py-28 sm:py-36">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
         Un besoin en développement natif ou en maintenance ?
       </h2>
       <p class="mx-auto mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-        Prenons 30 minutes pour discuter directement de votre contexte technique et voir ce qu'il est pertinent de mettre en place.
+        Écrivez-moi directement pour présenter votre contexte technique et voir ce qu'il est pertinent de mettre en place.
       </p>
       <div class="mt-10">
-        <MagneticButton href="/contact#reserver">
-          <span>Réserver 30 minutes</span>
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
         </MagneticButton>
       </div>
     </div>

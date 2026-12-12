@@ -1,0 +1,87 @@
+---
+// Arrière-plan SVG animé discret inspiré de l'ingénierie système (bus de données, tracés orthogonaux & signaux)
+// 100 % CSS pur (zéro JS), respecte strictement prefers-reduced-motion
+---
+
+<svg
+  viewBox="0 0 1440 460"
+  fill="none"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+  class="pointer-events-none absolute inset-0 h-full w-full select-none"
+>
+  <!-- Trame de bus système orthogonaux ultra-fins -->
+  <g stroke="var(--text-primary)" stroke-opacity="0.075" stroke-width="1">
+    <path d="M-40 110 H240 L290 160 H540 L590 110 H920 L970 160 H1480" />
+    <path d="M-40 230 H180 L230 280 H460 L510 230 H960 L1010 280 H1480" />
+    <path d="M-40 350 H310 L360 300 H680 L730 350 H1120 L1170 300 H1480" />
+    <line x1="290" y1="0" x2="290" y2="460" stroke-dasharray="3 6" />
+    <line x1="1120" y1="0" x2="1120" y2="460" stroke-dasharray="3 6" />
+  </g>
+
+  <!-- Nœuds carrés brutalistes -->
+  <g fill="var(--text-primary)" fill-opacity="0.18">
+    <rect x="287.5" y="157.5" width="5" height="5" />
+    <rect x="587.5" y="107.5" width="5" height="5" />
+    <rect x="967.5" y="157.5" width="5" height="5" />
+    <rect x="227.5" y="277.5" width="5" height="5" />
+    <rect x="1007.5" y="277.5" width="5" height="5" />
+    <rect x="357.5" y="297.5" width="5" height="5" />
+    <rect x="1117.5" y="347.5" width="5" height="5" />
+  </g>
+
+  <!-- Signaux neutres (encre monochrome, zéro concurrence avec le CTA bleu) -->
+  <g stroke="var(--text-primary)" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="square">
+    <path
+      d="M-40 110 H240 L290 160 H540 L590 110 H920 L970 160 H1480"
+      class="sys-signal sys-signal-1"
+    />
+    <path
+      d="M-40 230 H180 L230 280 H460 L510 230 H960 L1010 280 H1480"
+      class="sys-signal sys-signal-2"
+    />
+    <path
+      d="M-40 350 H310 L360 300 H680 L730 350 H1120 L1170 300 H1480"
+      class="sys-signal sys-signal-3"
+    />
+  </g>
+</svg>
+
+<style>
+  .sys-signal {
+    stroke-dasharray: 85 1600;
+    stroke-dashoffset: 1685;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sys-signal-1 {
+      animation: sysFlow 14s linear infinite;
+    }
+    .sys-signal-2 {
+      animation: sysFlowReverse 18s linear infinite;
+      animation-delay: -5s;
+    }
+    .sys-signal-3 {
+      animation: sysFlow 16s linear infinite;
+      animation-delay: -9s;
+    }
+  }
+
+  @keyframes sysFlow {
+    from {
+      stroke-dashoffset: 1685;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sysFlowReverse {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 1685;
+    }
+  }
+</style>

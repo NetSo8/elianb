@@ -1,7 +1,8 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
 import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 import { SITE_URL } from '../../config/site';
 
 const useCases = [
@@ -41,7 +42,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Comment se déroule un projet de développement ?',
     answer:
-      "On commence par un échange gratuit de 30 minutes pour cerner votre besoin réel, puis un cadrage forfaitaire clair. Vous testez des versions intermédiaires directement sur vos postes avant la mise en service.",
+      "On commence par un échange écrit pour cerner votre besoin réel, puis un cadrage forfaitaire clair. Vous testez des versions intermédiaires directement sur vos postes avant la mise en service.",
   },
 ];
 
@@ -78,8 +79,8 @@ const serviceSchema = {
             Applications Windows en C# / .NET (Native AOT) et utilitaires métier locaux : légers, connectés à vos bases SQL et fichiers, sans dépendance cloud obligatoire ni licence par utilisateur.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
-            <MagneticButton href="/contact#reserver">
-              <span>Discuter d'un projet</span>
+            <MagneticButton href="/contact">
+              <span>Écrire un message</span>
             </MagneticButton>
             <a href="/services/ingenierie-systeme-microsoft" class="kinetic-link text-sm font-medium text-ink-secondary">
               <span>Ingénierie système →</span>
@@ -122,17 +123,18 @@ const serviceSchema = {
 
   <FaqSection items={faqs} heading="Questions fréquentes sur le développement C# / .NET" />
 
-  <section class="border-t border-line bg-surface py-24 sm:py-32">
-    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
         Un outil métier à concevoir ?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Prenons 30 minutes pour regarder votre besoin concret et définir un cadrage forfaitaire clair.
+        Écrivez-moi pour présenter votre besoin concret et recevoir un cadrage forfaitaire clair.
       </p>
       <div class="mt-9">
-        <MagneticButton href="/contact#reserver">
-          <span>Réserver 30 minutes</span>
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
         </MagneticButton>
       </div>
     </div>
