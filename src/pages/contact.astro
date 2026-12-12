@@ -4,15 +4,15 @@ import MagneticButton from '../components/MagneticButton.astro';
 import ContactGlobe3D from '../components/ContactGlobe3D.astro';
 
 const topics = [
-  { id: 'natif', label: 'Logiciel natif ou outil local' },
-  { id: 'auto', label: 'Automatisation locale de données' },
-  { id: 'conseil', label: 'Conseil & mise en place équipe' },
+  { id: 'natif', label: 'Logiciel natif (C# / .NET)' },
+  { id: 'systeme', label: 'Ingénierie système & réseau' },
+  { id: 'maintenance', label: 'Maintenance & support informatique' },
 ];
 ---
 
 <Layout
   title="Contact · Échange direct 30 min | ELIAN B."
-  description="Contactez Elian Bourdil pour un projet d'ingénierie système, logiciel natif ou outil local sur-mesure. Réservation directe d'un créneau de 30 minutes ou email direct. Perpignan et France."
+  description="Contactez Elian Bourdil pour un projet de développement logiciel natif (C# / .NET), d'ingénierie système ou de maintenance informatique PME à Perpignan (66) et à distance en France."
 >
   <section class="relative min-h-[calc(100svh-4rem)] overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
     <!-- Globe 3D filaire et ponctué ultra-discret en arrière-plan -->
@@ -22,7 +22,7 @@ const topics = [
       <div class="max-w-4xl">
         <h1 class="font-display text-[clamp(3.2rem,7vw,6.25rem)] font-black leading-[0.97] tracking-[-0.04em] text-ink">
           <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Parlons de{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">votre outil.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">votre besoin.</span></span>
         </h1>
         <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
           Pas de formulaire commercial ni d'intermédiaire. Choisissez un sujet, réservez 30 minutes ou écrivez directement.
@@ -64,7 +64,7 @@ const topics = [
           <div class="mt-10">
             <MagneticButton
               id="contact-booking-link"
-              href="mailto:contact@elianb.dev?subject=Échange%2030%20min%20—%20Logiciel%20natif%20ou%20outil%20local"
+              href="mailto:contact@elianb.dev?subject=Échange%2030%20min%20—%20Logiciel%20natif%20(C%23%20%2F%20.NET)"
             >
               <span>Proposer un créneau</span>
             </MagneticButton>

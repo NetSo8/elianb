@@ -6,61 +6,40 @@ import MagneticButton from '../components/MagneticButton.astro';
 const services = [
   {
     id: 'native',
-    title: 'Logiciels natifs',
-    subtitle: 'Outils locaux rapides, autonomes et hors-ligne.',
+    title: 'Développement logiciel natif',
+    subtitle: 'Applications Windows en C# / .NET et outils locaux sur-mesure.',
     href: '/services/developpement-logiciel',
     image: '/images/studio-native.jpg',
     alt: 'Sculpture en aluminium brossé et ivoire mat en lumière de galerie',
     detail:
-      "Des applications installées sur vos machines qui démarrent instantanément, remplacent vos tableurs fragiles et vous appartiennent intégralement.",
+      "Des applications rapides, légères et autonomes installées sur vos machines : traitement de fichiers, utilitaires internes, connexion à vos bases de données et outils existants.",
   },
   {
-    id: 'local-ai',
-    title: 'Automatisation locale',
-    subtitle: 'Traitement de données et IA sur votre matériel.',
+    id: 'system',
+    title: 'Ingénierie système',
+    subtitle: 'Postes & serveurs Windows / Linux, sauvegardes et automatisation.',
     href: '/services/automatisation-ia-pme',
     image: '/images/studio-local-ai.jpg',
     alt: 'Prisme en verre optique réfractant un fin rayon outremer sur pierre ivoire',
     detail:
-      "Lecture de documents, extraction et contrôle strict de vos dossiers internes sans envoyer vos fichiers vers des serveurs tiers.",
+      "Architecture locale fiable, déploiement maîtrisé, sauvegardes vérifiées, sécurité des données et automatisation système par scripts.",
   },
   {
-    id: 'advisory',
-    title: 'Conseil & mise en place',
-    subtitle: 'Autonomie d’équipe et souveraineté des données.',
+    id: 'maintenance',
+    title: 'Maintenance informatique',
+    subtitle: 'Dépannage, audit de postes, optimisation et gestion de parc PME.',
     href: '/services/formation-ia-entreprise',
     image: '/images/studio-advisory.jpg',
     alt: 'Étude architecturale en travertin chaud et chêne clair sous lumière rasante',
     detail:
-      "Accompagnement concret sur vos vrais cas métier pour reprendre le contrôle de vos outils et rendre vos équipes sereines dès le lendemain.",
-  },
-];
-
-const featuredCases = [
-  {
-    title: 'Portail local de suivi commandes',
-    context: 'Négoce & Logistique · 18 collaborateurs',
-    summary:
-      "Cinq fichiers Excel partagés remplacés par une application native rapide, installée en interne, fonctionnant hors-ligne et sans licence mensuelle.",
-    image: '/images/studio-native.jpg',
-    alt: 'Sculpture industrielle en aluminium brossé illustrant un logiciel natif sur-mesure',
-    href: '/realisations',
-  },
-  {
-    title: 'Extraction locale de devis fournisseurs',
-    context: 'BTP & Menuiserie · Occitanie',
-    summary:
-      "Lecture automatique des devis PDF sur la machine interne, vérification des montants et préparation de la fiche de chiffrage prête à valider en un clic.",
-    image: '/images/studio-local-ai.jpg',
-    alt: 'Verre optique et réfraction bleu outremer illustrant l’automatisation locale',
-    href: '/realisations',
+      "Maintenance matérielle et logicielle pour indépendants et PME, diagnostic clair, optimisation des performances et interlocuteur technique direct.",
   },
 ];
 ---
 
 <Layout
-  title="Ingénierie système & logiciels natifs sur-mesure | Elian Bourdil"
-  description="Elian Bourdil — Ingénierie système, développement logiciel natif, outils locaux sur-mesure et automatisation souveraine. Basé à Perpignan, interventions partout en France."
+  title="Ingénierie système, C# & maintenance (66) | Elian Bourdil"
+  description="Elian Bourdil — Ingénierie système, maintenance informatique PME et développement logiciel natif en C# / .NET. Basé près de Perpignan (66), interventions sur site et à distance en France."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO MONUMENTAL (TOPOGRAPHIE 3D ISO-CONTOURS + CONSTELLATION) -->
@@ -75,12 +54,12 @@ const featuredCases = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
         <h1 class="font-display text-[clamp(3.2rem,7.5vw,7rem)] font-black leading-[0.96] tracking-[-0.04em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Des logiciels natifs{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">qui durent.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Systèmes fiables{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">et logiciels natifs.</span></span>
         </h1>
 
-        <p class="mt-9 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Ingénierie système et outils locaux sur-mesure : rapides, autonomes, installés sur vos machines, sans abonnement mensuel ni dépendance au cloud.
+        <p class="mt-9 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          Ingénierie système, maintenance informatique et développement d'applications natives en C# / .NET. Des outils rapides, locaux et maîtrisés, sans intermédiaire.
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -95,9 +74,8 @@ const featuredCases = [
     </div>
   </section>
 
-  <!-- 2. SERVICES — LISTE TYPOGRAPHIQUE GÉANTE INTERACTIVE (ZÉRO RÉPÉTITION DE CARTES) -->
+  <!-- 2. SERVICES — LISTE TYPOGRAPHIQUE GÉANTE INTERACTIVE -->
   <section id="expertises" class="relative scroll-mt-20 border-t border-line py-32 lg:py-44">
-    <!-- Fond SVG éditorial ultra-fin (traits 1px, opacité 0.06) -->
     <svg
       viewBox="0 0 1440 900"
       fill="none"
@@ -112,7 +90,6 @@ const featuredCases = [
 
     <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
-        <!-- Liste typographique géante à gauche (col 1-7) -->
         <div class="lg:col-span-7">
           <p class="text-sm font-medium text-ink-muted">Expertises</p>
           <div id="giant-services-list" class="mt-10 divide-y divide-line border-t border-b border-line">
@@ -143,7 +120,6 @@ const featuredCases = [
           </div>
         </div>
 
-        <!-- Grand visuel éditorial dédié à droite (sticky, col 9-12) -->
         <div class="lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9">
           <div class="curtain-reveal aspect-[4/3] overflow-hidden bg-surface">
             <img
@@ -165,7 +141,7 @@ const featuredCases = [
     </div>
   </section>
 
-  <!-- 3. VISION / APPROCHE — GRILLE CASSÉE 12 COLONNES + 2 VISUELS DÉCALÉS EN PARALLAXE -->
+  <!-- 3. APPROCHE — GRILLE CASSÉE 12 COLONNES -->
   <section class="relative border-t border-line bg-surface py-32 lg:py-44">
     <svg
       viewBox="0 0 1440 800"
@@ -180,26 +156,24 @@ const featuredCases = [
 
     <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
-        <!-- Grand manifeste éditorial (col 1-6) -->
         <div class="reveal-up lg:col-span-6">
           <h2 class="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
-            Reprendre la main sur vos outils et vos données.
+            Des postes stables, des outils rapides et des données chez vous.
           </h2>
           <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Trop d'entreprises subissent des logiciels en ligne lents, loués chaque mois par utilisateur, ou des tableurs bricolés qui finissent par casser.
+            Qu'il s'agisse de maintenir un parc informatique, de structurer un serveur local ou de développer une application Windows en C# / .NET, l'objectif reste le même : la fiabilité au quotidien.
           </p>
           <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Un logiciel natif conçu sur-mesure démarre à la milliseconde, fonctionne hors-ligne sur vos postes et garde vos fichiers strictement chez vous. Vous payez une construction claire, jamais une rente perpétuelle.
+            Pas d'usine à gaz ni d'abonnement caché par poste. Des environnements propres, documentés et pensés pour tourner sans friction sur votre matériel.
           </p>
           <div class="mt-9">
             <a href="/a-propos" class="kinetic-link text-sm font-bold text-ink">
-              <span>Découvrir l'approche &amp; le parcours</span>
+              <span>À propos d'Elian Bourdil</span>
               <span class="kinetic-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
-        <!-- Visuel 1 décalé (col 8-12) -->
         <div class="lg:col-span-5 lg:col-start-8 lg:mt-20">
           <div class="curtain-reveal scroll-parallax-frame aspect-[4/3] bg-canvas">
             <img
@@ -216,7 +190,6 @@ const featuredCases = [
         </div>
       </div>
 
-      <!-- Visuel 2 décalé en bas-gauche (grille cassée col 2-6) + lien Lab col 8-11 -->
       <div class="mt-20 grid grid-cols-1 items-center gap-12 lg:mt-28 lg:grid-cols-12">
         <div class="lg:col-span-5 lg:col-start-2">
           <div class="curtain-reveal scroll-parallax-frame aspect-[16/10] bg-canvas">
@@ -235,10 +208,10 @@ const featuredCases = [
 
         <div class="reveal-up lg:col-span-4 lg:col-start-8">
           <h3 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
-            Mesurer avant de recommander.
+            Tester sur matériel réel.
           </h3>
           <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-            Basé à Perpignan avec des interventions partout en France, je teste en continu performance native et exécution locale dans mon Lab R&amp;D.
+            Basé près de Perpignan (66) avec des interventions sur site et à distance en France, je publie dans le Lab mes essais en ingénierie système et performance locale.
           </p>
           <div class="mt-6">
             <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
@@ -251,60 +224,33 @@ const featuredCases = [
     </div>
   </section>
 
-  <!-- 4. APERÇU RÉALISATIONS (2 GRANDS CAS DÉCALÉS PLEIN CADRE) -->
+  <!-- 4. RÉALISATIONS & OPEN-SOURCE (HONNÊTE, ZÉRO CAS FICTIF) -->
   <section class="border-t border-line py-32 lg:py-44">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <h2 class="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
-          Réalisations choisies.
-        </h2>
-        <a href="/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
-          <span>Toutes les réalisations</span>
-          <span class="kinetic-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="mt-20 space-y-28 lg:mt-28 lg:space-y-36">
-        {
-          featuredCases.map((item, idx) => (
-            <a
-              href={item.href}
-              class="reveal-up group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
-            >
-              <div
-                class:list={[
-                  'curtain-reveal scroll-parallax-frame aspect-[16/10] bg-surface',
-                  idx === 0 ? 'lg:col-span-7 lg:col-start-1' : 'lg:col-span-7 lg:col-start-6 lg:order-2',
-                ]}
-              >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width="1376"
-                  height="768"
-                  loading="lazy"
-                  decoding="async"
-                  data-parallax-speed="24"
-                  class="scroll-parallax-img h-full w-full object-cover"
-                />
-              </div>
-
-              <div
-                class:list={[
-                  idx === 0 ? 'lg:col-span-4 lg:col-start-9' : 'lg:col-span-4 lg:col-start-1 lg:order-1',
-                ]}
-              >
-                <p class="text-xs font-medium text-ink-muted">{item.context}</p>
-                <h3 class="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-cta-text sm:text-3xl">
-                  {item.title}
-                </h3>
-                <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-                  {item.summary}
-                </p>
-              </div>
-            </a>
-          ))
-        }
+      <div class="reveal-up grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Projets techniques &amp; open-source.
+          </h2>
+          <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
+            Les études de cas clients détaillées seront ajoutées prochainement. En attendant, vous pouvez consulter mes outils et projets techniques directement sur GitHub.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 lg:col-span-4 lg:col-start-9 lg:justify-end">
+          <a
+            href="https://github.com/NetSo8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="kinetic-link text-sm font-bold text-ink"
+          >
+            <span>Voir GitHub (NetSo8)</span>
+            <span class="kinetic-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Page Réalisations</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -314,10 +260,10 @@ const featuredCases = [
     <div class="mx-auto max-w-4xl px-6 text-center sm:px-10">
       <div class="reveal-up">
         <h2 class="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-black leading-[1.01] tracking-[-0.04em] text-ink">
-          Bâtissons votre prochain outil.
+          Parlons de votre besoin.
         </h2>
         <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-          Un échange direct de 30 minutes, sans engagement, pour clarifier votre besoin et envisager une solution rapide qui vous appartient.
+          Un échange direct de 30 minutes, sans engagement, pour faire le point sur votre parc informatique, votre infrastructure ou votre projet logiciel.
         </p>
 
         <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">
@@ -339,7 +285,6 @@ const featuredCases = [
 </Layout>
 
 <script>
-  // Interaction liste typographique géante des services
   const serviceItems = Array.from(document.querySelectorAll<HTMLElement>('.giant-service-item'));
   const stageImg = document.getElementById('service-stage-img') as HTMLImageElement | null;
   const stageDetail = document.getElementById('service-stage-detail');
@@ -366,7 +311,6 @@ const featuredCases = [
     });
   }
 
-  // Copie email
   const copyBtn = document.getElementById('home-copy-email');
   const copyLabel = document.getElementById('home-copy-label');
   if (copyBtn && copyLabel) {

@@ -5,35 +5,35 @@ import { SITE_URL } from '../config/site';
 
 const principles = [
   {
-    title: 'Logiciel natif & sobriété',
-    body: "Un bon outil se fait oublier : il s'ouvre immédiatement, reste fluide sur des machines ordinaires et n'impose aucune couche superflue.",
+    title: 'Code natif & sobriété',
+    body: "Un bon logiciel se fait oublier : développé en C# / .NET ou dans l'outil le plus adapté, il démarre vite, reste léger en mémoire et tourne proprement sur vos postes.",
   },
   {
-    title: 'Souveraineté des données',
-    body: "Vos fichiers clients, devis et historiques restent sur vos propres machines ou serveurs. Rien ne part vers des plateformes tierces sans raison.",
+    title: 'Architectures locales maîtrisées',
+    body: "Vos fichiers, bases de données et sauvegardes restent sous votre contrôle, sur vos machines ou votre serveur interne, sans dépendance cloud inutile.",
   },
   {
-    title: 'Interlocuteur direct',
-    body: "Vous échangez du premier appel jusqu'à la livraison avec la personne qui conçoit, code et installe votre outil. Zéro intermédiaire commercial.",
+    title: 'Maintenance claire & documentée',
+    body: "Chaque intervention système ou dépannage est expliquée simplement et documentée. L'objectif est que votre parc reste stable dans la durée.",
   },
   {
-    title: 'Propriété intégrale',
-    body: "Le code source vous appartient en totalité. Vous n'êtes jamais enfermé dans un abonnement mensuel qui grimpe à chaque recrutement.",
+    title: 'Travail en direct, sans intermédiaire',
+    body: "Vous échangez du premier diagnostic jusqu'à la mise en service avec la personne qui intervient réellement sur vos postes ou votre code.",
   },
 ];
 
 const shifts = [
   {
-    before: 'Des tableurs partagés qui ralentissent et se cassent dès que l’équipe grandit.',
-    after: 'Un outil local structuré, rapide et fiable pour toute l’équipe.',
+    before: 'Des postes lents, des pannes récurrentes et des sauvegardes jamais vérifiées.',
+    after: 'Un parc suivi, optimisé et des sauvegardes fiables testées.',
   },
   {
-    before: 'Des factures mensuelles par salarié pour des logiciels génériques surdimensionnés.',
-    after: 'Un forfait de construction clair, puis zéro licence par utilisateur.',
+    before: 'Des fichiers Excel bricolés ou des logiciels génériques facturés chaque mois par poste.',
+    after: 'Un outil natif sur-mesure, rapide, local et qui vous appartient.',
   },
   {
-    before: 'Des documents confidentiels copiés à la main dans des services en ligne externes.',
-    after: 'Un traitement local encadré qui protège votre savoir-faire.',
+    before: 'Des tickets support impersonnels et un jargon technique incompréhensible.',
+    after: 'Un interlocuteur technique direct, un diagnostic clair et des actions concrètes.',
   },
 ];
 
@@ -42,7 +42,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Ingénieur système & développeur logiciel natif indépendant',
+  jobTitle: 'Administrateur système & développeur logiciel natif indépendant',
   url: `${SITE_URL}/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -52,13 +52,13 @@ const personSchema = {
     addressRegion: 'Occitanie',
     addressCountry: 'FR',
   },
-  sameAs: ['https://github.com/elianb', 'https://www.linkedin.com/in/elian-bourdil'],
+  sameAs: ['https://github.com/NetSo8', 'https://www.linkedin.com/in/elian-bourdil'],
 };
 ---
 
 <Layout
-  title="À propos · Elian Bourdil, ingénierie système & outils locaux | ELIAN B."
-  description="Découvrez le parcours et la philosophie d'Elian Bourdil, ingénieur logiciel indépendant basé à Perpignan : logiciels natifs, outils locaux rapides et souveraineté des données."
+  title="À propos · Elian Bourdil, ingénierie système | ELIAN B."
+  description="Elian Bourdil, technicien / administrateur système et développeur logiciel indépendant près de Perpignan (66) : outils natifs C# / .NET, maintenance informatique fiable et architectures locales."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -68,13 +68,13 @@ const personSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
           <h1 class="font-display text-[clamp(2.8rem,6vw,5.5rem)] font-black leading-[0.98] tracking-[-0.04em] text-ink">
-            Construire des outils qui traversent le temps.
+            Rigueur technique et travail en direct.
           </h1>
           <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Basé à Perpignan, j'accompagne des entreprises en Occitanie et partout en France pour bâtir des logiciels natifs et des outils locaux sur-mesure.
+            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Technicien / administrateur système et développeur logiciel indépendant basé près de Perpignan (66), j'interviens dans les Pyrénées-Orientales et à distance partout en France.
           </p>
           <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
-            Mon métier consiste à observer comment vos équipes travaillent réellement, puis à concevoir la pièce logicielle exacte qui rend leur quotidien plus rapide, plus fiable et totalement autonome.
+            Mon approche est simple : concevoir des outils natifs sobres (notamment en C# / .NET), assurer une maintenance informatique fiable et bâtir des architectures locales faciles à comprendre et à maintenir.
           </p>
         </div>
 
