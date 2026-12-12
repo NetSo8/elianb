@@ -181,12 +181,14 @@
     transform: translate3d(0, var(--py, 0px), 0) scale(1);
   }
 
-  /* Révélation typographique par ligne masquée (Overdrive) */
+  /* Révélation typographique par ligne masquée (sans jamais couper les accents ni descendantes) */
   .clip-line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    padding-top: 0.14em;
+    margin-top: -0.14em;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
   }
 
   .clip-line-inner {
@@ -289,7 +291,7 @@
 /* Mouvement organique au scroll (piloté par lerp rAF, zéro saccade) */
 .scroll-parallax-frame {
   overflow: hidden;
-  border-radius: 0px;
+  border-radius: 10px;
 }
 
 .scroll-parallax-img {
@@ -297,7 +299,12 @@
   transform: translate3d(0, 0, 0) scale(1.06);
 }
 
-/* Apparition douce des images (toujours visibles par défaut, léger dézoom au scroll) */
+/* Apparition douce des images (arrondi uniforme + léger dézoom au scroll) */
+.curtain-reveal {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .curtain-reveal img {
     transform: scale(1.06);

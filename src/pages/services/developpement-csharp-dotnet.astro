@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import { SITE_URL } from '../../config/site';
+
+const useCases = [
+  {
+    title: 'Applications Windows métier en C# / .NET & Native AOT',
+    description:
+      "Interfaces rapides, légères et autonomes installées sur vos postes Windows : suivi de dossiers, gestion interne, génération de documents et remplacement de tableurs devenus fragiles.",
+  },
+  {
+    title: 'Traitement local de fichiers & utilitaires internes',
+    description:
+      "Import, nettoyage, conversion ou contrôle automatique de lots de fichiers (CSV, Excel, PDF, XML) directement sur votre machine, sans envoyer vos données vers un service externe.",
+  },
+  {
+    title: 'Connexion SQL & intégration à vos outils existants',
+    description:
+      "Passerelles propres entre votre base de données SQL, vos dossiers réseau et vos logiciels actuels pour éviter les doubles saisies manuelles.",
+  },
+  {
+    title: 'Outils hors-ligne & performance native',
+    description:
+      "Logiciels conçus pour démarrer instantanément et fonctionner sans connexion internet permanente ni serveur cloud coûteux, avec un déploiement simple sur vos postes.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Pourquoi choisir un logiciel natif en C# / .NET plutôt qu’un outil en ligne ?',
+    answer:
+      "Un logiciel natif démarre instantanément, s'intègre naturellement à Windows et à vos fichiers locaux, fonctionne même hors-ligne et ne dépend pas d'un abonnement mensuel facturé par utilisateur.",
+  },
+  {
+    question: 'Est-ce que je suis propriétaire du code source ?',
+    answer:
+      "Oui, intégralement. Le code source, les scripts de compilation et la documentation vous sont remis à la livraison.",
+  },
+  {
+    question: 'Comment se déroule un projet de développement ?',
+    answer:
+      "On commence par un échange gratuit de 30 minutes pour cerner votre besoin réel, puis un cadrage forfaitaire clair. Vous testez des versions intermédiaires directement sur vos postes avant la mise en service.",
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Développement logiciel natif C# / .NET',
+  serviceType: 'Développement logiciel natif Windows (C# / .NET, Native AOT, SQL)',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Pyrénées-Orientales (66)', 'Occitanie', 'France'],
+  url: `${SITE_URL}/services/developpement-csharp-dotnet`,
+  description:
+    "Conception d'applications Windows natives en C# / .NET, compilation Native AOT, intégration SQL et outils locaux rapides sans abonnement par poste.",
+};
+---
+
+<Layout
+  title="Développeur C# / .NET & logiciels natifs | ELIAN B."
+  description="Développeur C# / .NET indépendant à Perpignan (66) et remote France : logiciels natifs Windows, Native AOT, SQL et outils locaux rapides sans abonnement."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Développement logiciel natif · C# / .NET</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Logiciels natifs rapides et autonomes.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Applications Windows en C# / .NET (Native AOT) et utilitaires métier locaux : légers, connectés à vos bases SQL et fichiers, sans dépendance cloud obligatoire ni licence par utilisateur.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact#reserver">
+              <span>Discuter d'un projet</span>
+            </MagneticButton>
+            <a href="/services/ingenierie-systeme-microsoft" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Ingénierie système →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Ce que je construis en natif.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Des logiciels conçus autour de vos usages réels, sans surcharge fonctionnelle ni abonnement récurrent.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            useCases.map((uc) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {uc.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {uc.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Questions fréquentes sur le développement C# / .NET" />
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Un outil métier à concevoir ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Prenons 30 minutes pour regarder votre besoin concret et définir un cadrage forfaitaire clair.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/contact#reserver">
+          <span>Réserver 30 minutes</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

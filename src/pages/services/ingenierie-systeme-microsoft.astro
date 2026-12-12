@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import { SITE_URL } from '../../config/site';
+
+const pillars = [
+  {
+    title: 'Administration Windows & serveurs locaux',
+    description:
+      "Installation propre, configuration réseau locale, gestion des droits d'accès Windows et déploiement de services internes adaptés à la taille réelle de votre structure.",
+  },
+  {
+    title: 'Automatisation PowerShell & scripting système',
+    description:
+      "Scripts PowerShell et utilitaires dédiés pour automatiser les tâches récurrentes : synchronisation de dossiers, contrôles quotidiens, déploiements de postes et rapports techniques.",
+  },
+  {
+    title: 'Sauvegardes souveraines & sécurité locale',
+    description:
+      "Mise en place de sauvegardes automatisées, chiffrées et régulièrement vérifiées (règle 3-2-1), afin de garantir la continuité d'activité sans dépendance cloud obligatoire.",
+  },
+  {
+    title: 'Architectures documentées & maîtrisées',
+    description:
+      "Chaque configuration livrée est accompagnée d'une documentation claire pour que vous restiez totalement maître de votre infrastructure.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Intervenez-vous principalement sur l’écosystème Microsoft Windows ?',
+    answer:
+      "Oui, c'est mon cœur de métier : postes et serveurs Windows, partages locaux, PowerShell et déploiement d'outils internes, avec également une maîtrise de Linux (Debian/Ubuntu) lorsque c'est pertinent.",
+  },
+  {
+    question: 'Pouvez-vous intervenir à distance ou uniquement à Perpignan ?',
+    answer:
+      "J'interviens sur site à Perpignan et dans les Pyrénées-Orientales (66), et à distance partout en France pour l'administration système, le scripting PowerShell et l'architecture locale.",
+  },
+  {
+    question: 'Comment sécurisez-vous nos données en local ?',
+    answer:
+      "En combinant séparation des droits, mises à jour maîtrisées, chiffrement des sauvegardes et tests de restauration réels, sans envoyer inutilement vos fichiers sur des serveurs tiers.",
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Ingénierie système Microsoft & infrastructure locale',
+  serviceType: 'Administration système Windows, PowerShell et automatisation locale',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Pyrénées-Orientales (66)', 'Occitanie', 'France'],
+  url: `${SITE_URL}/services/ingenierie-systeme-microsoft`,
+  description:
+    "Ingénierie système Windows, administration postes et serveurs, scripting PowerShell, sauvegardes souveraines et automatisation locale pour PME.",
+};
+---
+
+<Layout
+  title="Ingénierie système Windows & PowerShell (66) | ELIAN B."
+  description="Ingénierie système Microsoft Windows, administration postes et serveurs, scripts PowerShell, automatisation locale et sauvegardes. Perpignan & France."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Ingénierie système · Microsoft Windows &amp; PowerShell</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Des environnements système stables et documentés.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Architecture de postes et serveurs Windows, automatisation locale en PowerShell, sauvegardes fiables et sécurité des données pour indépendants et PME.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact#reserver">
+              <span>Faire le point (30 min)</span>
+            </MagneticButton>
+            <a href="/services/maintenance-audit-systeme" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Maintenance &amp; audit →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Une infrastructure locale qui ne vous lâche pas.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Des choix sobres, éprouvés et documentés pour garder le contrôle total sur vos machines et vos données.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            pillars.map((p) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {p.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {p.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Questions fréquentes sur l'ingénierie système" />
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Une infrastructure à fiabiliser ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Échangeons 30 minutes pour passer en revue votre environnement actuel et identifier les priorités concrètes.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/contact#reserver">
+          <span>Réserver 30 minutes</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

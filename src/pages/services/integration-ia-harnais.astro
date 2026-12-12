@@ -1,6 +1,6 @@
 ---
 import { SITE_URL } from '../../config/site';
-const target = '/services/automatisation-ia-pme';
+const target = '/services/ingenierie-systeme-microsoft';
 const canonical = `${SITE_URL}${target}`;
 ---
 
@@ -11,15 +11,10 @@ const canonical = `${SITE_URL}${target}`;
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={canonical} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <title>Redirection vers Automatisation IA pour PME | ELIAN B.</title>
+    <title>Redirection vers Ingénierie système Microsoft | ELIAN B.</title>
   </head>
   <body>
-    <p>
-      Cette page a été déplacée vers
-      <a href={target}>Automatisation IA pour PME</a>.
-    </p>
-    <script is:inline define:vars={{ target }}>
-      window.location.replace(target);
-    </script>
+    <p>Cette page a été déplacée vers <a href={target}>Ingénierie système Microsoft</a>.</p>
+    <script is:inline define:vars={{ target }}>window.location.replace(target);</script>
   </body>
 </html>
