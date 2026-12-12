@@ -329,8 +329,21 @@
     window.addEventListener('pagehide', dispose, { once: true });
   }
 
-  initContactGlobe();
+  const scheduleGlobeInit = () => {
+    const start = () => {
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void })
+          .requestIdleCallback(() => initContactGlobe(), { timeout: 1200 });
+      } else {
+        setTimeout(() => initContactGlobe(), 250);
+      }
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  };
+
+  scheduleGlobeInit();
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) initContactGlobe();
+    if (e.persisted) scheduleGlobeInit();
   });
 </script>

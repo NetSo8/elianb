@@ -146,8 +146,8 @@
       }
     `;
 
-    // COUCHE 1 : Surface topographique à iso-contours procéduraux & dithering Bayer 4x4
-    const surfaceGeo = new THREE.PlaneGeometry(28, 22, 160, 130);
+    // COUCHE 1 : Surface topographique à iso-contours procéduraux & dithering Bayer 4x4 (96 × 80 optimal GPU/CPU)
+    const surfaceGeo = new THREE.PlaneGeometry(28, 22, 96, 80);
     surfaceGeo.rotateX(-Math.PI * 0.5);
 
     const surfaceMat = new THREE.ShaderMaterial({
@@ -455,8 +455,21 @@
     window.addEventListener('pagehide', dispose, { once: true });
   }
 
-  initDenseMesh();
+  const scheduleInit = () => {
+    const start = () => {
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void })
+          .requestIdleCallback(() => initDenseMesh(), { timeout: 1200 });
+      } else {
+        setTimeout(() => initDenseMesh(), 250);
+      }
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  };
+
+  scheduleInit();
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) initDenseMesh();
+    if (e.persisted) scheduleInit();
   });
 </script>
