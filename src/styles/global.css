@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 :root,
-[data-theme="dark"] {
-  --bg-canvas: #0E0F12;
-  --bg-surface: #15171C;
-  --bg-surface-hover: #1C1F26;
-  --text-primary: #F4F2ED;
-  --text-secondary: #A6A8B1;
-  --text-muted: #747782;
-  --border-subtle: #23262E;
-  --cta: #2F5BFF;
-  --cta-hover: #4A70FF;
-  --cta-text: #7393FF;
+[data-theme="light"] {
+  --bg-canvas: #F6F5F0;
+  --bg-surface: #ECEAE2;
+  --bg-surface-hover: #E3E0D5;
+  --text-primary: #111111;
+  --text-secondary: #57554E;
+  --text-muted: #747269;
+  --border-subtle: #DCD9CE;
+  --cta: #1D4ED8;
+  --cta-hover: #1E40AF;
+  --cta-text: #1D4ED8;
   --cta-ink: #FFFFFF;
-  --tensor-node-base: #1C1F26;
-  --tensor-node-mid: #4B5060;
-  color-scheme: dark;
+  --tensor-node-base: #DCD9CE;
+  --tensor-node-mid: #8C8A82;
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --bg-canvas: #F6F4EF;
-  --bg-surface: #ECE9E1;
-  --bg-surface-hover: #E3DFD5;
-  --text-primary: #121316;
-  --text-secondary: #4B4D54;
-  --text-muted: #686B73;
-  --border-subtle: #DDD9CF;
-  --cta: #1E40AF;
-  --cta-hover: #1D4ED8;
-  --cta-text: #1E40AF;
+[data-theme="dark"] {
+  --bg-canvas: #0A0A0C;
+  --bg-surface: #131317;
+  --bg-surface-hover: #1B1B21;
+  --text-primary: #F4F3EE;
+  --text-secondary: #9A9890;
+  --text-muted: #74726B;
+  --border-subtle: #23232A;
+  --cta: #4F7CFF;
+  --cta-hover: #6B92FF;
+  --cta-text: #6B92FF;
   --cta-ink: #FFFFFF;
-  --tensor-node-base: #DDD9CF;
-  --tensor-node-mid: #8D8E96;
-  color-scheme: light;
+  --tensor-node-base: #1D1D24;
+  --tensor-node-mid: #4B4B57;
+  color-scheme: dark;
 }
 
 @theme {
@@ -295,6 +295,17 @@
 .scroll-parallax-img {
   will-change: transform;
   transform: translate3d(0, 0, 0) scale(1.06);
+}
+
+/* Apparition douce des images (toujours visibles par défaut, léger dézoom au scroll) */
+@media (prefers-reduced-motion: no-preference) {
+  .curtain-reveal img {
+    transform: scale(1.06);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .curtain-reveal.is-revealed img {
+    transform: scale(1);
+  }
 }
 
 .tensor-seamless-mask {

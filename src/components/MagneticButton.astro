@@ -1,0 +1,70 @@
+---
+// Bouton magnétique Awwwards : suivi curseur lerp, remplissage ascendant au hover, flèche dédoublée coulissante
+// Respecte strictement prefers-reduced-motion
+interface Props {
+  href?: string;
+  id?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+  dataEmail?: string;
+  type?: 'button' | 'submit';
+}
+
+const {
+  href,
+  id,
+  variant = 'primary',
+  class: className = '',
+  dataEmail,
+  type = 'button',
+} = Astro.props;
+
+const baseClasses =
+  variant === 'primary'
+    ? 'magnetic-btn group relative inline-flex cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-md bg-ink px-7 py-4 text-sm font-bold text-canvas transition-colors duration-300'
+    : 'magnetic-btn group relative inline-flex cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-md border border-line bg-transparent px-7 py-4 text-sm font-bold text-ink transition-colors duration-300 hover:border-ink';
+
+const fillClasses =
+  variant === 'primary'
+    ? 'bg-cta'
+    : 'bg-ink';
+
+const hoverTextClasses =
+  variant === 'primary'
+    ? 'group-hover:text-cta-ink'
+    : 'group-hover:text-canvas';
+---
+
+{
+  href ? (
+    <a id={id} href={href} class:list={[baseClasses, className]}>
+      <span
+        class:list={[
+          'pointer-events-none absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden group-hover:translate-y-0',
+          fillClasses,
+        ]}
+        aria-hidden="true"
+      />
+      <span class:list={['relative z-10 inline-flex items-center gap-3 transition-colors duration-300', hoverTextClasses]}>
+        <slot />
+        <span class="relative inline-flex h-4 w-4 overflow-hidden" aria-hidden="true">
+          <span class="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none group-hover:translate-x-5">→</span>
+          <span class="absolute inset-0 -translate-x-5 inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden group-hover:translate-x-0">→</span>
+        </span>
+      </span>
+    </a>
+  ) : (
+    <button id={id} type={type} data-email={dataEmail} class:list={[baseClasses, className]}>
+      <span
+        class:list={[
+          'pointer-events-none absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden group-hover:translate-y-0',
+          fillClasses,
+        ]}
+        aria-hidden="true"
+      />
+      <span class:list={['relative z-10 inline-flex items-center gap-3 transition-colors duration-300', hoverTextClasses]}>
+        <slot />
+      </span>
+    </button>
+  )
+}

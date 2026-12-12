@@ -14,7 +14,7 @@ const useCases = [
     code: 'FLUX IA 02',
     title: 'Extraction automatique de données (factures, bons, appels d’offres, PDF)',
     description:
-      "Fini de recopier à la main des lignes de devis fournisseurs, des contrats ou des cahiers des charges de 80 pages. Le harnais IA extrait uniquement les champs vérifiés (montants, références, dates clés, critères techniques) dans un format structuré directement exploitable par vos logiciels.",
+      "Fini de recopier à la main des lignes de devis fournisseurs, des contrats ou des cahiers des charges de 80 pages. Le cadre de contrôle extrait uniquement les champs vérifiés (montants, références, dates clés, critères techniques) dans un format structuré directement exploitable par vos logiciels.",
   },
   {
     code: 'FLUX IA 03',
@@ -34,7 +34,7 @@ const harnessPillars = [
   {
     tag: 'GARDE-FOU 01',
     title: 'Formats stricts & vérifications automatiques',
-    body: "Un modèle IA laissé libre improvise. Un harnais IA lui impose un cadre précis : règles métier vérifiées par du code classique, validation des montants et alerte humaine dès qu'un cas sort de l'ordinaire.",
+    body: "Un modèle IA laissé libre improvise. Un cadre de contrôle lui impose un cadre précis : règles métier vérifiées par du code classique, validation des montants et alerte humaine dès qu'un cas sort de l'ordinaire.",
   },
   {
     tag: 'GARDE-FOU 02',
@@ -50,9 +50,9 @@ const harnessPillars = [
 
 const faqs: FaqItem[] = [
   {
-    question: 'Qu’appelez-vous concrètement un « harnais IA » ?',
+    question: 'Qu’appelez-vous concrètement un « cadre de contrôle » ?',
     answer:
-      "Un modèle d'intelligence artificielle brut est comme un moteur puissant sans volant ni freins : si on se contente de discuter avec lui dans une fenêtre de chat, ses réponses varient d'un jour à l'autre. Le « harnais IA » est l'armature logicielle que je construis autour du modèle : il lui fournit uniquement les bonnes données internes, vérifie mathématiquement que sa réponse respecte vos règles métier, bloque les approximations et connecte le résultat à vos outils quotidiens.",
+      "Un modèle d'intelligence artificielle brut est comme un moteur puissant sans volant ni freins : si on se contente de discuter avec lui dans une fenêtre de chat, ses réponses varient d'un jour à l'autre. Le « cadre de contrôle » est l'armature logicielle que je construis autour du modèle : il lui fournit uniquement les bonnes données internes, vérifie mathématiquement que sa réponse respecte vos règles métier, bloque les approximations et connecte le résultat à vos outils quotidiens.",
   },
   {
     question: 'Mes données confidentielles risquent-elles de fuiter sur Internet ?',
@@ -92,14 +92,14 @@ const faqSchema = {
 
 <Layout
   title="Automatisation IA pour PME à Perpignan (66) | ELIAN B."
-  description="Intégration IA pragmatique pour PME à Perpignan (66) et en France : automatisation de tâches, mise en place de harnais IA fiables sur vos documents internes et confidentialité garantie."
-  ogImage="/images/service-ia.webp"
+  description="Intégration IA pragmatique pour PME à Perpignan (66) et en France : automatisation de tâches, mise en place de cadre de contrôle fiables sur vos documents internes et confidentialité garantie."
+  ogImage="/images/lab-silicon.webp"
   extraJsonLd={faqSchema}
 >
   <!-- EN-TÊTE SERVICE ÉDITORIAL + VISUEL FULL-BLEED -->
   <section class="pt-16 pb-14 sm:pt-24 sm:pb-20">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
+      <nav aria-label="Fil d'Ariane" class="text-xs text-ink-muted">
         <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
         <span class="mx-2">/</span>
         <span class="text-ink">Automatisation IA pour PME</span>
@@ -114,7 +114,7 @@ const faqSchema = {
 
         <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
           <p class="max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
-            J'aide les PME à <strong class="font-semibold text-ink">Perpignan (66)</strong> et dans toute la France à intégrer l'intelligence artificielle là où elle rapporte vraiment du temps : lecture de documents, tri administratif, préparation de dossiers et recherche interne, encadrés par des <strong class="font-semibold text-ink">harnais IA</strong> garantissant fiabilité et confidentialité.
+            J'aide les PME à <strong class="font-semibold text-ink">Perpignan (66)</strong> et dans toute la France à intégrer l'intelligence artificielle là où elle rapporte vraiment du temps : lecture de documents, tri administratif, préparation de dossiers et recherche interne, encadrés par des <strong class="font-semibold text-ink">cadre de contrôle</strong> garantissant fiabilité et confidentialité.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -161,7 +161,7 @@ const faqSchema = {
               Trois obstacles reviennent systématiquement chez les dirigeants que j'accompagne : la perte de temps à réexpliquer le contexte à chaque message, la crainte légitime de voir des données sensibles partir sur des serveurs publics, et le manque de régularité des réponses obtenues d'un salarié à l'autre.
             </p>
             <p>
-              La solution professionnelle consiste à mettre en place un <strong class="font-semibold text-ink">harnais IA</strong> : l'intelligence artificielle n'est plus une page blanche imprévisible, mais un composant invisible et encadré, branché directement sur vos dossiers et supervisé par vos règles métier.
+              La solution professionnelle consiste à mettre en place un <strong class="font-semibold text-ink">cadre de contrôle</strong> : l'intelligence artificielle n'est plus une page blanche imprévisible, mais un composant invisible et encadré, branché directement sur vos dossiers et supervisé par vos règles métier.
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ const faqSchema = {
         <div class="space-y-5 lg:col-span-5">
           {
             harnessPillars.map((p) => (
-              <div class="bg-canvas p-7">
+              <div class="border-t border-line pt-6">
                 <h3 class="font-display text-lg font-semibold text-ink">{p.title}</h3>
                 <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{p.body}</p>
               </div>
@@ -195,19 +195,19 @@ const faqSchema = {
 
         <ol class="divide-y divide-line border-t border-b border-line lg:col-span-7">
           <li class="py-7">
-            <p class="font-mono text-xs text-cta-text">[01] RÈGLES DE VALIDATION EN CODE</p>
+            <p class="text-xs text-cta-text">1 · RÈGLES DE VALIDATION EN CODE</p>
             <p class="mt-2 text-base leading-relaxed text-ink-secondary">
               Chaque montant, date ou référence extrait est vérifié automatiquement par du code. Si une donnée manque ou est incohérente, le système la signale au lieu d'inventer.
             </p>
           </li>
           <li class="py-7">
-            <p class="font-mono text-xs text-cta-text">[02] AUCUN COMPTE GRAND PUBLIC</p>
+            <p class="text-xs text-cta-text">2 · AUCUN COMPTE GRAND PUBLIC</p>
             <p class="mt-2 text-base leading-relaxed text-ink-secondary">
               Vos documents ne transitent pas par des interfaces grand public : les données sensibles sont protégées et isolées sur une infrastructure maîtrisée.
             </p>
           </li>
           <li class="py-7">
-            <p class="font-mono text-xs text-cta-text">[03] CONTRÔLE HUMAIN SYSTÉMATIQUE</p>
+            <p class="text-xs text-cta-text">3 · CONTRÔLE HUMAIN SYSTÉMATIQUE</p>
             <p class="mt-2 text-base leading-relaxed text-ink-secondary">
               Le système prépare le travail (fiche de chiffrage, brouillon, synthèse), mais vos équipes conservent la validation finale en un clic.
             </p>
@@ -230,7 +230,7 @@ const faqSchema = {
       <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
         {
           useCases.map((uc) => (
-            <article class="bg-surface p-8 sm:p-10">
+            <article class="border-t border-line pt-7">
               <h3 class="font-display text-xl font-semibold tracking-display text-ink">
                 {uc.title}
               </h3>
@@ -264,8 +264,8 @@ const faqSchema = {
           </p>
         </div>
 
-        <div class="bg-surface p-8 sm:p-10 lg:col-span-5">
-          <p class="font-mono text-xs tracking-[0.08em] text-ink-muted">
+        <div class="border-t border-line pt-7 lg:col-span-5">
+          <p class="text-xs tracking-[0.08em] text-ink-muted">
             DÉMARRER SANS RISQUE
           </p>
           <p class="mt-4 text-sm leading-relaxed text-ink-secondary">

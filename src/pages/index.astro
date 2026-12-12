@@ -1,148 +1,307 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
 import DenseMeshCanvas from '../components/DenseMeshCanvas.astro';
+import MagneticButton from '../components/MagneticButton.astro';
 
-const axes = [
+const services = [
   {
-    num: '1',
-    title: 'Logiciels natifs & outils locaux',
+    id: 'native',
+    title: 'Logiciels natifs',
+    subtitle: 'Outils locaux rapides, autonomes et hors-ligne.',
     href: '/services/developpement-logiciel',
-    summary:
-      "Applications rapides, autonomes et hors-ligne, installées directement sur vos machines. Remplacez vos tableurs fragiles par un outil fiable, sans abonnement par utilisateur.",
-    meta: '3 à 6 semaines · Forfait sur-mesure',
+    image: '/images/studio-native.jpg',
+    alt: 'Sculpture en aluminium brossé et ivoire mat en lumière de galerie',
+    detail:
+      "Des applications installées sur vos machines qui démarrent instantanément, remplacent vos tableurs fragiles et vous appartiennent intégralement.",
   },
   {
-    num: '2',
-    title: 'Systèmes & automatisation locale',
+    id: 'local-ai',
+    title: 'Automatisation locale',
+    subtitle: 'Traitement de données et IA sur votre matériel.',
     href: '/services/automatisation-ia-pme',
-    summary:
-      "Traitement local de vos données, extraction de documents et automatisation de tâches répétitives. Vos fichiers restent chez vous, sous contrôle strict, avec IA locale quand c'est pertinent.",
-    meta: '1 à 2 semaines · Prototype sur vos dossiers',
+    image: '/images/studio-local-ai.jpg',
+    alt: 'Prisme en verre optique réfractant un fin rayon outremer sur pierre ivoire',
+    detail:
+      "Lecture de documents, extraction et contrôle strict de vos dossiers internes sans envoyer vos fichiers vers des serveurs tiers.",
   },
   {
-    num: '3',
+    id: 'advisory',
     title: 'Conseil & mise en place',
+    subtitle: 'Autonomie d’équipe et souveraineté des données.',
     href: '/services/formation-ia-entreprise',
-    summary:
-      "Accompagnement concret de vos équipes pour reprendre la main sur leurs outils, sécuriser la souveraineté de vos données et devenir autonomes dès le lendemain.",
-    meta: '½ journée à 2 jours · Sur site ou à distance',
+    image: '/images/studio-advisory.jpg',
+    alt: 'Étude architecturale en travertin chaud et chêne clair sous lumière rasante',
+    detail:
+      "Accompagnement concret sur vos vrais cas métier pour reprendre le contrôle de vos outils et rendre vos équipes sereines dès le lendemain.",
   },
 ];
 
-const steps = [
+const featuredCases = [
   {
-    num: '1',
-    title: 'Cadrage forfaitaire',
-    body: "On observe votre façon de travailler et vos outils actuels. Vous recevez un périmètre précis et un budget ferme avant la moindre ligne de code.",
+    title: 'Portail local de suivi commandes',
+    context: 'Négoce & Logistique · 18 collaborateurs',
+    summary:
+      "Cinq fichiers Excel partagés remplacés par une application native rapide, installée en interne, fonctionnant hors-ligne et sans licence mensuelle.",
+    image: '/images/studio-native.jpg',
+    alt: 'Sculpture industrielle en aluminium brossé illustrant un logiciel natif sur-mesure',
+    href: '/realisations',
   },
   {
-    num: '2',
-    title: 'Itérations sur vos machines',
-    body: "Vous testez rapidement une première version réelle sur vos propres dossiers. On ajuste ensemble jusqu'à ce que l'outil soit naturel pour l'équipe.",
-  },
-  {
-    num: '3',
-    title: 'Livraison & propriété intégrale',
-    body: "Installation autonome sur vos postes ou serveurs internes, documentation claire, prise en main de l'équipe et cession complète du code source.",
+    title: 'Extraction locale de devis fournisseurs',
+    context: 'BTP & Menuiserie · Occitanie',
+    summary:
+      "Lecture automatique des devis PDF sur la machine interne, vérification des montants et préparation de la fiche de chiffrage prête à valider en un clic.",
+    image: '/images/studio-local-ai.jpg',
+    alt: 'Verre optique et réfraction bleu outremer illustrant l’automatisation locale',
+    href: '/realisations',
   },
 ];
 ---
 
 <Layout
-  title="Ingénierie système & outils locaux sur-mesure | Elian Bourdil"
-  description="Elian Bourdil — Ingénierie système, développement logiciel natif, applications hors-ligne et outils locaux sur-mesure pour entreprises. Basé à Perpignan, interventions partout en France."
+  title="Ingénierie système & logiciels natifs sur-mesure | Elian Bourdil"
+  description="Elian Bourdil — Ingénierie système, développement logiciel natif, outils locaux sur-mesure et automatisation souveraine. Basé à Perpignan, interventions partout en France."
   ogImage="/images/lab-silicon.webp"
 >
-  <!-- 1. HERO FULL-BLEED — UNIQUE SCÈNE 3D DU SITE -->
-  <section class="relative flex min-h-[calc(100svh-4rem)] w-full items-end overflow-hidden pb-20 pt-24 sm:pb-28 lg:pb-32">
+  <!-- 1. HERO MONUMENTAL (TOPOGRAPHIE 3D ISO-CONTOURS + CONSTELLATION) -->
+  <section class="relative flex min-h-[calc(100svh-4rem)] w-full items-end overflow-hidden pb-20 pt-28 sm:pb-28 lg:pb-36">
     <DenseMeshCanvas />
 
     <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-canvas via-canvas/85 to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-canvas via-canvas/80 to-transparent"
       aria-hidden="true"
     ></div>
 
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="max-w-3xl">
-        <h1 class="font-display text-[clamp(2.75rem,6vw,5.25rem)] font-black leading-[1.02] tracking-[-0.035em] text-ink">
+      <div class="max-w-4xl">
+        <h1 class="font-display text-[clamp(3.2rem,7.5vw,7rem)] font-black leading-[0.96] tracking-[-0.04em] text-ink">
           <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Des logiciels natifs{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">qui vous appartiennent.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">qui durent.</span></span>
         </h1>
 
-        <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+        <p class="mt-9 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
           Ingénierie système et outils locaux sur-mesure : rapides, autonomes, installés sur vos machines, sans abonnement mensuel ni dépendance au cloud.
         </p>
 
-        <div class="mt-10 flex flex-wrap items-center gap-7">
-          <a
-            href="/contact#reserver"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-bold text-cta-ink hover:bg-cta-hover"
-          >
-            <span>Réserver un échange (30 min)</span>
-            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
-          </a>
-          <a
-            href="#interventions"
-            class="kinetic-link text-sm font-medium text-ink-secondary"
-          >
-            <span>Découvrir l'approche</span>
+        <div class="mt-11 flex flex-wrap items-center gap-8">
+          <MagneticButton href="/contact#reserver">
+            <span>Réserver 30 minutes</span>
+          </MagneticButton>
+          <a href="#expertises" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Voir les expertises</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. MANIFESTE ÉDITORIAL (BLOC LARGE, ZÉRO BOÎTE) -->
-  <section class="border-t border-line py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="reveal-up max-w-[60ch]">
-        <h2 class="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-          Des outils qui démarrent à la milliseconde et gardent vos données chez vous.
-        </h2>
-        <p class="mt-7 text-lg leading-relaxed text-ink-secondary">
-          La plupart des entreprises finissent coincées entre des tableurs devenus incontrôlables et des logiciels en ligne lourds, facturés chaque mois par salarié.
-        </p>
-        <p class="mt-5 text-lg leading-relaxed text-ink-secondary">
-          Je conçois l'alternative : des logiciels natifs et des outils locaux pensés pour votre métier, capables de fonctionner hors-ligne, rapides sur le matériel que vous avez déjà, et dont vous détenez l'intégralité du code source.
-        </p>
+  <!-- 2. SERVICES — LISTE TYPOGRAPHIQUE GÉANTE INTERACTIVE (ZÉRO RÉPÉTITION DE CARTES) -->
+  <section id="expertises" class="relative scroll-mt-20 border-t border-line py-32 lg:py-44">
+    <!-- Fond SVG éditorial ultra-fin (traits 1px, opacité 0.06) -->
+    <svg
+      viewBox="0 0 1440 900"
+      fill="none"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full text-ink opacity-[0.06]"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <circle cx="1180" cy="450" r="380" stroke="currentColor" stroke-width="1" />
+      <line x1="0" y1="450" x2="1440" y2="450" stroke="currentColor" stroke-width="1" />
+      <line x1="720" y1="0" x2="720" y2="900" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
+        <!-- Liste typographique géante à gauche (col 1-7) -->
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Expertises</p>
+          <div id="giant-services-list" class="mt-10 divide-y divide-line border-t border-b border-line">
+            {
+              services.map((s, idx) => (
+                <a
+                  href={s.href}
+                  data-service-idx={idx}
+                  data-img={s.image}
+                  data-alt={s.alt}
+                  data-detail={s.detail}
+                  class="giant-service-item group block py-9 transition-colors sm:py-12"
+                >
+                  <div class="flex items-baseline justify-between gap-6">
+                    <h2 class="font-display text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-cta-text">
+                      {s.title}
+                    </h2>
+                    <span class="text-2xl text-ink-muted transition-transform duration-300 group-hover:translate-x-2 group-hover:text-cta-text" aria-hidden="true">
+                      →
+                    </span>
+                  </div>
+                  <p class="mt-3 max-w-[46ch] text-base text-ink-secondary">
+                    {s.subtitle}
+                  </p>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Grand visuel éditorial dédié à droite (sticky, col 9-12) -->
+        <div class="lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9">
+          <div class="curtain-reveal aspect-[4/3] overflow-hidden bg-surface">
+            <img
+              id="service-stage-img"
+              src={services[0].image}
+              alt={services[0].alt}
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-opacity duration-300"
+            />
+          </div>
+          <p id="service-stage-detail" class="mt-6 text-base leading-relaxed text-ink-secondary">
+            {services[0].detail}
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. LES 3 AXES D'INTERVENTION (LISTE ÉDITORIALE FLUIDE, ZÉRO CARTE) -->
-  <section id="interventions" class="scroll-mt-20 border-t border-line py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="reveal-up max-w-2xl">
-        <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-          Trois façons d'intervenir.
-        </h2>
+  <!-- 3. VISION / APPROCHE — GRILLE CASSÉE 12 COLONNES + 2 VISUELS DÉCALÉS EN PARALLAXE -->
+  <section class="relative border-t border-line bg-surface py-32 lg:py-44">
+    <svg
+      viewBox="0 0 1440 800"
+      fill="none"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full text-ink opacity-[0.055]"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path d="M-100 680 C 320 240, 880 760, 1540 160" stroke="currentColor" stroke-width="1" />
+      <circle cx="280" cy="220" r="190" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+        <!-- Grand manifeste éditorial (col 1-6) -->
+        <div class="reveal-up lg:col-span-6">
+          <h2 class="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Reprendre la main sur vos outils et vos données.
+          </h2>
+          <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+            Trop d'entreprises subissent des logiciels en ligne lents, loués chaque mois par utilisateur, ou des tableurs bricolés qui finissent par casser.
+          </p>
+          <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+            Un logiciel natif conçu sur-mesure démarre à la milliseconde, fonctionne hors-ligne sur vos postes et garde vos fichiers strictement chez vous. Vous payez une construction claire, jamais une rente perpétuelle.
+          </p>
+          <div class="mt-9">
+            <a href="/a-propos" class="kinetic-link text-sm font-bold text-ink">
+              <span>Découvrir l'approche &amp; le parcours</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Visuel 1 décalé (col 8-12) -->
+        <div class="lg:col-span-5 lg:col-start-8 lg:mt-20">
+          <div class="curtain-reveal scroll-parallax-frame aspect-[4/3] bg-canvas">
+            <img
+              src="/images/studio-craft.jpg"
+              alt="Architecture intérieure minimaliste en pierre claire et monolithe d'acier brossé"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              data-parallax-speed="24"
+              class="scroll-parallax-img h-full w-full object-cover"
+            />
+          </div>
+        </div>
       </div>
 
-      <div class="mt-16 divide-y divide-line border-t border-b border-line">
+      <!-- Visuel 2 décalé en bas-gauche (grille cassée col 2-6) + lien Lab col 8-11 -->
+      <div class="mt-20 grid grid-cols-1 items-center gap-12 lg:mt-28 lg:grid-cols-12">
+        <div class="lg:col-span-5 lg:col-start-2">
+          <div class="curtain-reveal scroll-parallax-frame aspect-[16/10] bg-canvas">
+            <img
+              src="/images/lab-silicon.webp"
+              alt="Macro photographie d'un wafer de silicium illustrant l'ingénierie système"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              data-parallax-speed="20"
+              class="scroll-parallax-img h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="reveal-up lg:col-span-4 lg:col-start-8">
+          <h3 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
+            Mesurer avant de recommander.
+          </h3>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Basé à Perpignan avec des interventions partout en France, je teste en continu performance native et exécution locale dans mon Lab R&amp;D.
+          </p>
+          <div class="mt-6">
+            <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
+              <span>Explorer le Lab</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. APERÇU RÉALISATIONS (2 GRANDS CAS DÉCALÉS PLEIN CADRE) -->
+  <section class="border-t border-line py-32 lg:py-44">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 class="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+          Réalisations choisies.
+        </h2>
+        <a href="/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Toutes les réalisations</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-20 space-y-28 lg:mt-28 lg:space-y-36">
         {
-          axes.map((axe, idx) => (
+          featuredCases.map((item, idx) => (
             <a
-              href={axe.href}
-              class="reveal-up group grid grid-cols-1 items-baseline gap-6 py-10 transition-colors hover:bg-surface/40 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-4"
-              style={`--reveal-delay: ${idx * 70}ms`}
+              href={item.href}
+              class="reveal-up group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
             >
-              <span class="font-display text-3xl font-black tabular-nums text-ink-muted transition-colors group-hover:text-cta-text lg:col-span-1">
-                {axe.num}
-              </span>
-              <div class="lg:col-span-4">
-                <h3 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-cta-text sm:text-3xl">
-                  {axe.title}
+              <div
+                class:list={[
+                  'curtain-reveal scroll-parallax-frame aspect-[16/10] bg-surface',
+                  idx === 0 ? 'lg:col-span-7 lg:col-start-1' : 'lg:col-span-7 lg:col-start-6 lg:order-2',
+                ]}
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  data-parallax-speed="24"
+                  class="scroll-parallax-img h-full w-full object-cover"
+                />
+              </div>
+
+              <div
+                class:list={[
+                  idx === 0 ? 'lg:col-span-4 lg:col-start-9' : 'lg:col-span-4 lg:col-start-1 lg:order-1',
+                ]}
+              >
+                <p class="text-xs font-medium text-ink-muted">{item.context}</p>
+                <h3 class="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-cta-text sm:text-3xl">
+                  {item.title}
                 </h3>
-                <p class="mt-2 text-xs font-medium tabular-nums text-ink-muted">
-                  {axe.meta}
+                <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+                  {item.summary}
                 </p>
               </div>
-              <p class="max-w-[48ch] text-base leading-relaxed text-ink-secondary lg:col-span-6">
-                {axe.summary}
-              </p>
-              <span class="hidden justify-end text-xl text-ink-muted transition-all group-hover:translate-x-1 group-hover:text-cta-text lg:col-span-1 lg:flex" aria-hidden="true">
-                →
-              </span>
             </a>
           ))
         }
@@ -150,108 +309,26 @@ const steps = [
     </div>
   </section>
 
-  <!-- 4. DÉROULEMENT EN 3 TEMPS (ASYMÉTRIQUE 4 / 8, TYPOGRAPHIE LIBRE) -->
-  <section class="border-t border-line bg-surface py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
-        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
-          <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Un déroulement direct, sans intermédiaire.
-          </h2>
-          <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
-            Basé à Perpignan, j'interviens sur site en Occitanie et à distance partout en France, toujours en direct avec les personnes qui utilisent l'outil.
-          </p>
-          <div class="mt-7">
-            <a href="/a-propos" class="kinetic-link text-sm font-medium text-ink">
-              <span>À propos d'Elian Bourdil</span>
-              <span class="kinetic-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <ol class="space-y-14 lg:col-span-7 lg:col-start-6">
-          {
-            steps.map((step) => (
-              <li class="reveal-up grid grid-cols-1 gap-3 sm:grid-cols-12 sm:gap-6">
-                <span class="font-display text-4xl font-black tabular-nums text-cta-text sm:col-span-2">
-                  {step.num}
-                </span>
-                <div class="sm:col-span-10">
-                  <h3 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-                    {step.title}
-                  </h3>
-                  <p class="mt-3 max-w-[50ch] text-base leading-relaxed text-ink-secondary">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. PASSERELLE LAB R&D (SOBRE, SANS CADRE) -->
-  <section class="border-t border-line py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div class="reveal-up lg:col-span-5">
-          <h2 class="font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-            Un laboratoire pour mesurer avant de recommander.
-          </h2>
-          <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
-            Dans le Lab, je publie mes essais sur l'exécution locale, la sobriété mémoire et les modèles embarqués qui nourrissent mes outils clients.
-          </p>
-          <div class="mt-7">
-            <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
-              <span>Explorer le Lab R&amp;D</span>
-              <span class="kinetic-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="reveal-up lg:col-span-6 lg:col-start-7">
-          <div class="aspect-[16/9] overflow-hidden bg-surface">
-            <img
-              src="/images/lab-silicon.webp"
-              alt="Macro photographie d'un wafer en silicium illustrant la recherche en ingénierie système et exécution locale"
-              width="1376"
-              height="768"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CONCLUSION / CONTACT DIRECT -->
-  <section class="border-t border-line bg-surface py-24 sm:py-32 lg:py-40">
-    <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
+  <!-- 5. CTA FINAL MONUMENTAL & CENTRÉ -->
+  <section class="border-t border-line bg-surface py-32 lg:py-44">
+    <div class="mx-auto max-w-4xl px-6 text-center sm:px-10">
       <div class="reveal-up">
-        <h2 class="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Parlons de votre prochain outil.
+        <h2 class="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-black leading-[1.01] tracking-[-0.04em] text-ink">
+          Bâtissons votre prochain outil.
         </h2>
-        <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-          Un premier échange de 30 minutes, direct et sans engagement, pour clarifier votre besoin et chiffrer une solution qui vous appartient.
+        <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
+          Un échange direct de 30 minutes, sans engagement, pour clarifier votre besoin et envisager une solution rapide qui vous appartient.
         </p>
 
-        <div class="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
-          <a
-            href="/contact#reserver"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-bold text-cta-ink hover:bg-cta-hover"
-          >
+        <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">
+          <MagneticButton href="/contact#reserver">
             <span>Réserver 30 minutes</span>
-            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
-          </a>
+          </MagneticButton>
           <button
             type="button"
             id="home-copy-email"
             data-email="contact@elianb.dev"
-            class="btn-tactile inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md px-5 py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:text-cta-text"
+            class="cursor-pointer py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
           >
             <span id="home-copy-label">contact@elianb.dev</span>
           </button>
@@ -262,6 +339,34 @@ const steps = [
 </Layout>
 
 <script>
+  // Interaction liste typographique géante des services
+  const serviceItems = Array.from(document.querySelectorAll<HTMLElement>('.giant-service-item'));
+  const stageImg = document.getElementById('service-stage-img') as HTMLImageElement | null;
+  const stageDetail = document.getElementById('service-stage-detail');
+
+  if (serviceItems.length > 0 && stageImg && stageDetail) {
+    const activate = (el: HTMLElement) => {
+      const nextSrc = el.dataset.img;
+      const nextAlt = el.dataset.alt || '';
+      const nextDetail = el.dataset.detail || '';
+      if (nextSrc && stageImg.getAttribute('src') !== nextSrc) {
+        stageImg.style.opacity = '0.35';
+        setTimeout(() => {
+          stageImg.src = nextSrc;
+          stageImg.alt = nextAlt;
+          stageImg.style.opacity = '1';
+        }, 120);
+      }
+      stageDetail.textContent = nextDetail;
+    };
+
+    serviceItems.forEach((item) => {
+      item.addEventListener('pointerenter', () => activate(item));
+      item.addEventListener('focus', () => activate(item));
+    });
+  }
+
+  // Copie email
   const copyBtn = document.getElementById('home-copy-email');
   const copyLabel = document.getElementById('home-copy-label');
   if (copyBtn && copyLabel) {

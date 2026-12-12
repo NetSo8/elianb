@@ -234,7 +234,7 @@ const isActive = (href: string) =>
         <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
         <template id="mobile-nav-template">
           <nav aria-label="Navigation mobile">
-            <p class="px-2.5 pb-1.5 font-mono text-xs tracking-[0.06em] text-ink-muted">
+            <p class="px-2.5 pb-1.5 text-xs tracking-[0.06em] text-ink-muted">
               Services
             </p>
             <div class="divide-y divide-line">
@@ -276,7 +276,7 @@ const isActive = (href: string) =>
       el.classList.toggle('hidden', theme === 'dark');
     });
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0F12' : '#F6F4EF');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0C' : '#F6F5F0');
   }
 
   function applyTheme(theme: 'light' | 'dark') {

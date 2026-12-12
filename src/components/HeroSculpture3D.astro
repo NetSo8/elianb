@@ -1,0 +1,270 @@
+---
+// Sculpture WebGL unique dans le Hero (niveau Awwwards)
+// - Forme toroïdale / ruban sculptural contemporain en verre réfractif & métal brossé (MeshPhysicalMaterial)
+// - Éclairage studio doux + reflets bleu outremer, réagit organiquement à la souris et au scroll
+// - Strictement conforme elianb-procedural-3d : dpr <= 2, pause IntersectionObserver, zéro alloc rAF, dispose(), fallback SVG mobile
+---
+
+<div
+  id="hero-sculpture-root"
+  class="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none"
+  aria-hidden="true"
+>
+  <div id="hero-sculpture-mount" class="absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG sculptural minimaliste (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="hero-sculpture-fallback" class="absolute inset-0 flex items-center justify-end pr-6 opacity-35">
+    <svg viewBox="0 0 500 500" class="h-[70vh] w-auto max-w-full" fill="none">
+      <circle cx="280" cy="250" r="165" stroke="var(--text-primary)" stroke-opacity="0.16" stroke-width="1" />
+      <ellipse cx="280" cy="250" rx="195" ry="88" stroke="var(--cta-text)" stroke-opacity="0.35" stroke-width="1.2" transform="rotate(-24 280 250)" />
+      <ellipse cx="280" cy="250" rx="150" ry="64" stroke="var(--text-primary)" stroke-opacity="0.14" stroke-width="1" transform="rotate(32 280 250)" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initHeroSculpture() {
+    const root = document.getElementById('hero-sculpture-root');
+    const mount = document.getElementById('hero-sculpture-mount');
+    const fallback = document.getElementById('hero-sculpture-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || window.innerWidth;
+    const height = root.clientHeight || window.innerHeight;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0, 9.5);
+
+    // Sculpture contemporaine : nœud toroïdal organique lisse en verre réfractif / métal brossé
+    const knotGeo = new THREE.TorusKnotGeometry(1.95, 0.56, 200, 40, 2, 3);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color('#EAE7DF'),
+      metalness: 0.25,
+      roughness: 0.14,
+      transmission: 0.55,
+      thickness: 1.6,
+      ior: 1.45,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      transparent: true,
+      opacity: 0.92,
+    });
+
+    const sculpture = new THREE.Mesh(knotGeo, knotMat);
+    sculpture.position.set(2.35, 0.15, -0.4);
+    scene.add(sculpture);
+
+    // Anneau orbital architectural ultra-fin autour de la sculpture
+    const ringGeo = new THREE.TorusGeometry(3.25, 0.008, 12, 120);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color('#1D4ED8'),
+      transparent: true,
+      opacity: 0.24,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.copy(sculpture.position);
+    ring.rotation.set(1.1, 0.4, 0);
+    scene.add(ring);
+
+    // Éclairage studio doux (key light chaud + rim light outremer + fill neutre)
+    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 2.2);
+    keyLight.position.set(5, 7, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x1d4ed8, 16, 20);
+    rimLight.position.set(-2.5, -3.5, 4.5);
+    scene.add(rimLight);
+
+    const topLight = new THREE.DirectionalLight(0xdbeafe, 1.2);
+    topLight.position.set(-4, 6, -3);
+    scene.add(topLight);
+
+    const syncTheme = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        knotMat.color.set('#22242C');
+        knotMat.metalness = 0.65;
+        knotMat.roughness = 0.18;
+        knotMat.transmission = 0.25;
+        ringMat.color.set('#6B92FF');
+        ringMat.opacity = 0.32;
+        rimLight.color.set('#4F7CFF');
+        rimLight.intensity = 24;
+        ambient.intensity = 0.6;
+      } else {
+        knotMat.color.set('#E8E5DC');
+        knotMat.metalness = 0.22;
+        knotMat.roughness = 0.14;
+        knotMat.transmission = 0.58;
+        ringMat.color.set('#1D4ED8');
+        ringMat.opacity = 0.22;
+        rimLight.color.set('#1D4ED8');
+        rimLight.intensity = 16;
+        ambient.intensity = 0.95;
+      }
+      knotMat.needsUpdate = true;
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    let targetMx = 0;
+    let targetMy = 0;
+    let curMx = 0;
+    let curMy = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      targetMx = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMy = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = true;
+    let isInViewport = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+      elapsed += dt;
+
+      const lerp = Math.min(1, dt * 3.5);
+      curMx += (targetMx - curMx) * lerp;
+      curMy += (targetMy - curMy) * lerp;
+
+      const scrollRatio = Math.min(1.2, Math.max(0, window.scrollY / (window.innerHeight || 1)));
+
+      sculpture.rotation.x = elapsed * 0.14 + curMy * 0.35 + scrollRatio * 0.9;
+      sculpture.rotation.y = elapsed * 0.22 + curMx * 0.45 + scrollRatio * 1.4;
+      sculpture.position.y = 0.15 + Math.sin(elapsed * 0.7) * 0.14 - scrollRatio * 1.2;
+      sculpture.position.z = -0.4 + scrollRatio * 1.8;
+
+      ring.rotation.x = 1.1 - elapsed * 0.08 + curMy * 0.2;
+      ring.rotation.y = 0.4 + elapsed * 0.1 + curMx * 0.25;
+      ring.position.y = sculpture.position.y;
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    startLoop();
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      knotGeo.dispose();
+      knotMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initHeroSculpture();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initHeroSculpture();
+  });
+</script>

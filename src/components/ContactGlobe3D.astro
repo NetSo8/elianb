@@ -1,0 +1,336 @@
+---
+// Globe 3D minimaliste et translucide en arrière-plan de /contact
+// - Sphère interne opaque (couleur fond de page) masquant l'arrière du globe
+// - Méridiens & parallèles ultra-fins + nuage de points noirs doux sur les continents
+// - Repère discret bleu outremer sur la France / Perpignan (42.7°N, 2.9°E)
+// - Strictement conforme elianb-procedural-3d : dpr <= 2, pause hors viewport, zéro alloc, dispose, fallback SVG
+---
+
+<div
+  id="contact-globe-root"
+  class="pointer-events-none absolute inset-0 h-full w-full overflow-hidden select-none"
+  aria-hidden="true"
+>
+  <div id="contact-globe-mount" class="absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG globe fin (mobile, reduced-motion, ou échec WebGL) -->
+  <div id="contact-globe-fallback" class="absolute inset-0 flex items-center justify-end pr-4 opacity-[0.14]">
+    <svg viewBox="0 0 500 500" class="h-[75vh] w-auto max-w-full" fill="none">
+      <circle cx="280" cy="250" r="190" stroke="var(--text-primary)" stroke-width="0.9" />
+      <ellipse cx="280" cy="250" rx="115" ry="190" stroke="var(--text-primary)" stroke-width="0.7" />
+      <ellipse cx="280" cy="250" rx="50" ry="190" stroke="var(--text-primary)" stroke-width="0.7" />
+      <ellipse cx="280" cy="250" rx="190" ry="85" stroke="var(--text-primary)" stroke-width="0.7" />
+      <line x1="90" y1="250" x2="470" y2="250" stroke="var(--text-primary)" stroke-width="0.7" />
+      <circle cx="292" cy="148" r="4" fill="var(--cta-text)" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initContactGlobe() {
+    const root = document.getElementById('contact-globe-root');
+    const mount = document.getElementById('contact-globe-mount');
+    const fallback = document.getElementById('contact-globe-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || window.innerWidth;
+    const height = root.clientHeight || window.innerHeight;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0, 11.5);
+
+    const globeGroup = new THREE.Group();
+    globeGroup.position.set(3.2, -0.2, -0.8);
+    scene.add(globeGroup);
+
+    const R = 3.25;
+
+    // 0. Sphère interne opaque couleur fond de page : masque l'arrière du globe
+    const occluderGeo = new THREE.SphereGeometry(R * 0.992, 48, 32);
+    const occluderMat = new THREE.MeshBasicMaterial({
+      color: 0xf6f5f0,
+      depthWrite: true,
+    });
+    const occluderSphere = new THREE.Mesh(occluderGeo, occluderMat);
+    globeGroup.add(occluderSphere);
+
+    // 1. Sphère filaire ultra-légère
+    const wireGeo = new THREE.SphereGeometry(R * 0.998, 28, 18);
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0x57554e,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.045,
+      depthWrite: false,
+    });
+    const wireSphere = new THREE.Mesh(wireGeo, wireMat);
+    globeGroup.add(wireSphere);
+
+    // 2. Continents en nuage de points compacts
+    const continents: [number, number][][] = [
+      [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[10,55],[14,54],[20,55],[24,60],[30,60],[38,66],[60,68],[60,50],[46,46],[38,45],[29,41],[24,38],[20,39],[18,41],[15,38],[12,42],[9,44],[5,43],[3,42],[0,39],[-5,36]],
+      [[5,60],[8,58],[11,59],[13,56],[16,56],[19,60],[21,65],[26,71],[31,70],[25,65],[20,69],[14,68],[10,64],[5,62]],
+      [[-6,50],[1,51],[1,53],[-1,55],[-3,58],[-6,58],[-5,54],[-5,51]],
+      [[-10,52],[-6,52],[-6,55],[-9,55]],
+      [[-17,15],[-15,21],[-13,28],[-6,36],[10,37],[11,33],[20,32],[32,31],[35,26],[43,12],[51,11],[41,-2],[40,-15],[35,-24],[28,-33],[18,-34],[15,-26],[12,-16],[12,-6],[9,4],[2,6],[-8,5],[-15,11]],
+      [[44,-25],[47,-25],[50,-15],[49,-12],[44,-18]],
+      [[27,41],[36,37],[35,31],[43,13],[59,22],[56,26],[50,30],[62,25],[68,23],[73,19],[77,8],[80,13],[88,22],[92,21],[98,16],[100,6],[104,1],[104,10],[109,12],[108,20],[114,22],[121,25],[122,31],[120,35],[122,38],[126,38],[129,35],[129,40],[135,44],[141,53],[160,60],[170,66],[140,72],[105,76],[72,72],[60,68],[60,50],[46,46],[38,42]],
+      [[130,31],[136,34],[141,36],[145,43],[141,45],[138,39],[131,34]],
+      [[95,5],[105,-6],[115,-8],[114,-6],[104,-2],[98,3]],
+      [[109,1],[118,5],[118,-3],[111,-3]],
+      [[114,-22],[122,-18],[131,-12],[136,-12],[142,-11],[146,-18],[153,-26],[150,-37],[141,-38],[136,-35],[128,-32],[115,-34],[113,-26]],
+      [[167,-46],[172,-43],[178,-37],[174,-35],[170,-42]],
+      [[-44,60],[-35,66],[-20,73],[-24,82],[-52,82],[-68,76],[-54,68],[-50,62]],
+      [[-168,66],[-162,70],[-140,70],[-125,70],[-95,70],[-80,63],[-64,60],[-56,52],[-60,46],[-66,44],[-70,42],[-75,35],[-81,25],[-83,30],[-90,29],[-97,26],[-96,19],[-87,21],[-84,10],[-78,8],[-84,9],[-92,15],[-105,20],[-110,24],[-117,32],[-124,40],[-124,49],[-135,57],[-152,60],[-165,61]],
+      [[-78,9],[-72,12],[-62,10],[-50,1],[-35,-6],[-38,-14],[-41,-22],[-48,-26],[-53,-34],[-62,-40],[-68,-54],[-74,-52],[-73,-40],[-71,-30],[-71,-18],[-81,-5],[-79,2]],
+    ];
+
+    const pointInPoly = (lon: number, lat: number, poly: [number, number][]) => {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1];
+        const xj = poly[j][0], yj = poly[j][1];
+        const intersect = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    };
+
+    const isLand = (latRad: number, lonRad: number) => {
+      const lat = (latRad * 180) / Math.PI;
+      const lon = (lonRad * 180) / Math.PI;
+      for (let c = 0; c < continents.length; c++) {
+        if (pointInPoly(lon, lat, continents[c])) return true;
+      }
+      return false;
+    };
+
+    const SAMPLES = 36000;
+    const landCoords: number[] = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < SAMPLES; i++) {
+      const y = 1 - (i / (SAMPLES - 1)) * 2;
+      const radiusAtY = Math.sqrt(1 - y * y);
+      const theta = (goldenAngle * i) % (Math.PI * 2);
+      const x = Math.cos(theta) * radiusAtY;
+      const z = Math.sin(theta) * radiusAtY;
+      const pLat = Math.asin(y);
+      const pLon = Math.atan2(x, z);
+      if (isLand(pLat, pLon)) {
+        landCoords.push(x * R, y * R, z * R);
+      }
+    }
+
+    const dotsGeo = new THREE.BufferGeometry();
+    dotsGeo.setAttribute('position', new THREE.Float32BufferAttribute(landCoords, 3));
+    const dotsMat = new THREE.PointsMaterial({
+      color: 0x111111,
+      size: 0.036,
+      transparent: true,
+      opacity: 0.38,
+      depthWrite: false,
+    });
+    const dotsMesh = new THREE.Points(dotsGeo, dotsMat);
+    globeGroup.add(dotsMesh);
+
+    // 3. Repère discret sur Perpignan / France (42.7°N, 2.9°E)
+    const lat = (42.7 * Math.PI) / 180;
+    const lon = (2.9 * Math.PI) / 180;
+    const pinGeo = new THREE.SphereGeometry(0.06, 12, 12);
+    const pinMat = new THREE.MeshBasicMaterial({
+      color: 0x1d4ed8,
+      transparent: true,
+      opacity: 0.75,
+    });
+    const pin = new THREE.Mesh(pinGeo, pinMat);
+    pin.position.set(
+      R * Math.cos(lat) * Math.sin(lon),
+      R * Math.sin(lat),
+      R * Math.cos(lat) * Math.cos(lon)
+    );
+    globeGroup.add(pin);
+
+    const haloGeo = new THREE.RingGeometry(0.11, 0.135, 32);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0x1d4ed8,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.35,
+      depthWrite: false,
+    });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    halo.position.copy(pin.position).multiplyScalar(1.01);
+    halo.lookAt(pin.position.clone().multiplyScalar(2));
+    globeGroup.add(halo);
+
+    const syncTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const bgCol = styles.getPropertyValue('--bg-canvas').trim() || (isDark ? '#0A0A0C' : '#F6F5F0');
+      const lineCol = isDark ? '#9A9890' : '#57554E';
+      const dotCol = isDark ? '#F4F3EE' : '#111111';
+      const accentCol = styles.getPropertyValue('--cta-text').trim() || (isDark ? '#6B92FF' : '#1D4ED8');
+      occluderMat.color.set(bgCol);
+      wireMat.color.set(lineCol);
+      wireMat.opacity = isDark ? 0.055 : 0.045;
+      dotsMat.color.set(dotCol);
+      dotsMat.opacity = isDark ? 0.42 : 0.38;
+      pinMat.color.set(accentCol);
+      haloMat.color.set(accentCol);
+    };
+    syncTheme();
+    window.addEventListener('elianb-theme-change', syncTheme);
+
+    let targetMx = 0;
+    let targetMy = 0;
+    let curMx = 0;
+    let curMy = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      targetMx = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMy = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const resizeObserver = new ResizeObserver(() => {
+      const w = root.clientWidth;
+      const h = root.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    resizeObserver.observe(root);
+
+    let isVisible = true;
+    let isInViewport = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    const animate = (now: number) => {
+      if (!isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+      elapsed += dt;
+
+      const lerp = Math.min(1, dt * 3.0);
+      curMx += (targetMx - curMx) * lerp;
+      curMy += (targetMy - curMy) * lerp;
+
+      globeGroup.rotation.y = -0.35 + elapsed * 0.06 + curMx * 0.25;
+      globeGroup.rotation.x = 0.22 + curMy * 0.16;
+
+      const pulse = 1 + Math.sin(elapsed * 2.2) * 0.22;
+      halo.scale.set(pulse, pulse, 1);
+
+      renderer.render(scene, camera);
+    };
+
+    const startLoop = () => {
+      if (rafId) return;
+      isVisible = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      isVisible = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry && entry.isIntersecting);
+        if (isInViewport && !document.hidden) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    intersectionObserver.observe(root);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (isInViewport) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+      mount.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    startLoop();
+
+    const dispose = () => {
+      stopLoop();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('elianb-theme-change', syncTheme);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost, false);
+      occluderGeo.dispose();
+      occluderMat.dispose();
+      wireGeo.dispose();
+      wireMat.dispose();
+      dotsGeo.dispose();
+      dotsMat.dispose();
+      pinGeo.dispose();
+      pinMat.dispose();
+      haloGeo.dispose();
+      haloMat.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+      delete root.dataset.initialized;
+    };
+
+    window.addEventListener('pagehide', dispose, { once: true });
+  }
+
+  initContactGlobe();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initContactGlobe();
+  });
+</script>

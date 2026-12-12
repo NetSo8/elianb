@@ -1,4 +1,4 @@
----
+﻿---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -143,9 +143,9 @@ const extraSchemas = extraJsonLd
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
-    <meta name="theme-color" id="meta-theme-color" content="#0E0F12" />
+    <meta name="theme-color" id="meta-theme-color" content="#F6F5F0" />
 
-    <!-- Initialisation synchrone du thème (Sombre par défaut, zéro flash au chargement) -->
+    <!-- Initialisation synchrone du thème (Clair galerie par défaut, zéro flash au chargement) -->
     <script is:inline>
       (function () {
         try {
@@ -157,12 +157,12 @@ const extraSchemas = extraJsonLd
               ? urlTheme
               : stored === 'dark' || stored === 'light'
                 ? stored
-                : 'dark';
+                : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0F12' : '#F6F4EF');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0C' : '#F6F5F0');
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       })();
     </script>
@@ -170,7 +170,7 @@ const extraSchemas = extraJsonLd
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0F12'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%232F5BFF'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%231D4ED8'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -209,7 +209,7 @@ const extraSchemas = extraJsonLd
     <div class="grain-overlay" aria-hidden="true"></div>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-cta focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-cta-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-cta focus:px-4 focus:py-2 focus:focus:text-xs focus:text-cta-ink"
     >
       Aller au contenu principal
     </a>
@@ -359,6 +359,27 @@ const extraSchemas = extraJsonLd
         window.addEventListener('scroll', updateTargets, { passive: true });
         window.addEventListener('resize', updateTargets, { passive: true });
         updateTargets();
+      }
+
+      // Rideaux d'images (.curtain-reveal)
+      const curtainEls = Array.from(document.querySelectorAll<HTMLElement>('.curtain-reveal'));
+      if (curtainEls.length > 0) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          curtainEls.forEach((el) => el.classList.add('is-revealed'));
+        } else {
+          const cObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  cObs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          curtainEls.forEach((el) => cObs.observe(el));
+        }
       }
     </script>
   </body>

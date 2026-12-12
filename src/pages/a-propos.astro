@@ -1,50 +1,48 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import MagneticButton from '../components/MagneticButton.astro';
 import { SITE_URL } from '../config/site';
 
-const values = [
+const principles = [
   {
-    title: 'Parler vrai et chiffrer clairement',
-    body: "Pas de promesses magiques ni de jargon pour gonfler un devis. Si votre problème se résout en trois jours avec une automatisation simple plutôt qu'avec une usine à gaz, je vous le dis dès le premier rendez-vous.",
+    title: 'Logiciel natif & sobriété',
+    body: "Un bon outil se fait oublier : il s'ouvre immédiatement, reste fluide sur des machines ordinaires et n'impose aucune couche superflue.",
   },
   {
-    title: 'Construire du logiciel propre et durable',
-    body: "Un outil d'entreprise est un investissement sur plusieurs années. J'écris un code ordonné, rapide, économe en ressources et documenté, simple à faire évoluer dans le temps.",
+    title: 'Souveraineté des données',
+    body: "Vos fichiers clients, devis et historiques restent sur vos propres machines ou serveurs. Rien ne part vers des plateformes tierces sans raison.",
   },
   {
-    title: 'Respecter la confidentialité de vos données',
-    body: "Qu'il s'agisse d'un logiciel métier ou d'une intégration IA, vos fichiers clients et votre savoir-faire restent sous votre contrôle, hébergés proprement et protégés par défaut.",
+    title: 'Interlocuteur direct',
+    body: "Vous échangez du premier appel jusqu'à la livraison avec la personne qui conçoit, code et installe votre outil. Zéro intermédiaire commercial.",
+  },
+  {
+    title: 'Propriété intégrale',
+    body: "Le code source vous appartient en totalité. Vous n'êtes jamais enfermé dans un abonnement mensuel qui grimpe à chaque recrutement.",
   },
 ];
 
-const comparisons = [
+const shifts = [
   {
-    criterion: 'Interlocuteur au quotidien',
-    agency: 'Commercial, puis chef de projet, puis développeurs qui tournent.',
-    indep: 'Vous échangez en direct avec la personne qui conçoit, code et livre votre outil.',
+    before: 'Des tableurs partagés qui ralentissent et se cassent dès que l’équipe grandit.',
+    after: 'Un outil local structuré, rapide et fiable pour toute l’équipe.',
   },
   {
-    criterion: 'Utilisation de votre budget',
-    agency: 'Une part importante finance la structure et les strates de gestion.',
-    indep: '100 % de votre investissement part dans l’analyse et la réalisation.',
+    before: 'Des factures mensuelles par salarié pour des logiciels génériques surdimensionnés.',
+    after: 'Un forfait de construction clair, puis zéro licence par utilisateur.',
   },
   {
-    criterion: 'Réactivité & ajustements',
-    agency: 'Tickets, comités et délais administratifs au moindre changement.',
-    indep: 'Circuit court immédiat : un appel ou un message suffit pour arbitrer et avancer.',
-  },
-  {
-    criterion: 'Choix technologiques',
-    agency: 'Tendance à vendre la solution la plus lourde ou des licences partenaires.',
-    indep: 'Conseil neutre : l’outil le plus simple, durable et rentable pour votre métier.',
+    before: 'Des documents confidentiels copiés à la main dans des services en ligne externes.',
+    after: 'Un traitement local encadré qui protège votre savoir-faire.',
   },
 ];
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': `${SITE_URL}/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Développeur logiciel indépendant & Consultant IA',
+  jobTitle: 'Ingénieur système & développeur logiciel natif indépendant',
   url: `${SITE_URL}/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -54,50 +52,38 @@ const personSchema = {
     addressRegion: 'Occitanie',
     addressCountry: 'FR',
   },
-  sameAs: [
-    'https://github.com/elianb',
-    'https://www.linkedin.com/in/elian-bourdil',
-  ],
+  sameAs: ['https://github.com/elianb', 'https://www.linkedin.com/in/elian-bourdil'],
 };
 ---
 
 <Layout
-  title="À propos · Elian Bourdil, Développeur Perpignan | ELIAN B."
-  description="Découvrez le parcours et l'approche d'Elian Bourdil, développeur logiciel indépendant basé à Perpignan (Pyrénées-Orientales, 66) : pragmatisme, transparence et outils durables."
+  title="À propos · Elian Bourdil, ingénierie système & outils locaux | ELIAN B."
+  description="Découvrez le parcours et la philosophie d'Elian Bourdil, ingénieur logiciel indépendant basé à Perpignan : logiciels natifs, outils locaux rapides et souveraineté des données."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
-  <!-- EN-TÊTE À PROPOS ÉDITORIAL -->
-  <section class="pt-20 pb-14 sm:pt-28 sm:pb-20">
+  <!-- 1. EN-TÊTE ÉDITORIAL ASYMÉTRIQUE + PORTRAIT DÉCALÉ EN RIDEAU -->
+  <section class="pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
-          <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-            L’exigence technique au service de la simplicité quotidienne.
+          <h1 class="font-display text-[clamp(2.8rem,6vw,5.5rem)] font-black leading-[0.98] tracking-[-0.04em] text-ink">
+            Construire des outils qui traversent le temps.
           </h1>
-        </div>
-        <div class="max-w-[54ch] space-y-5 text-lg leading-relaxed text-ink-secondary lg:col-span-5 lg:col-start-8 lg:self-end">
-          <p>
-            Je m'appelle <strong class="font-semibold text-ink">Elian Bourdil</strong>, consultant indépendant en ingénierie de données et outils métier installé à <strong class="font-semibold text-ink">Perpignan (66)</strong>. J'accompagne les dirigeants de PME et responsables opérationnels qui veulent fiabiliser leurs données et moderniser leurs outils sans s'enfermer dans la complexité.
+          <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Basé à Perpignan, j'accompagne des entreprises en Occitanie et partout en France pour bâtir des logiciels natifs et des outils locaux sur-mesure.
           </p>
-          <p>
-            La technologie évolue vite, mais sur le terrain les besoins fondamentaux restent les mêmes : gagner du temps, éviter les erreurs coûteuses, maîtriser ses coûts fixes et garder le contrôle sur ses données.
+          <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
+            Mon métier consiste à observer comment vos équipes travaillent réellement, puis à concevoir la pièce logicielle exacte qui rend leur quotidien plus rapide, plus fiable et totalement autonome.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PORTRAIT PRO & PARCOURS TERRAIN -->
-  <section class="pb-20 sm:pb-24">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-center gap-10 bg-surface p-8 sm:p-12 lg:grid-cols-12 lg:gap-16">
-        <!-- Emplacement dédié portrait pro : déposer la photo dans public/images/elian-bourdil.webp -->
-        <div class="lg:col-span-4">
-          <div class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden border border-line/60 bg-canvas p-8 text-center">
+        <!-- Portrait pro (public/images/elian-bourdil.webp avec fallback discret) -->
+        <div class="lg:col-span-5 lg:col-start-8 lg:mt-10">
+          <div class="curtain-reveal relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-surface p-8 text-center">
             <img
               src="/images/elian-bourdil.webp"
-              alt="Elian Bourdil, développeur logiciel indépendant à Perpignan"
+              alt="Elian Bourdil, ingénieur logiciel indépendant à Perpignan"
               width="800"
               height="1000"
               loading="eager"
@@ -105,56 +91,46 @@ const personSchema = {
               onerror="this.classList.add('hidden')"
               class="absolute inset-0 z-10 h-full w-full object-cover"
             />
-            <svg
-              viewBox="0 0 120 120"
-              fill="none"
-              aria-hidden="true"
-              class="h-20 w-20 text-line"
-            >
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" class="h-20 w-20 text-line">
               <circle cx="60" cy="44" r="20" stroke="currentColor" stroke-width="1.5" />
               <path d="M24 102C24 82 40 70 60 70C80 70 96 82 96 102" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
             </svg>
-            <p class="mt-5 font-display text-base font-semibold text-ink">Elian Bourdil</p>
-            <p class="mt-1 font-mono text-xs text-ink-muted">Perpignan (66) · Indépendant</p>
+            <p class="mt-5 font-display text-lg font-bold text-ink">Elian Bourdil</p>
+            <p class="mt-1 text-xs text-ink-muted">Perpignan · France</p>
           </div>
-        </div>
-
-        <div class="lg:col-span-8">
-          <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">PARCOURS TERRAIN &amp; APPROCHE PRAGMATIQUE</p>
-          <h2 class="mt-3 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-3xl">
-            Un profil technique qui parle le langage de votre activité.
-          </h2>
-          <p class="mt-5 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
-            Avant d'écrire la moindre ligne de code, je prends le temps d'observer comment travaillent réellement vos équipes : vos devis, vos relances, vos fichiers Excel et vos contraintes terrain. Mon rôle n'est pas de vous vendre une technologie à la mode, mais de livrer un outil fiable qui vous fait gagner du temps dès la première semaine.
-          </p>
-          <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-secondary">
-            En parallèle de mes missions en entreprise, je teste en continu de nouvelles méthodes de traitement de données et d'IA dans mon <a href="/lab" class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text">Lab R&amp;D</a> afin de ne recommander à mes clients que des solutions éprouvées et durables.
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- VALEURS & ENGAGEMENTS (COLONNE GAUCHE STICKY PENDANT QUE LA DROITE DÉFILE) -->
-  <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
+  <!-- 2. PARCOURS & PHILOSOPHIE (2 COLONNES, GAUCHE STICKY) -->
+  <section class="border-t border-line bg-surface py-32 lg:py-44">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
-          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Trois engagements sur chaque mission.
+          <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+            Exigence technique, simplicité d'usage.
           </h2>
+          <p class="mt-6 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
+            Quatre principes non négociables qui guident chaque mission, de la première esquisse jusqu'au transfert final du code.
+          </p>
         </div>
 
-        <div class="space-y-16 lg:col-span-7 lg:col-start-6">
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
           {
-            values.map((v) => (
-              <article class="reveal-up">
-                <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
-                  {v.title}
-                </h3>
-                <p class="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
-                  {v.body}
-                </p>
+            principles.map((p, idx) => (
+              <article class="reveal-up grid grid-cols-1 gap-4 py-10 sm:grid-cols-12 sm:gap-6">
+                <span class="font-display text-3xl font-black tabular-nums text-cta-text sm:col-span-2">
+                  {idx + 1}
+                </span>
+                <div class="sm:col-span-10">
+                  <h3 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                    {p.title}
+                  </h3>
+                  <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+                    {p.body}
+                  </p>
+                </div>
               </article>
             ))
           }
@@ -163,66 +139,78 @@ const personSchema = {
     </div>
   </section>
 
-  <!-- INDÉPENDANT VS AGENCE (COLONNE GAUCHE STICKY) -->
-  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
-        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
-          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Pourquoi un indépendant plutôt qu’une agence ?
-          </h2>
-        </div>
+  <!-- 3. CE QUE ÇA CHANGE CONCRÈTEMENT (TYPOGRAPHIE LIBRE SUR FOND SVG SUBTIL, ZÉRO BOÎTE) -->
+  <section class="relative border-t border-line py-32 lg:py-44">
+    <svg
+      viewBox="0 0 1440 700"
+      fill="none"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full text-ink opacity-[0.055]"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <circle cx="260" cy="350" r="280" stroke="currentColor" stroke-width="1" />
+      <line x1="0" y1="350" x2="1440" y2="350" stroke="currentColor" stroke-width="1" />
+    </svg>
 
-        <div class="space-y-14 lg:col-span-7 lg:col-start-6">
-          {
-            comparisons.map((row) => (
-              <div class="reveal-up">
-                <h3 class="font-display text-xl font-semibold text-ink">
-                  {row.criterion}
-                </h3>
-                <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  <div>
-                    <span class="block font-mono text-xs text-ink-muted">Agence classique</span>
-                    <p class="mt-2 max-w-[34ch] text-base leading-relaxed text-ink-secondary">{row.agency}</p>
-                  </div>
-                  <div>
-                    <span class="block font-mono text-xs text-cta-text">Avec ELIAN B.</span>
-                    <p class="mt-2 max-w-[34ch] text-base leading-relaxed text-ink">{row.indep}</p>
-                  </div>
-                </div>
-              </div>
-            ))
-          }
-        </div>
+    <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
+          Ce que ça change concrètement au quotidien.
+        </h2>
+      </div>
+
+      <div class="mt-16 divide-y divide-line border-t border-b border-line">
+        {
+          shifts.map((s) => (
+            <div class="reveal-up grid grid-cols-1 gap-6 py-10 lg:grid-cols-12 lg:gap-12">
+              <p class="text-base leading-relaxed text-ink-muted lg:col-span-5">
+                {s.before}
+              </p>
+              <p class="font-display text-xl font-bold leading-snug tracking-[-0.02em] text-ink lg:col-span-6 lg:col-start-7 sm:text-2xl">
+                {s.after}
+              </p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- CTA BAS DE PAGE -->
-  <section class="py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
-      <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+  <!-- 4. SECTION VISUELLE GRAND FORMAT + PASSERELLES LAB & CONTACT -->
+  <section class="border-t border-line bg-surface py-32 lg:py-44">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
-          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Faisons connaissance autour de votre projet.
-          </h2>
-          <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
-            Autour d'un café à Perpignan ou lors d'un appel vidéo de 30 minutes, sans engagement.
-          </p>
+          <div class="curtain-reveal scroll-parallax-frame aspect-[16/10] bg-canvas">
+            <img
+              src="/images/studio-craft.jpg"
+              alt="Espace architectural minimaliste en pierre claire et acier brossé"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              data-parallax-speed="24"
+              class="scroll-parallax-img h-full w-full object-cover"
+            />
+          </div>
         </div>
-        <div class="flex flex-wrap gap-4 lg:col-span-5 lg:justify-end">
-          <a
-            href="/contact"
-            class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
-          >
-            Prendre contact →
-          </a>
-          <a
-            href="/lab"
-            class="btn-tactile inline-flex items-center justify-center rounded-md bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
-          >
-            Découvrir mon Lab R&amp;D
-          </a>
+
+        <div class="reveal-up lg:col-span-5">
+          <h2 class="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
+            Envie de voir comment je travaille ?
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Parcourez mes expérimentations matérielles dans le Lab ou réservons directement 30 minutes pour parler de votre besoin.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact#reserver">
+              <span>Réserver 30 minutes</span>
+            </MagneticButton>
+            <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
+              <span>Explorer le Lab</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
