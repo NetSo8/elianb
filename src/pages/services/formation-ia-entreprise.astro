@@ -1,7 +1,7 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
-import MeshBand3D from '../../components/MeshBand3D.astro';
+import TechDiagram from '../../components/TechDiagram.astro';
 
 const formats = [
   {
@@ -122,13 +122,13 @@ const faqSchema = {
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/contact?sujet=formation"
-              class="btn-tactile inline-flex items-center justify-center rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+              class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
             >
               Demander un programme sur-mesure
             </a>
             <a
               href="/services/automatisation-ia-pme"
-              class="btn-tactile inline-flex items-center justify-center rounded-lg bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+              class="btn-tactile inline-flex items-center justify-center rounded-md bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
             >
               Automatisation IA pour PME →
             </a>
@@ -138,23 +138,10 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- VISUEL ÉDITORIAL ORGANIQUE ASYMÉTRIQUE (PARALLAXE FLUIDE) -->
-  <section class="pb-20 sm:pb-28">
+  <!-- SCHÉMA D'ARCHITECTURE TECHNIQUE SVG -->
+  <section class="pb-16 sm:pb-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="scroll-parallax-frame aspect-[16/9] bg-surface lg:col-span-10 lg:col-start-2">
-          <img
-            src="/images/editorial-formation.jpg"
-            alt="Atelier méditerranéen lumineux en chêne naturel, céramique mate et ombres végétales douces sur enduit clair"
-            width="1376"
-            height="768"
-            loading="eager"
-            decoding="async"
-            data-parallax-speed="28"
-            class="scroll-parallax-img h-full w-full object-cover"
-          />
-        </div>
-      </div>
+      <TechDiagram variant="formation" />
     </div>
   </section>
 
@@ -255,7 +242,7 @@ const faqSchema = {
   </section>
 
   <!-- BANDEAU 3D DE TRANSITION (100vw × 24vh) -->
-  <MeshBand3D />
+  
 
   <!-- ZONE D'INTERVENTION LOCALE 66 & FRANCE -->
   <section class="pb-28 lg:pb-36">
@@ -283,7 +270,7 @@ const faqSchema = {
           </p>
           <a
             href="/contact?sujet=formation"
-            class="btn-tactile mt-8 inline-flex w-full items-center justify-center rounded-lg bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile mt-8 inline-flex w-full items-center justify-center rounded-md bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             Demander un devis formation IA →
           </a>

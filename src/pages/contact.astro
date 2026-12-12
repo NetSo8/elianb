@@ -1,217 +1,152 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
-import ContactMeshCanvas from '../components/ContactMeshCanvas.astro';
 
-// Lien de réservation directe (Cal.com / Calendly) à renseigner :
-const CAL_BOOKING_URL = 'https://cal.com/elianb/audit-30min';
-
-const nextSteps = [
-  {
-    step: '01',
-    title: 'Réponse personnelle sous 24h ouvrées',
-    body: "Pas de commercial ni d'intermédiaire : je lis et réponds personnellement à chaque message.",
-  },
-  {
-    step: '02',
-    title: 'Échange direct de 30 minutes (offert)',
-    body: "Dans vos locaux à Perpignan (66) ou en visio, on passe en revue vos outils et vos vrais points de friction.",
-  },
-  {
-    step: '03',
-    title: 'Proposition claire & budget ferme',
-    body: "Vous repartez sous 48h avec un plan concret, un délai réaliste et un forfait transparent.",
-  },
+const topics = [
+  { id: 'natif', label: 'Logiciel natif ou outil local' },
+  { id: 'auto', label: 'Automatisation locale de données' },
+  { id: 'conseil', label: 'Conseil ou mise en place équipe' },
 ];
 ---
 
 <Layout
-  title="Contact & Audit gratuit · Développeur & IA Perpignan | Elian Bourdil"
-  description="Réservez un audit gratuit de 30 min ou contactez directement Elian Bourdil (Perpignan 66 & France) pour un logiciel sur-mesure, une automatisation IA PME ou une formation."
+  title="Contact · Échange direct 30 min | ELIAN B."
+  description="Contactez Elian Bourdil pour un projet d'ingénierie système, logiciel natif ou outil local sur-mesure. Réservation directe d'un créneau de 30 minutes ou email direct. Perpignan et France."
 >
-  <!-- 1. HERO ÉDITORIAL CINÉTIQUE — ZÉRO FORMULAIRE, ZÉRO BACKEND -->
-  <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+  <section class="pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
-        <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
-        <span class="mx-2">/</span>
-        <span class="text-ink">Contact</span>
-      </nav>
-
-      <!-- Titre monumental + disponibilité -->
-      <div class="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-8">
-          <h1 class="font-display text-[clamp(2.75rem,6vw,5.25rem)] font-bold leading-[1.01] tracking-[-0.04em] text-ink">
-            <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Une ligne directe,</span></span>
-            <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">zéro intermédiaire.</span></span>
-          </h1>
-        </div>
-        <div class="lg:col-span-4 lg:text-right">
-          <p class="inline-flex items-center gap-2.5 bg-surface px-4 py-2 font-mono text-xs text-ink">
-            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            <span>Disponible · Perpignan (66) &amp; France</span>
-          </p>
-        </div>
+      <div class="max-w-3xl">
+        <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-black leading-[1.03] tracking-[-0.035em] text-ink">
+          Parlons de votre outil.
+        </h1>
+        <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
+          Pas de formulaire commercial ni d'intermédiaire. Choisissez un créneau de 30 minutes ou écrivez directement : je réponds sous 24 heures ouvrées.
+        </p>
       </div>
 
-      <!-- EMAIL MONUMENTAL MAGNÉTIQUE -->
-      <div class="mt-14 border-y border-line py-10 sm:mt-16 sm:py-14">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div class="min-w-0">
-            <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">
-              CLIQUER POUR COPIER L'ADRESSE DIRECTE
-            </p>
+      <!-- UN SEUL BLOC UNIFIÉ ET FLUIDE (AGENDA + EMAIL DIRECT CÔTE À CÔTE, ZÉRO EMPILAGE DE BOÎTES) -->
+      <div id="reserver" class="mt-16 grid grid-cols-1 gap-16 border-t border-line pt-14 lg:grid-cols-12 lg:gap-16">
+        <!-- Colonne gauche : Réserver 30 min -->
+        <div class="lg:col-span-6">
+          <h2 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Réserver un échange (30 min offertes)
+          </h2>
+          <p class="mt-4 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
+            Un appel vidéo ou téléphonique direct pour comprendre votre contexte, vos contraintes terrain et chiffrer une première piste réaliste.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="Sujet de l'échange">
+            {
+              topics.map((t, idx) => (
+                <button
+                  type="button"
+                  data-topic={t.label}
+                  class:list={[
+                    'topic-btn cursor-pointer rounded-md border px-4 py-2 text-sm font-medium transition-colors',
+                    idx === 0
+                      ? 'border-cta bg-cta/10 text-cta-text'
+                      : 'border-line text-ink-secondary hover:border-ink-muted hover:text-ink',
+                  ]}
+                >
+                  {t.label}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="mt-9">
+            <a
+              id="contact-booking-link"
+              href="mailto:contact@elianb.dev?subject=Échange%2030%20min%20—%20Logiciel%20natif%20ou%20outil%20local"
+              class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-bold text-cta-ink hover:bg-cta-hover"
+            >
+              <span>Proposer un créneau de 30 min</span>
+              <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Écrire directement -->
+        <div class="lg:col-span-5 lg:col-start-8">
+          <h2 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            Écrire directement
+          </h2>
+          <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
+            Décrivez en quelques lignes l'outil actuel qui vous freine ou le processus que vous souhaitez rendre plus rapide et autonome.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
             <button
               type="button"
-              id="magnetic-email-btn"
+              id="contact-copy-email"
               data-email="contact@elianb.dev"
-              aria-label="Copier l'adresse email contact@elianb.dev"
-              class="group relative mt-3 block max-w-full cursor-pointer text-left font-display text-[clamp(1.85rem,6.8vw,6.25rem)] font-bold leading-[1.02] tracking-[-0.04em] text-ink transition-colors duration-300 hover:text-cta-text"
+              class="btn-tactile inline-flex cursor-pointer items-center gap-3 rounded-md border border-line bg-surface px-5 py-3.5 text-base font-bold text-ink transition-colors hover:border-cta hover:text-cta-text"
             >
-              <span
-                id="magnetic-email-text"
-                class="inline-block will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              >
-                contact@elianb.dev
-              </span>
-              <span
-                class="mt-2 block h-[2px] w-full origin-left scale-x-0 bg-cta transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-                aria-hidden="true"
-              ></span>
+              <span id="contact-copy-label">contact@elianb.dev</span>
+              <span class="text-xs font-medium text-ink-muted" id="contact-copy-hint">Copier</span>
             </button>
-          </div>
-
-          <div class="shrink-0 lg:pb-3 lg:text-right">
-            <p
-              id="email-copy-feedback"
-              role="status"
-              aria-live="polite"
-              class="min-h-5 font-mono text-xs font-medium text-cta-text"
-            ></p>
-            <p class="mt-1 font-mono text-xs text-ink-muted">
-              Réponse personnelle écrite &lt; 24h ouvrées
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- RÉSERVATION DIRECTE 30 MIN -->
-      <div
-        id="reserver"
-        class="relative mt-14 overflow-hidden bg-surface p-8 scroll-mt-24 sm:p-12 lg:mt-16"
-      >
-        <svg
-          viewBox="0 0 280 180"
-          fill="none"
-          aria-hidden="true"
-          class="pointer-events-none absolute -right-8 -top-8 h-44 w-72 text-line opacity-45"
-        >
-          <circle cx="210" cy="40" r="95" stroke="currentColor" stroke-width="1" />
-          <circle cx="210" cy="40" r="58" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-        </svg>
-
-        <div class="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="lg:col-span-7">
-            <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">
-              AGENDA DIRECT · OFFERT
-            </p>
-            <h2 class="mt-3 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-3xl">
-              Réserver un audit gratuit (30 min).
-            </h2>
-            <p class="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
-              Vous préférez en parler de vive voix ? Choisissez directement un créneau en visioconférence ou dans vos bureaux à Perpignan (66) pour faire un diagnostic honnête de vos gains de temps.
-            </p>
-          </div>
-
-          <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
-            <a
-              href={CAL_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-cta px-8 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover lg:w-auto"
-            >
-              <span>Choisir un créneau (30 min)</span>
-              <span aria-hidden="true">↗</span>
-            </a>
             <a
               href="mailto:contact@elianb.dev"
-              class="btn-tactile inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-canvas px-7 py-3.5 text-sm font-medium text-ink hover:text-cta-text lg:w-auto"
+              class="kinetic-link text-sm font-medium text-ink-secondary"
             >
-              <span>Écrire par email</span>
-              <span aria-hidden="true">↗</span>
+              <span>Ouvrir votre messagerie</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+
+          <dl class="mt-10 space-y-3 border-t border-line pt-6 text-sm text-ink-secondary">
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-muted">Réponse écrite</dt>
+              <dd class="font-medium tabular-nums text-ink">Sous 24h ouvrées</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-muted">Zone d'intervention</dt>
+              <dd class="font-medium text-ink">Perpignan (66), Occitanie &amp; France</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-muted">Confidentialité</dt>
+              <dd class="font-medium text-ink">Échanges strictement confidentiels</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. BANDEAU 3D RÉACTIF FULL-BLEED -->
-  <ContactMeshCanvas />
-
-  <!-- 3. SUITE DE L'ÉCHANGE (ÉDITORIAL ASYMÉTRIQUE) -->
-  <section class="py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-        <div class="reveal-up lg:col-span-5">
-          <p class="font-mono text-xs tracking-[0.06em] text-ink-muted">LA SUITE EN 3 TEMPS</p>
-          <h2 class="mt-3 font-display text-[clamp(1.85rem,3.2vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Simple, rapide et sans blabla commercial.
-          </h2>
-          <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-ink-secondary">
-            Basé à Perpignan (Polygone Nord, Saint-Charles, Tecnosud, Rivesaltes, 66), j'interviens sur site en Occitanie et à distance partout en France.
-          </p>
-        </div>
-
-        <ol class="space-y-6 lg:col-span-7">
-          {
-            nextSteps.map((s, idx) => (
-              <li
-                class="reveal-up flex items-start gap-6 bg-surface p-6 sm:p-7"
-                style={`--reveal-delay: ${idx * 80}ms`}
-              >
-                <span class="font-mono text-xs font-medium text-ink-muted">{s.step}</span>
-                <div>
-                  <h3 class="font-display text-lg font-semibold text-ink">{s.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{s.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
       </div>
     </div>
   </section>
 </Layout>
 
 <script>
-  const emailBtn = document.getElementById('magnetic-email-btn');
-  const emailText = document.getElementById('magnetic-email-text');
-  const copyFeedback = document.getElementById('email-copy-feedback');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic-btn'));
+  const bookingLink = document.getElementById('contact-booking-link') as HTMLAnchorElement | null;
 
-  if (emailBtn && emailText && !reducedMotion) {
-    emailBtn.addEventListener('mousemove', (e) => {
-      const rect = emailBtn.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-      emailText.style.transform = `translate3d(${(relX * 14).toFixed(1)}px, ${(relY * 8).toFixed(1)}px, 0)`;
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      topicBtns.forEach((b) => {
+        b.classList.remove('border-cta', 'bg-cta/10', 'text-cta-text');
+        b.classList.add('border-line', 'text-ink-secondary');
+      });
+      btn.classList.remove('border-line', 'text-ink-secondary');
+      btn.classList.add('border-cta', 'bg-cta/10', 'text-cta-text');
+      const topic = btn.dataset.topic || 'Projet logiciel';
+      if (bookingLink) {
+        bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Échange 30 min — ${topic}`)}`;
+      }
     });
-    emailBtn.addEventListener('mouseleave', () => {
-      emailText.style.transform = 'translate3d(0, 0, 0)';
-    });
-  }
+  });
 
-  if (emailBtn) {
-    emailBtn.addEventListener('click', async () => {
-      const email = emailBtn.getAttribute('data-email') || 'contact@elianb.dev';
+  const copyBtn = document.getElementById('contact-copy-email');
+  const copyHint = document.getElementById('contact-copy-hint');
+  if (copyBtn && copyHint) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
       try {
         await navigator.clipboard.writeText(email);
-        if (copyFeedback) copyFeedback.textContent = 'Copié dans le presse-papiers ✓';
+        copyHint.textContent = 'Copié ✓';
+        copyHint.classList.add('text-cta-text');
         setTimeout(() => {
-          if (copyFeedback) copyFeedback.textContent = '';
-        }, 3000);
+          copyHint.textContent = 'Copier';
+          copyHint.classList.remove('text-cta-text');
+        }, 2200);
       } catch {
-        if (copyFeedback) copyFeedback.textContent = email;
+        window.location.href = `mailto:${email}`;
       }
     });
   }

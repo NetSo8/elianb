@@ -1,93 +1,56 @@
-# DESIGN.md — elianb.dev (Éditorial B2B · Light & Dark Warm Neutrals)
+# DESIGN.md — elianb.dev (Éditorial Ingénierie Système · Satoshi & Outremer)
 
-> Système de design verrouillé pour le site professionnel multipage **ELIAN B.** (**Elian Bourdil**).
-> Direction artistique : modernité éditoriale aérée (inspiration `burn.dev`), neutres chauds organiques teintés à 3–5 % d'ambre (`45°`), double thème Clair / Sombre fluide, et bleu cobalt réservé strictement à l'interaction.
-
----
-
-## 1. Identité, Positionnement & Tonalité
-
-- **Marque courte** : `ELIAN B.`
-- **Identité complète** : **Elian Bourdil** — Développeur logiciel indépendant.
-- **Ancrage géographique** : Basé à **Perpignan (Pyrénées-Orientales, 66 — Occitanie)**, interventions sur site dans le 66 / Occitanie et à distance partout en France.
-- **Tonalité** : Claire, rassurante, vendeuse et orientée résultats business sur les pages commerciales ; transparente et passionnée sur `/lab`.
-- **Règle lexicale absolue** : 100 % constructif (productivité, fiabilité, confidentialité des données, performance). Aucune mention de cybersécurité offensive, hacking ou reverse engineering.
+> Système de design verrouillé pour **ELIAN B.** (**Elian Bourdil**).
+> Positionnement : **Ingénierie système, création de logiciels natifs et d'outils locaux sur-mesure** (rapides, autonomes, hors-ligne, installés sur les machines du client, sans dépendance cloud ni abonnement mensuel).
+> Direction artistique : éditorial contemporain fluide, zéro container inutile, typographie unique **Satoshi**, encre profonde (`#0E0F12`) / papier chaud (`#F6F4EF`) et accent bleu outremer (`#2F5BFF` / `#1E40AF`).
 
 ---
 
-## 2. Système de Couleurs : Light & Dark + Neutres Chauds
+## 1. Typographie unique : Satoshi
 
-Les neutres sont subtilement réchauffés (teinte `~45°`, complémentaire de `#225BFF`) afin d'éviter la froideur clinique des gris purs.
+- **Police unique** : `Satoshi` (Fontshare — graisses `400`, `500`, `700`, `900`) pour **tout le site** : titres, paragraphes, boutons, labels et numéros (`1`, `2`, `3`).
+- **Zéro police monospace** (`Geist Mono` supprimée) : pas d'esthétique « terminal / hacker ».
+- **Chiffres** : `font-variant-numeric: tabular-nums` sur tous les délais, prix et mesures.
+- **Titres H1** : 5 à 8 mots maximum, humains et directs, sans mention géographique forcée.
+
+---
+
+## 2. Palette (WCAG AA+ vérifié)
+
+### Mode Sombre (`[data-theme="dark"]` — Défaut)
+| Token CSS | Hex | Rôle |
+| --- | --- | --- |
+| `--bg-canvas` | `#0E0F12` | Fond principal (Encre profonde) |
+| `--bg-surface` | `#15171C` | Surface tonale douce (alternance de section, jamais de cartes empilées) |
+| `--bg-surface-hover` | `#1C1F26` | Survol subtil des éléments interactifs |
+| `--text-primary` | `#F4F2ED` | Titres et texte principal (`17.2:1`) |
+| `--text-secondary` | `#A6A8B1` | Paragraphes (`7.6:1`) |
+| `--text-muted` | `#747782` | Métadonnées discrètes (`4.6:1`) |
+| `--border-subtle` | `#23262E` | Filets horizontaux légers |
+| `--cta` | `#2F5BFF` | Boutons d'action principaux |
+| `--cta-hover` | `#4A70FF` | Survol des boutons |
+| `--cta-text` | `#7393FF` | Liens actifs, survols, accent 3D (`6.3:1`) |
+| `--cta-ink` | `#FFFFFF` | Texte sur bouton |
 
 ### Mode Clair (`[data-theme="light"]`)
 | Token CSS | Hex | Rôle |
 | --- | --- | --- |
-| `--bg-canvas` | `#FAF9F6` | Fond principal (Pierre chaude / Albâtre) |
-| `--bg-surface` | `#F2F0EB` | Surface des cartes, encarts et sections alternées |
-| `--bg-surface-hover` | `#EAE7DF` | Survol doux des cartes cliquables |
-| `--text-primary` | `#171614` | Titres et texte principal |
-| `--text-secondary` | `#524F48` | Paragraphes et descriptions (contraste AA+ `>= 6.7:1`) |
-| `--text-muted` | `#69655C` | Métadonnées, tags, légendes (contraste AA `>= 4.7:1`) |
-| `--border-subtle` | `#DBD7CD` | Séparateur et bordure fine de boutons secondaires |
-| `--cta` | `#225BFF` | Fond des boutons d'action principaux et onde 3D |
-| `--cta-hover` | `#1A49DB` | Survol des boutons d'action |
-| `--cta-text` | `#1A49DB` | Texte interactif, états `:hover`, liens actifs, `:focus-visible` (`>= 5.6:1`) |
-| `--cta-ink` | `#FFFFFF` | Texte sur bouton d'action |
-
-### Mode Sombre (`[data-theme="dark"]`)
-| Token CSS | Hex | Rôle |
-| --- | --- | --- |
-| `--bg-canvas` | `#0D0C0A` | Fond principal (Charbon chaud profond) |
-| `--bg-surface` | `#161512` | Surface des cartes, encarts et sections alternées |
-| `--bg-surface-hover` | `#1E1C18` | Survol doux des cartes cliquables |
-| `--text-primary` | `#F5F3EE` | Titres et texte principal |
-| `--text-secondary` | `#B2AEA4` | Paragraphes et descriptions (contraste AA+ `>= 7.9:1`) |
-| `--text-muted` | `#8C877E` | Métadonnées, tags, légendes (contraste AA `>= 4.8:1`) |
-| `--border-subtle` | `#2E2B25` | Séparateur et bordure fine de boutons secondaires |
-| `--cta` | `#1E4ED8` | Fond des boutons d'action principaux et onde 3D |
-| `--cta-hover` | `#225BFF` | Survol des boutons d'action |
-| `--cta-text` | `#668FFF` | Texte interactif, états `:hover`, liens actifs, `:focus-visible` (`>= 5.7:1`) |
-| `--cta-ink` | `#FFFFFF` | Texte sur bouton d'action |
-
-### Règle stricte d'usage du Bleu (`#225BFF` / `#1E4ED8`)
-- **Exclusivement réservé aux éléments interactifs** : boutons CTA, états `:hover`, liens actifs, anneaux de `:focus-visible`, onglets actifs du simulateur et onde interactive du `<TensorCanvas />`.
-- **Interdit** sur les blocs de fond décoratifs, les puces statiques, les numéros de section ou les icônes non cliquables.
+| `--bg-canvas` | `#F6F4EF` | Fond principal (Papier éditorial chaud) |
+| `--bg-surface` | `#ECE9E1` | Surface tonale douce |
+| `--bg-surface-hover` | `#E3DFD5` | Survol subtil |
+| `--text-primary` | `#121316` | Titres et texte principal (`16.8:1`) |
+| `--text-secondary` | `#4B4D54` | Paragraphes (`7.7:1`) |
+| `--text-muted` | `#686B73` | Métadonnées discrètes (`4.9:1`) |
+| `--border-subtle` | `#DDD9CF` | Filets horizontaux légers |
+| `--cta` | `#1E40AF` | Boutons d'action principaux (`8.1:1`) |
+| `--cta-hover` | `#1D4ED8` | Survol des boutons |
+| `--cta-text` | `#1E40AF` | Liens actifs, survols, accent 3D (`7.3:1`) |
+| `--cta-ink` | `#FFFFFF` | Texte sur bouton |
 
 ---
 
-## 3. Typographie
+## 3. Surfaces, Rayons & 3D
 
-- **Titres & Corps (`Instrument Sans (Titres & Corps) + Geist Mono (Métriques)`)** :
-  - Titres (`H1`, `H2`, `H3`) en graisse `600` / `700`, `letter-spacing: -0.025em`, interlignage équilibré (`1.1` à `1.2`).
-  - Corps de texte en `400` / `500`, interligne aéré (`leading-relaxed`), largeur de lecture confortable (`max-w-2xl`).
-- **Métadonnées & Index techniques (`Geist Mono`)** :
-  - Utilisé avec parcimonie pour les petits labels, tags géographiques, métriques (`tabular-nums`) et paramètres techniques du Lab.
-
----
-
-## 4. Espacement, Respiration & Formes
-
-- **Zéro grille rigide enfermée dans des bordures `1px`** : suppression des bordures latérales de page et des séparateurs systématiques.
-- **Respiration verticale généreuse** : `py-24` à `py-36` entre les grandes sections (`py-28 lg:py-36`), `gap-10` à `gap-16` entre les colonnes et groupes de contenu.
-- **Hiérarchie par surfaces** : alternance calme entre `--bg-canvas` et `--bg-surface` plutôt que des cadres filaires.
-- **Rayons adoucis** :
-  - Cartes, encarts et visuels éditoriaux : `rounded-lg` (`8px`).
-  - Boutons, champs de formulaire et sélecteurs : `rounded-md` (`6px`).
-- **Largeur de conteneur** : `max-w-6xl` (`1152px`) centré avec marges latérales confortables (`px-6 sm:px-10`).
-
----
-
-## 5. Imagerie Éditoriale & Rendu 3D Thématisé
-
-### Série photographique cohérente (`public/images/`)
-1. `service-dev.webp` : Blocs d'aluminium anodisé mat usinés avec précision sur pierre claire chaude, lumière naturelle rasante.
-2. `service-ia.webp` : Prismes de verre optique réfractant un fin faisceau bleu cobalt (`#225BFF`) sur surface charbon chaud mat.
-3. `service-formation.webp` : Studio minimaliste lumineux, table en chêne chaud, ordinateur noir mat, lumière méditerranéenne matinale.
-4. `lab-silicon.webp` : Macro wafer de silicium sombre mat, géométrie microscopique charbon chaud et unique reflet optique `#225BFF`.
-5. `about-architecture.webp` : Détail d'architecture contemporaine méditerranéenne en pierre calcaire chaude et béton lisse.
-
-### Canvas 3D (`<TensorCanvas />`)
-- Lecture dynamique du thème actif (`light` / `dark`) via les variables CSS et mise à jour en direct lors du basculement du toggle Header :
-  - **Light** : voxels pierre douce sur fond `#FAF9F6`, onde interactive `#225BFF`.
-  - **Dark** : voxels charbon chaud sur fond `#0D0C0A`, onde interactive `#1E4ED8`.
-- Conformité stricte `elianb-procedural-3d` : `InstancedMesh` 100 % procédural, DPR `<= 2`, zéro allocation dans `requestAnimationFrame`, pause `IntersectionObserver`, `dispose()` complet et fallback SVG adaptatif sur mobile.
+- **Zéro container inutile** : pas de boîtes encadrées autour des arguments, étapes ou services. La hiérarchie repose sur la typographie, l'espace blanc et des filets horizontaux discrets.
+- **Rayons subtils** : `rounded-md` (`6px`) uniquement sur les boutons et contrôles interactifs. Zéro ombre portée.
+- **Une seule scène 3D** : `<DenseMeshCanvas />` intégrée dans le Hero de la page d'accueil (DPR `<= 2`, pause `IntersectionObserver`, zéro allocation dans `rAF`, `dispose()`, fallback SVG). Zéro interlude 3D posé au milieu des pages.

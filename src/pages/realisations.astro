@@ -1,140 +1,95 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
-import NeuralDataSculpture from '../components/NeuralDataSculpture.astro';
 
-const caseStudies = [
+const cases = [
   {
-    sector: 'BTP & Menuiserie · Pyrénées-Orientales (66)',
-    title: 'Analyse automatique de devis fournisseurs & suivi de chantiers',
-    image: '/images/editorial-data-flow.jpg',
-    imageAlt: 'Strates de verre cannelé translucide et pierre calcaire traversées par un fin faisceau bleu encre',
-    problem:
-      "Le dirigeant et son assistante passaient chaque semaine plus de 6 heures à recopier des lignes de devis fournisseurs (PDF de 10 à 30 pages) dans un tableur Excel fragile pour chiffrer leurs chantiers et vérifier les marges.",
-    solution:
-      "Déploiement d'un outil web privé connecté à la boîte mail achats : lecture automatique des devis PDF, vérification des montants et délais par du code strict, et génération d'une fiche de chiffrage prête à valider en un clic.",
-    impact: '6h30 gagnées / semaine',
-    impactNote: 'Zéro erreur de ressaisie · Code 100 % propriétaire',
-    serviceHref: '/services/automatisation-ia-pme',
-    serviceLabel: 'Automatisation IA pour PME',
-    reverse: false,
+    num: '1',
+    context: 'Négoce & Logistique · Équipe de 18 personnes',
+    title: 'Portail local de suivi commandes remplaçant 5 tableurs',
+    situation:
+      "Les commandes, bons de livraison et relances étaient répartis sur cinq fichiers Excel partagés : conflits d'enregistrement, formules cassées et aucune vue fiable pour la direction.",
+    delivered:
+      "Application native légère installée sur le serveur interne de l'entreprise : saisie instantanée, gestion des rôles, export comptable direct et fonctionnement autonome même sans connexion internet.",
+    result: 'Une source de vérité unique, zéro licence mensuelle par poste.',
+    href: '/services/developpement-logiciel',
+    linkLabel: 'Logiciels natifs & outils locaux',
   },
   {
-    sector: 'Négoce & Logistique · Occitanie',
-    title: 'Remplacement de 5 fichiers Excel par un portail de suivi commandes',
-    image: '/images/editorial-dev.jpg',
-    imageAlt: 'Sculpture architecturale en pierre calcaire travertin et aluminium brossé sous lumière matinale',
-    problem:
-      "Une PME de 18 salariés gérait ses commandes clients, ses bons de livraison et ses relances sur 5 fichiers Excel partagés : conflits de versions, formules cassées et aucune visibilité en temps réel pour la direction.",
-    solution:
-      "Création d'une application métier sur-mesure (interface simple, accès par rôle, export comptable direct et alertes de retard) livrée en 5 semaines sans aucune licence mensuelle par utilisateur.",
-    impact: '9h gagnées / semaine',
-    impactNote: 'Équipe de 18 personnes · 0 € de licence par salarié',
-    serviceHref: '/services/developpement-logiciel',
-    serviceLabel: 'Développement logiciel sur-mesure',
-    reverse: true,
+    num: '2',
+    context: 'BTP & Menuiserie · Pyrénées-Orientales',
+    title: 'Extraction locale de devis fournisseurs PDF vers chiffrage',
+    situation:
+      "Chaque semaine, des dizaines de pages de devis fournisseurs devaient être relues et recopiées à la main pour vérifier les marges avant d'envoyer les devis clients.",
+    delivered:
+      "Outil local connecté à la messagerie achats : lecture automatique des PDF sur la machine interne, contrôle strict des montants et délais, et génération d'une fiche de chiffrage prête à valider.",
+    result: 'Chiffrage préparé sans ressaisie manuelle, fichiers 100 % internes.',
+    href: '/services/automatisation-ia-pme',
+    linkLabel: 'Systèmes & automatisation locale',
   },
   {
-    sector: 'Cabinet de conseil & Services · Perpignan',
-    title: 'Formation IA opérationnelle pour une équipe de 10 collaborateurs',
-    image: '/images/editorial-formation.jpg',
-    imageAlt: 'Atelier méditerranéen lumineux en chêne naturel et ombres végétales douces sur enduit clair',
-    problem:
-      "Certains salariés utilisaient des outils IA personnels sans cadre de confidentialité, tandis que le reste de l'équipe n'osait pas s'en servir par manque de méthode concrète sur leurs dossiers quotidiens.",
-    solution:
-      "Atelier pratique d'une journée sur site à Perpignan sur de vrais cas (comptes-rendus, réponses clients, synthèse de dossiers) + charte de confidentialité claire et bibliothèque de modèles internes.",
-    impact: '3h gagnées / salarié / semaine',
-    impactNote: 'Adoption immédiate · Cadre RGPD maîtrisé',
-    serviceHref: '/services/formation-ia-entreprise',
-    serviceLabel: 'Formation IA en entreprise',
-    reverse: false,
+    num: '3',
+    context: 'Cabinet de conseil · 10 collaborateurs',
+    title: 'Mise en place d’un cadre local et autonomie d’équipe',
+    situation:
+      "L'équipe hésitait entre des outils grand public non maîtrisés et un refus total d'automatisation par crainte pour la confidentialité des dossiers clients.",
+    delivered:
+      "Une journée de mise en pratique sur de vrais dossiers (comptes-rendus, synthèses, réponses types), accompagnée d'une charte de souveraineté claire et de trames internes reproductibles.",
+    result: 'Équipe autonome dès le lendemain dans un cadre confidentiel maîtrisé.',
+    href: '/services/formation-ia-entreprise',
+    linkLabel: 'Conseil & mise en place',
   },
 ];
 ---
 
 <Layout
-  title="Réalisations & Cas clients PME à Perpignan (66) | ELIAN B."
-  description="Exemples concrets de logiciels sur-mesure, d'automatisations IA sécurisées et de formations déployés pour des PME à Perpignan (66), en Occitanie et en France."
+  title="Réalisations · Outils locaux & logiciels natifs | ELIAN B."
+  description="Cas concrets d'outils locaux sur-mesure, logiciels natifs hors-ligne et automatisations souveraines réalisés pour des entreprises en Occitanie et en France."
 >
-  <section class="pt-20 pb-16 sm:pt-28 sm:pb-24">
+  <section class="pt-24 pb-16 sm:pt-32 sm:pb-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <nav aria-label="Fil d'Ariane" class="font-mono text-xs text-ink-muted">
-        <a href="/" class="transition-colors hover:text-cta-text">Accueil</a>
-        <span class="mx-2">/</span>
-        <span class="text-ink">Réalisations</span>
-      </nav>
-
-      <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h1 class="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.035em] text-ink">
-            Des cas concrets, mesurés en heures gagnées chaque semaine.
-          </h1>
-        </div>
-        <div class="lg:col-span-5 lg:self-end">
-          <p class="max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-            Voici trois exemples représentatifs (anonymisés par confidentialité client) montrant comment structurer vos données et automatiser vos flux transforme le quotidien d'une PME.
-          </p>
-        </div>
+      <div class="max-w-3xl">
+        <h1 class="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] font-black leading-[1.03] tracking-[-0.035em] text-ink">
+          Des outils qui tournent sur le terrain.
+        </h1>
+        <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
+          Trois réalisations anonymisées par confidentialité, illustrant comment un logiciel natif ou une automatisation locale simplifie concrètement le quotidien d'une entreprise.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- INTERLUDE 3D MONUMENTAL PILOTÉ AU SCROLL (STYLE APPLE) -->
-  <div class="border-t border-line">
-    <NeuralDataSculpture />
-  </div>
-
-  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+  <section class="border-t border-line py-20 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="space-y-32 lg:space-y-44">
+      <div class="divide-y divide-line">
         {
-          caseStudies.map((cs, idx) => (
-            <article class="reveal-up grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14" style={`--reveal-delay: ${idx * 60}ms`}>
-              <div class:list={[
-                'scroll-parallax-frame aspect-[16/10] bg-surface lg:sticky lg:top-28',
-                cs.reverse ? 'lg:col-span-6 lg:col-start-7 lg:order-2' : 'lg:col-span-6 lg:col-start-1',
-              ]}>
-                <img
-                  src={cs.image}
-                  alt={cs.imageAlt}
-                  width="1376"
-                  height="768"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  data-parallax-speed="26"
-                  class="scroll-parallax-img h-full w-full object-cover"
-                />
+          cases.map((c) => (
+            <article class="reveal-up grid grid-cols-1 gap-10 py-16 first:pt-0 lg:grid-cols-12 lg:gap-12">
+              <div class="lg:col-span-5">
+                <span class="font-display text-4xl font-black tabular-nums text-cta-text">
+                  {c.num}
+                </span>
+                <p class="mt-4 text-xs font-medium text-ink-muted">{c.context}</p>
+                <h2 class="mt-3 font-display text-2xl font-bold leading-snug tracking-[-0.025em] text-ink sm:text-3xl">
+                  {c.title}
+                </h2>
+                <p class="mt-5 text-base font-medium text-ink">
+                  {c.result}
+                </p>
               </div>
 
-              <div class:list={[
-                cs.reverse ? 'lg:col-span-5 lg:col-start-1 lg:order-1' : 'lg:col-span-5 lg:col-start-8',
-              ]}>
-                <p class="font-mono text-xs text-ink-muted">{cs.sector}</p>
-                <h2 class="mt-3 font-display text-2xl font-bold leading-snug tracking-[-0.025em] text-ink sm:text-3xl">
-                  {cs.title}
-                </h2>
-                <p class="mt-4 font-mono text-lg font-semibold tabular-nums text-cta-text">
-                  {cs.impact}
-                </p>
-
-                <div class="mt-8 space-y-6">
-                  <div>
-                    <h3 class="font-display text-sm font-semibold text-ink">Situation de départ</h3>
-                    <p class="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-secondary">{cs.problem}</p>
-                  </div>
-                  <div>
-                    <h3 class="font-display text-sm font-semibold text-ink">Solution livrée</h3>
-                    <p class="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-secondary">{cs.solution}</p>
-                  </div>
+              <div class="space-y-7 lg:col-span-6 lg:col-start-7">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-[0.06em] text-ink-muted">Point de départ</h3>
+                  <p class="mt-2.5 text-base leading-relaxed text-ink-secondary">{c.situation}</p>
                 </div>
-
-                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-                  <p class="font-mono text-xs tabular-nums text-ink-muted">{cs.impactNote}</p>
-                  <a
-                    href={cs.serviceHref}
-                    class="kinetic-link text-sm font-medium text-ink"
-                  >
-                    <span>{cs.serviceLabel}</span>
-                    <span class="kinetic-arrow font-mono" aria-hidden="true">→</span>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-[0.06em] text-ink-muted">Ce qui a été livré</h3>
+                  <p class="mt-2.5 text-base leading-relaxed text-ink-secondary">{c.delivered}</p>
+                </div>
+                <div class="pt-2">
+                  <a href={c.href} class="kinetic-link text-sm font-medium text-ink">
+                    <span>{c.linkLabel}</span>
+                    <span class="kinetic-arrow" aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -145,25 +100,20 @@ const caseStudies = [
     </div>
   </section>
 
-  <!-- INTERLUDE 3D MONUMENTAL PILOTÉ AU SCROLL (STYLE APPLE) -->
-  <div class="border-t border-line">
-    <NeuralDataSculpture />
-  </div>
-
-  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
     <div class="mx-auto max-w-3xl px-6 text-center sm:px-10">
-      <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-        Vous avez un processus similaire à fluidifier ?
+      <h2 class="font-display text-[clamp(2rem,4vw,3rem)] font-black leading-[1.08] tracking-[-0.03em] text-ink">
+        Un outil similaire à bâtir chez vous ?
       </h2>
-      <p class="mx-auto mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-        Prenons 30 minutes pour regarder votre cas concret : je vous dis franchement ce qui est rentable à automatiser et avec quel budget.
+      <p class="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
+        Prenons 30 minutes pour regarder votre cas réel : je vous dis franchement ce qui mérite un outil dédié et à quel budget.
       </p>
       <div class="mt-9">
         <a
           href="/contact#reserver"
-          class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-8 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-bold text-cta-ink hover:bg-cta-hover"
         >
-          <span>Réserver un échange gratuit (30 min)</span>
+          <span>Réserver 30 minutes</span>
           <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
         </a>
       </div>

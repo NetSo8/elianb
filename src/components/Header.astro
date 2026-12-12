@@ -4,20 +4,20 @@ const pathname = Astro.url.pathname;
 const serviceLinks = [
   {
     code: '01',
-    label: 'Outils métier & centralisation de données',
-    short: 'Tableaux de bord, portails internes & sources unifiées',
+    label: 'Logiciels natifs & outils locaux',
+    short: 'Applications rapides, hors-ligne et installées sur vos machines',
     href: '/services/developpement-logiciel',
   },
   {
     code: '02',
-    label: 'Automatisation de flux & IA pour PME',
-    short: 'Collecte, tri et vérification automatique de vos dossiers',
+    label: 'Systèmes & automatisation locale',
+    short: 'Traitement local des données, extraction et automatisation fiable',
     href: '/services/automatisation-ia-pme',
   },
   {
     code: '03',
-    label: 'Formation Data & IA en entreprise',
-    short: 'Ateliers pratiques à Perpignan (66) & en France',
+    label: 'Conseil & mise en place',
+    short: 'Accompagnement d’équipes, souveraineté des données et prise en main',
     href: '/services/formation-ia-entreprise',
   },
 ];
@@ -72,7 +72,7 @@ const isActive = (href: string) =>
             inert
             class="invisible absolute top-full left-0 z-50 w-84 pt-2 opacity-0 transition-all duration-150 group-data-[open=true]:visible group-data-[open=true]:opacity-100"
           >
-            <div class="rounded-xl border border-line bg-canvas divide-y divide-line overflow-hidden">
+            <div class="rounded-md border border-line bg-canvas divide-y divide-line overflow-hidden">
               {
                 serviceLinks.map((item) => (
                   <a
@@ -134,7 +134,7 @@ const isActive = (href: string) =>
       <!-- Toggle Light / Dark discret -->
       <button
         type="button"
-        class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-cta-text"
+        class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:text-cta-text"
         aria-label="Basculer entre le thème clair et le thème sombre"
         title="Changer de thème"
       >
@@ -173,7 +173,7 @@ const isActive = (href: string) =>
     <div id="mobile-nav-container" class="flex items-center gap-1 md:hidden" aria-hidden="true">
       <button
         type="button"
-        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-cta-text"
+        class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:text-cta-text"
         aria-label="Basculer entre le thème clair et le thème sombre"
       >
         <svg
@@ -213,7 +213,7 @@ const isActive = (href: string) =>
           aria-label="Ouvrir le menu de navigation"
           aria-expanded="false"
           aria-controls="mobile-nav-panel"
-          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:text-ink"
+          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:text-ink"
         >
           <svg id="mobile-icon-open" viewBox="0 0 18 18" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke-linecap="round" />
@@ -228,7 +228,7 @@ const isActive = (href: string) =>
           hidden
           inert
           aria-hidden="true"
-          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-canvas p-3"
+          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-line bg-canvas p-3"
         ></div>
 
         <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
@@ -276,7 +276,7 @@ const isActive = (href: string) =>
       el.classList.toggle('hidden', theme === 'dark');
     });
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D0C0A' : '#FAF9F6');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0F12' : '#F6F4EF');
   }
 
   function applyTheme(theme: 'light' | 'dark') {

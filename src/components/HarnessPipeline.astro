@@ -1,22 +1,26 @@
 ---
-// Parcours éditorial en 4 étapes — Typographie libre et espace blanc (zéro cadre, zéro ligne interne)
+// Parcours en 4 étapes — Grille technique 1px façon datasheet (zéro gros chiffre marketing)
 const stages = [
   {
+    code: '[01]',
     title: 'Collecte de vos sources existantes',
     detail:
       "Connexion directe à vos boîtes mail, devis PDF, tableurs et logiciels actuels sans bouleverser les habitudes de vos équipes.",
   },
   {
+    code: '[02]',
     title: 'Protection & confidentialité',
     detail:
       "Les informations sensibles (noms, montants, coordonnées bancaires) sont protégées automatiquement avant tout traitement.",
   },
   {
+    code: '[03]',
     title: 'Vérification & structuration',
     detail:
       "Vos données sont nettoyées et contrôlées selon vos règles métier. Si une information manque, le système la signale au lieu d'inventer.",
   },
   {
+    code: '[04]',
     title: 'Mise à jour & validation en un clic',
     detail:
       "Tableaux de bord à jour, fiches prêtes à relire ou synchronisation avec votre gestion : vos équipes gardent toujours le dernier mot.",
@@ -25,11 +29,12 @@ const stages = [
 ---
 
 <div class="w-full">
-  <ol class="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2">
+  <ol class="grid grid-cols-1 border-t border-l border-line sm:grid-cols-2">
     {
       stages.map((s) => (
-        <li>
-          <h3 class="font-display text-lg font-semibold leading-snug text-ink">
+        <li class="border-r border-b border-line bg-surface/40 p-6 sm:p-7">
+          <p class="font-mono text-xs tabular-nums text-cta-text">{s.code}</p>
+          <h3 class="mt-3 font-display text-lg font-semibold leading-snug text-ink">
             {s.title}
           </h3>
           <p class="mt-2.5 max-w-[42ch] text-sm leading-relaxed text-ink-secondary">
@@ -39,20 +44,4 @@ const stages = [
       ))
     }
   </ol>
-
-  <!-- 3 métriques d'impact business en typographie libre -->
-  <dl class="mt-20 grid grid-cols-1 gap-10 sm:grid-cols-3">
-    <div>
-      <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">0 €</dt>
-      <dd class="mt-2 text-sm text-ink-secondary">de licence mensuelle par salarié</dd>
-    </div>
-    <div>
-      <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">100 %</dt>
-      <dd class="mt-2 text-sm text-ink-secondary">propriété du code source livré</dd>
-    </div>
-    <div>
-      <dt class="font-mono text-3xl font-medium tabular-nums text-ink sm:text-4xl">100 %</dt>
-      <dd class="mt-2 text-sm text-ink-secondary">données maîtrisées &amp; confidentielles</dd>
-    </div>
-  </dl>
 </div>

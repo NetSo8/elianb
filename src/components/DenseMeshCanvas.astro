@@ -98,12 +98,12 @@
     const syncTheme = () => {
       const styles = getComputedStyle(document.documentElement);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      uniforms.uLineColor.value.set(isDark ? '#A6A197' : '#9E998E');
-      uniforms.uSurfaceColor.value.set(isDark ? '#1A1815' : '#EDEAE2');
+      uniforms.uLineColor.value.set(isDark ? '#383C47' : '#96938B');
+      uniforms.uSurfaceColor.value.set(isDark ? '#15171C' : '#ECE9E1');
       uniforms.uAccentColor.value.set(
-        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#668FFF' : '#225BFF')
+        styles.getPropertyValue('--cta-text').trim() || (isDark ? '#7393FF' : '#1E40AF')
       );
-      uniforms.uBaseOpacity.value = isDark ? 0.34 : 0.36;
+      uniforms.uBaseOpacity.value = isDark ? 0.34 : 0.32;
     };
     syncTheme();
     window.addEventListener('elianb-theme-change', syncTheme);

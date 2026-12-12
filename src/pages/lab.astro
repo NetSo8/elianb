@@ -1,8 +1,6 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
 import InferenceBench from '../components/InferenceBench.astro';
-import MeshBand3D from '../components/MeshBand3D.astro';
-import NeuralDataSculpture from '../components/NeuralDataSculpture.astro';
 
 const explorations = [
   {
@@ -51,25 +49,22 @@ const explorations = [
     </div>
   </section>
 
-  <!-- SCULPTURE 3D MONUMENTALE PILOTÉE AU SCROLL (STYLE APPLE) -->
-  <section class="border-t border-line">
-    <NeuralDataSculpture />
-  </section>
+  <!-- GRAPHE 3D DE PIPELINE DE DONNÉES -->
+  
 
-  <!-- VISUEL MACRO ASYMÉTRIQUE (PARALLAXE FLUIDE) -->
+  <!-- VISUEL MACRO SILICIUM -->
   <section class="py-16 sm:py-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="scroll-parallax-frame aspect-[16/9] bg-surface lg:col-span-9 lg:col-start-4">
+        <div class="aspect-[16/9] overflow-hidden border border-line bg-surface lg:col-span-9 lg:col-start-4">
           <img
-            src="/images/editorial-data-flow.jpg"
-            alt="Strates de verre cannelé translucide et pierre calcaire traversées par un fin faisceau bleu encre"
+            src="/images/lab-silicon.webp"
+            alt="Macro photographie d'un wafer en silicium sombre illustrant le laboratoire R&D"
             width="1376"
             height="768"
             loading="eager"
             decoding="async"
-            data-parallax-speed="28"
-            class="scroll-parallax-img h-full w-full object-cover"
+            class="h-full w-full object-cover"
           />
         </div>
       </div>
@@ -141,7 +136,7 @@ const explorations = [
   </section>
 
   <!-- BANDEAU 3D DE TRANSITION (100vw × 24vh) -->
-  <MeshBand3D />
+  
 
   <!-- PASSERELLE VERS LES SERVICES ENTREPRISE -->
   <section class="py-24 sm:py-28 lg:py-36">
@@ -159,14 +154,14 @@ const explorations = [
         <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
           <a
             href="/services/automatisation-ia-pme"
-            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             <span>Automatisation IA pour PME</span>
             <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
           <a
             href="/contact"
-            class="btn-tactile inline-flex items-center justify-center rounded-lg bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+            class="btn-tactile inline-flex items-center justify-center rounded-md bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
           >
             Me contacter
           </a>

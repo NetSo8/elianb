@@ -1,0 +1,87 @@
+---
+// Schémas techniques SVG plats (1px, Geist Mono, brutalisme informatique)
+// Remplace les photos d'architecture/déco par des diagrammes d'architecture logicielle précis.
+interface Props {
+  variant: 'dev' | 'ia' | 'formation';
+}
+const { variant } = Astro.props;
+---
+
+<div class="w-full border border-line bg-surface p-5 sm:p-6" aria-hidden="true">
+  {variant === 'dev' && (
+    <svg viewBox="0 0 640 220" class="h-auto w-full" fill="none">
+      <g stroke="var(--border-subtle)" stroke-width="1">
+        <!-- Sources -->
+        <rect x="16" y="24" width="148" height="44" fill="var(--bg-canvas)" />
+        <rect x="16" y="88" width="148" height="44" fill="var(--bg-canvas)" />
+        <rect x="16" y="152" width="148" height="44" fill="var(--bg-canvas)" />
+        <!-- Base SQL unifiée -->
+        <rect x="236" y="64" width="168" height="92" fill="var(--bg-canvas)" stroke="var(--cta-text)" />
+        <!-- Sorties -->
+        <rect x="476" y="42" width="148" height="54" fill="var(--bg-canvas)" />
+        <rect x="476" y="124" width="148" height="54" fill="var(--bg-canvas)" />
+        <!-- Connecteurs orthogonaux -->
+        <path d="M164 46 H200 V92 H236" />
+        <path d="M164 110 H236" />
+        <path d="M164 174 H200 V128 H236" />
+        <path d="M404 96 H440 V69 H476" stroke="var(--cta-text)" />
+        <path d="M404 124 H440 V151 H476" stroke="var(--cta-text)" />
+      </g>
+      <g fill="var(--text-primary)" font-family="Geist Mono, monospace" font-size="11">
+        <text x="28" y="50">EXCEL / CSV</text>
+        <text x="28" y="114">ERP / GESTION</text>
+        <text x="28" y="178">BOÎTE MAIL</text>
+        <text x="252" y="104" fill="var(--cta-text)" font-weight="500">BASE SQL UNIFIÉE</text>
+        <text x="252" y="124" fill="var(--text-muted)" font-size="10">SCHÉMA STRICT · 1 SOURCE</text>
+        <text x="490" y="73">INTERFACE MÉTIER</text>
+        <text x="490" y="155">EXPORT &amp; API</text>
+      </g>
+    </svg>
+  )}
+
+  {variant === 'ia' && (
+    <svg viewBox="0 0 640 220" class="h-auto w-full" fill="none">
+      <g stroke="var(--border-subtle)" stroke-width="1">
+        <rect x="16" y="64" width="156" height="92" fill="var(--bg-canvas)" />
+        <rect x="232" y="44" width="176" height="132" fill="var(--bg-canvas)" stroke="var(--cta-text)" />
+        <rect x="468" y="64" width="156" height="92" fill="var(--bg-canvas)" />
+        <path d="M172 110 H232" />
+        <path d="M408 110 H468" stroke="var(--cta-text)" />
+      </g>
+      <g fill="var(--text-primary)" font-family="Geist Mono, monospace" font-size="11">
+        <text x="30" y="102">DOCUMENT ENTRANT</text>
+        <text x="30" y="122" fill="var(--text-muted)" font-size="10">PDF · DEVIS · EMAIL</text>
+
+        <text x="248" y="84" fill="var(--cta-text)" font-weight="500">GARDE-FOU CODE</text>
+        <text x="248" y="108" fill="var(--text-secondary)" font-size="10">[1] MASQUAGE DONNÉES</text>
+        <text x="248" y="128" fill="var(--text-secondary)" font-size="10">[2] CONTRÔLE RÈGLES</text>
+        <text x="248" y="148" fill="var(--text-secondary)" font-size="10">[3] VALIDATION HUMAINE</text>
+
+        <text x="482" y="102">SORTIE STRUCTURÉE</text>
+        <text x="482" y="122" fill="var(--text-muted)" font-size="10">FICHE PRÊTE · ZÉRO RESSAISIE</text>
+      </g>
+    </svg>
+  )}
+
+  {variant === 'formation' && (
+    <svg viewBox="0 0 640 220" class="h-auto w-full" fill="none">
+      <g stroke="var(--border-subtle)" stroke-width="1">
+        <rect x="16" y="64" width="164" height="92" fill="var(--bg-canvas)" />
+        <rect x="238" y="64" width="164" height="92" fill="var(--bg-canvas)" stroke="var(--cta-text)" />
+        <rect x="460" y="64" width="164" height="92" fill="var(--bg-canvas)" />
+        <path d="M180 110 H238" />
+        <path d="M402 110 H460" stroke="var(--cta-text)" />
+      </g>
+      <g fill="var(--text-primary)" font-family="Geist Mono, monospace" font-size="11">
+        <text x="30" y="102">CADRE RGPD</text>
+        <text x="30" y="122" fill="var(--text-muted)" font-size="10">RÈGLES &amp; CONFIDENTIALITÉ</text>
+
+        <text x="252" y="102" fill="var(--cta-text)" font-weight="500">CAS MÉTIER RÉELS</text>
+        <text x="252" y="122" fill="var(--text-muted)" font-size="10">VOS DOSSIERS · ATELIERS</text>
+
+        <text x="474" y="102">AUTONOMIE ÉQUIPE</text>
+        <text x="474" y="122" fill="var(--text-muted)" font-size="10">TRAMES INTERNES VALIDÉES</text>
+      </g>
+    </svg>
+  )}
+</div>

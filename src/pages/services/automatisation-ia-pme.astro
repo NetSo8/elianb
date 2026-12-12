@@ -1,7 +1,7 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
-import MeshBand3D from '../../components/MeshBand3D.astro';
+import TechDiagram from '../../components/TechDiagram.astro';
 
 const useCases = [
   {
@@ -120,13 +120,13 @@ const faqSchema = {
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/contact?sujet=ia"
-              class="btn-tactile inline-flex items-center justify-center rounded-lg bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+              class="btn-tactile inline-flex items-center justify-center rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
             >
               Identifier mes gains de temps IA
             </a>
             <a
               href="/services/formation-ia-entreprise"
-              class="btn-tactile inline-flex items-center justify-center rounded-lg bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+              class="btn-tactile inline-flex items-center justify-center rounded-md bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
             >
               Voir aussi : Formation IA équipes →
             </a>
@@ -136,23 +136,10 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- VISUEL ÉDITORIAL ORGANIQUE ASYMÉTRIQUE (PARALLAXE FLUIDE) -->
-  <section class="pb-20 sm:pb-28">
+  <!-- SCHÉMA D'ARCHITECTURE TECHNIQUE SVG -->
+  <section class="pb-16 sm:pb-24">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="scroll-parallax-frame aspect-[16/9] bg-surface lg:col-span-10 lg:col-start-2">
-          <img
-            src="/images/editorial-ia.jpg"
-            alt="Prisme en verre optique organique et onde de verre dépoli réfractant un fin faisceau bleu encre sur pierre claire"
-            width="1376"
-            height="768"
-            loading="eager"
-            decoding="async"
-            data-parallax-speed="28"
-            class="scroll-parallax-img h-full w-full object-cover"
-          />
-        </div>
-      </div>
+      <TechDiagram variant="ia" />
     </div>
   </section>
 
@@ -193,94 +180,39 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- MINI-COMPARATEUR INTERACTIF : CHATGPT BRUT VS HARNAIS IA ENCADRÉ -->
-  <section class="py-24 sm:py-28">
+  <!-- COMMENT UN MODÈLE EST ENCADRÉ EN PRODUCTION (3 RÈGLES CONCRÈTES) -->
+  <section class="border-t border-line py-24 sm:py-28">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28 lg:col-span-5">
           <h2 class="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            ChatGPT brut vs Automatisation IA encadrée.
+            Comment vos flux IA restent fiables et vérifiables.
           </h2>
           <p class="mt-4 max-w-[42ch] text-base leading-relaxed text-ink-secondary">
-            Sur un même appel d'offres PDF de 40 pages, comparez la fiabilité d'un simple chat avec celle d'un harnais IA vérifié.
+            Un modèle de langage n'est jamais laissé en roue libre : il est encadré par des règles strictes écrites en code.
           </p>
-          <div class="mt-8 inline-flex bg-surface p-1.5" role="tablist" aria-label="Comparer ChatGPT brut et Automatisation IA encadrée">
-            <button
-              type="button"
-              id="ia-tab-raw"
-              role="tab"
-              aria-selected="false"
-              class="min-h-10 cursor-pointer rounded-lg px-5 py-2 text-xs font-semibold text-ink-secondary transition-colors hover:text-ink"
-            >
-              ChatGPT brut
-            </button>
-            <button
-              type="button"
-              id="ia-tab-harness"
-              role="tab"
-              aria-selected="true"
-              class="min-h-10 cursor-pointer rounded-lg bg-cta px-5 py-2 text-xs font-semibold text-cta-ink transition-colors"
-            >
-              IA encadrée (fiche métier)
-            </button>
-          </div>
         </div>
 
-        <div class="bg-surface p-8 sm:p-10 lg:col-span-7">
-          <div id="ia-panel-raw" class="hidden space-y-4">
-            <p class="font-mono text-xs text-ink-muted">ChatGPT brut · Réponse variable, sans source ni contrôle</p>
-            <p class="bg-canvas p-5 text-sm leading-relaxed text-ink-secondary">
-              « D'après votre document, le délai semble être d'environ 30 jours et le montant estimé autour de 14 500 € HT. N'hésitez pas à vérifier les pénalités de retard. »
+        <ol class="divide-y divide-line border-t border-b border-line lg:col-span-7">
+          <li class="py-7">
+            <p class="font-mono text-xs text-cta-text">[01] RÈGLES DE VALIDATION EN CODE</p>
+            <p class="mt-2 text-base leading-relaxed text-ink-secondary">
+              Chaque montant, date ou référence extrait est vérifié automatiquement par du code. Si une donnée manque ou est incohérente, le système la signale au lieu d'inventer.
             </p>
-            <p class="text-xs text-ink-muted">
-              Risque : aucune page citée, montant approximatif, document copié dans un outil grand public.
+          </li>
+          <li class="py-7">
+            <p class="font-mono text-xs text-cta-text">[02] AUCUN COMPTE GRAND PUBLIC</p>
+            <p class="mt-2 text-base leading-relaxed text-ink-secondary">
+              Vos documents ne transitent pas par des interfaces grand public : les données sensibles sont protégées et isolées sur une infrastructure maîtrisée.
             </p>
-          </div>
-          <div id="ia-panel-harness" class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono text-xs text-ink-muted">FICHE EXTRAITE · APPEL D'OFFRES #2026-084</p>
-              <span class="bg-canvas px-3 py-1 font-mono text-[11px] text-ink">
-                Source : CCTP.pdf — p. 12, art. 4.2
-              </span>
-            </div>
-
-            <div class="divide-y divide-line overflow-hidden bg-canvas">
-              <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <div>
-                  <p class="text-xs text-ink-muted">Délai d'exécution</p>
-                  <p class="mt-0.5 font-display text-sm font-semibold text-ink">21 jours ouvrés</p>
-                </div>
-                <span class="bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                  Vérifié
-                </span>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <div>
-                  <p class="text-xs text-ink-muted">Montant plafond HT</p>
-                  <p class="mt-0.5 font-display text-sm font-semibold text-ink">14 800 € HT</p>
-                </div>
-                <span class="bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                  Vérifié
-                </span>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <div>
-                  <p class="text-xs text-ink-muted">Pénalités de retard</p>
-                  <p class="mt-0.5 font-display text-sm font-semibold text-ink">Information absente du document</p>
-                </div>
-                <span class="bg-amber-500/15 px-3 py-1 font-mono text-[11px] font-medium text-amber-800 dark:text-amber-300">
-                  À vérifier
-                </span>
-              </div>
-            </div>
-
-            <p class="text-xs text-ink-secondary">
-              Contrôle : champs vérifiés par du code, citation exacte de la page source, données 100 % confidentielles.
+          </li>
+          <li class="py-7">
+            <p class="font-mono text-xs text-cta-text">[03] CONTRÔLE HUMAIN SYSTÉMATIQUE</p>
+            <p class="mt-2 text-base leading-relaxed text-ink-secondary">
+              Le système prépare le travail (fiche de chiffrage, brouillon, synthèse), mais vos équipes conservent la validation finale en un clic.
             </p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -313,7 +245,7 @@ const faqSchema = {
   </section>
 
   <!-- BANDEAU 3D DE TRANSITION (100vw × 24vh) -->
-  <MeshBand3D />
+  
 
   <!-- SOUVERAINETÉ & APPROCHE HONNÊTE -->
   <section class="pb-28 lg:pb-36">
@@ -341,7 +273,7 @@ const faqSchema = {
           </p>
           <a
             href="/contact?sujet=ia"
-            class="btn-tactile mt-8 inline-flex w-full items-center justify-center rounded-lg bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+            class="btn-tactile mt-8 inline-flex w-full items-center justify-center rounded-md bg-cta px-6 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
             Réserver un point sur vos cas d'usage →
           </a>
