@@ -5,35 +5,35 @@ import { SITE_URL } from '../config/site';
 
 const principles = [
   {
-    title: 'Code natif & sobriété',
-    body: "Un bon logiciel se fait oublier : développé en C# / .NET ou dans l'outil le plus adapté, il démarre vite, reste léger en mémoire et tourne proprement sur vos postes.",
+    title: 'Sobriété & performance réelle',
+    body: "Un bon outil se fait oublier : site web léger, logiciel de bureau en C# / .NET ou portail interne, il charge vite, reste simple à maintenir et fonctionne sans lourdeur.",
   },
   {
-    title: 'Solutions locales & simples',
-    body: "Vos fichiers, sauvegardes et petits outils restent sous votre contrôle, sur vos postes Windows, sans dépendance cloud inutile ni abonnement superflu.",
+    title: 'Propriété totale & zéro abonnement inutile',
+    body: "Votre site web, votre nom de domaine, vos fichiers, sauvegardes et outils métier restent sous votre contrôle, sans location d'agence ni licence superflue.",
   },
   {
     title: 'Maintenance claire & documentée',
-    body: "Chaque intervention système ou dépannage est expliquée simplement et documentée. L'objectif est que votre parc reste stable dans la durée.",
+    body: "Chaque intervention sur vos postes Windows ou votre site est expliquée simplement et documentée. L'objectif est que votre environnement reste stable dans la durée.",
   },
   {
     title: 'Travail en direct, sans intermédiaire',
-    body: "Vous échangez du premier diagnostic jusqu'à la mise en service avec la personne qui intervient réellement sur vos postes ou votre code.",
+    body: "Vous échangez du premier diagnostic jusqu'à la mise en service avec la personne qui intervient réellement sur vos postes, votre site ou votre code.",
   },
 ];
 
 const shifts = [
   {
-    before: 'Des postes lents, des pannes récurrentes et des sauvegardes jamais vérifiées.',
-    after: 'Un parc suivi, optimisé et des sauvegardes fiables testées.',
+    before: 'Un site lent, mal entretenu ou loué chaque mois à une agence sans en être propriétaire.',
+    after: 'Un site rapide, sobre et 100 % à votre nom, facile à faire vivre.',
   },
   {
-    before: 'Des fichiers Excel bricolés ou des logiciels génériques facturés chaque mois par poste.',
-    after: 'Un outil natif sur-mesure, rapide, local et qui vous appartient.',
+    before: 'Des fichiers Excel bricolés ou des logiciels génériques facturés chaque mois par utilisateur.',
+    after: 'Un outil métier sur-mesure, rapide, adapté à vos usages et qui vous appartient.',
   },
   {
-    before: 'Des tickets support impersonnels et un jargon technique incompréhensible.',
-    after: 'Un interlocuteur technique direct, un diagnostic clair et des actions concrètes.',
+    before: 'Des postes lents, des sauvegardes jamais vérifiées et un support impersonnel.',
+    after: 'Un parc suivi, des sauvegardes locales fiables et un interlocuteur technique direct.',
   },
 ];
 
@@ -42,7 +42,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Technicien informatique & développeur d’outils Windows indépendant',
+  jobTitle: 'Technicien informatique et développeur indépendant',
   url: `${SITE_URL}/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -57,8 +57,8 @@ const personSchema = {
 ---
 
 <Layout
-  title="À propos · Elian Bourdil, outils Windows & maintenance | ELIAN B."
-  description="Elian Bourdil, technicien informatique et développeur d'outils Windows indépendant près de Perpignan (66) : petits logiciels C# / .NET, scripts PowerShell et maintenance fiable."
+  title="À propos · Elian Bourdil, développeur & technicien (66)"
+  description="Elian Bourdil, technicien informatique et développeur indépendant près de Perpignan (66) : sites web sobres, outils métier sur-mesure et maintenance Windows."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -71,10 +71,10 @@ const personSchema = {
             Rigueur technique et travail en direct.
           </h1>
           <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Technicien informatique et développeur d'outils Windows indépendant basé près de Perpignan (66), j'interviens dans les Pyrénées-Orientales et à distance partout en France.
+            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Technicien informatique et développeur indépendant basé près de Perpignan (66), j'interviens sur site dans les Pyrénées-Orientales et à distance partout en France.
           </p>
           <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
-            Mon approche est pragmatique : concevoir des outils locaux simples (notamment en C# / .NET), automatiser les tâches répétitives sous Windows et assurer une maintenance informatique claire et honnête.
+            Mon approche est pragmatique : livrer des outils propres, rapides, sobres et durables — qu'il s'agisse d'un site web, d'un outil métier sur-mesure ou de la maintenance de vos postes Windows.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ const personSchema = {
           <div class="curtain-reveal relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-surface p-8 text-center">
             <img
               src="/images/elian-bourdil.webp"
-              alt="Elian Bourdil, ingénieur logiciel indépendant à Perpignan"
+              alt="Elian Bourdil, technicien informatique et développeur indépendant à Perpignan"
               width="800"
               height="1000"
               loading="eager"

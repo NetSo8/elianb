@@ -6,41 +6,41 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 
 const services = [
   {
-    id: 'native',
-    title: 'Développement logiciel natif',
-    subtitle: 'Applications Windows en C# / .NET et outils locaux sur-mesure.',
+    id: 'web',
+    title: 'Création & maintenance de sites web',
+    subtitle: 'Sites rapides, sobres et 100 % propriétaires (sur-mesure ou WordPress).',
+    href: '/services/creation-maintenance-site-web',
+    image: '/images/studio-local-ai.jpg',
+    alt: 'Composition minimaliste sombre illustrant la création et la maintenance de sites web rapides',
+    detail:
+      "Sites vitrines rapides, optimisation pour le référencement local, reprise de sites lents et maintenance claire, sans abonnement d'agence ni frais cachés.",
+  },
+  {
+    id: 'outils',
+    title: 'Outils métier & logiciels sur-mesure',
+    subtitle: 'Applications web légères ou logiciels de bureau conçus autour de vos usages.',
     href: '/services/developpement-csharp-dotnet',
     image: '/images/studio-native.jpg',
     alt: 'Macro brutaliste d’ailettes de dissipateur en aluminium brossé et blocs de silicium graphite',
     detail:
-      "Des applications rapides, légères et autonomes installées sur vos machines : traitement de fichiers, utilitaires internes, connexion à vos bases de données et outils existants.",
-  },
-  {
-    id: 'system',
-    title: 'Automatisation & systèmes Windows',
-    subtitle: 'Scripts PowerShell, sauvegardes locales et configuration de postes.',
-    href: '/services/ingenierie-systeme-microsoft',
-    image: '/images/studio-local-ai.jpg',
-    alt: 'Macro brutaliste de lames de serveur anodisées sombres et fibre optique réfractant un fin rayon bleu outremer',
-    detail:
-      "Automatisation des tâches répétitives, scripts PowerShell, sauvegardes simples et fiables, et configuration propre de vos postes Windows.",
+      "Remplacement de tableurs fragiles, petits portails internes, automatisation de fichiers et connexions à vos bases de données, sans abonnement par utilisateur.",
   },
   {
     id: 'maintenance',
-    title: 'Maintenance informatique',
-    subtitle: 'Dépannage, audit de postes, optimisation et gestion de parc PME.',
+    title: 'Maintenance informatique & audit Windows',
+    subtitle: 'Dépannage, préparation de postes, sauvegardes locales et petits scripts.',
     href: '/services/maintenance-audit-systeme',
     image: '/images/studio-advisory.jpg',
     alt: 'Composition brutaliste de plaques de silicium gravées, fixations acier et blocs de châssis aluminium',
     detail:
-      "Maintenance matérielle et logicielle pour indépendants et PME, diagnostic clair, optimisation des performances et interlocuteur technique direct.",
+      "Maintenance matérielle et logicielle pour indépendants et PME, sauvegardes sur disque ou NAS, optimisation Windows et interlocuteur technique direct.",
   },
 ];
 ---
 
 <Layout
-  title="Outils Windows C#, automatisation & maintenance | Elian Bourdil"
-  description="Elian Bourdil — Développement de petits logiciels Windows en C# / .NET, automatisation PowerShell et maintenance informatique pour indépendants et TPE/PME. Perpignan (66) & distance France."
+  title="Sites web, outils métier & maintenance Windows | Elian Bourdil"
+  description="Elian Bourdil, technicien informatique et développeur indépendant près de Perpignan (66) : sites web sobres, outils métier sur-mesure et maintenance Windows."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO MONUMENTAL (TOPOGRAPHIE 3D ISO-CONTOURS + CONSTELLATION) -->
@@ -55,12 +55,12 @@ const services = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
         <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Systèmes fiables{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">et logiciels natifs.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Des outils propres,{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">rapides et durables.</span></span>
         </h1>
 
         <p class="mt-9 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Petits logiciels Windows en C# / .NET, automatisation de tâches et maintenance informatique. Des outils simples, locaux et pratiques, sans intermédiaire.
+          Sites web sobres, outils métier sur-mesure et maintenance informatique Windows. Sans usine à gaz ni abonnement inutile, près de Perpignan (66) et à distance en France.
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -162,10 +162,10 @@ const services = [
             Des postes stables, des outils rapides et des données chez vous.
           </h2>
           <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Qu'il s'agisse de maintenir un parc informatique, de structurer un serveur local ou de développer une application Windows en C# / .NET, l'objectif reste le même : la fiabilité au quotidien.
+            Qu'il s'agisse de créer ou maintenir un site web, de concevoir un outil métier sur-mesure ou d'entretenir vos postes Windows, l'objectif reste le même : la fiabilité au quotidien.
           </p>
           <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Pas d'usine à gaz ni d'abonnement caché par poste. Des environnements propres, documentés et pensés pour tourner sans friction sur votre matériel.
+            Pas d'usine à gaz ni d'abonnement inutile. Des solutions propres, documentées et 100 % à vous, pensées pour durer sans friction.
           </p>
           <div class="mt-9">
             <a href="/a-propos" class="kinetic-link text-sm font-bold text-ink">
@@ -265,7 +265,7 @@ const services = [
           Parlons de votre besoin.
         </h2>
         <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-          Écrivez-moi directement pour faire le point sur votre parc informatique, votre infrastructure ou votre projet logiciel. Réponse claire sous 24h ouvrées.
+          Écrivez-moi directement pour faire le point sur votre site web, votre besoin d'outil sur-mesure ou votre parc informatique. Réponse claire sous 24h ouvrées.
         </p>
 
         <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">

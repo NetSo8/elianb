@@ -9,6 +9,7 @@ const excludedFromSitemap = [
   '/services/automatisation-ia-pme',
   '/services/formation-ia-entreprise',
   '/services/integration-ia-harnais',
+  '/services/ingenierie-systeme-microsoft',
 ];
 
 export default defineConfig({
