@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy:ftp": "node scripts/deploy-ftp.mjs",
+    "deploy": "npm run build && npm run deploy:ftp"
   },
   "keywords": [],
   "author": "",
