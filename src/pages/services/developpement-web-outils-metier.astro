@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+import { SITE_URL } from '../../config/site';
+
+const prestations = [
+  {
+    title: 'Sites web rapides, légers et sans dette technique',
+    description:
+      "Conception de sites professionnels sobres, performants et 100 % propriétaires. Pas de thème surchargé ni d'empilement de plugins fragiles : un code propre, rapide à charger et simple à faire évoluer.",
+  },
+  {
+    title: 'Applications métier sur-mesure & backends fiables',
+    description:
+      "Développement de portails internes, outils de gestion, interfaces de saisie et APIs robustes adaptés à vos règles métier réelles, pour remplacer les tableurs fragiles ou les logiciels génériques mal ajustés.",
+  },
+  {
+    title: 'Logiciels locaux natifs (Windows / Linux)',
+    description:
+      "Conception d'applications exécutées localement sur vos machines ou votre réseau interne, sans dépendance cloud inutile ni abonnement mensuel par utilisateur. Vos données restent sur votre infrastructure.",
+  },
+  {
+    title: 'Connecteurs & automatisation de flux internes',
+    description:
+      "Liaison fiable entre vos outils existants (ERP, CRM, bases de données, exports comptables, traitement automatisé de fichiers CSV/PDF/XML) pour supprimer les ressaisies manuelles sources d'erreurs.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Pourquoi choisir un outil sur-mesure plutôt qu’un SaaS générique ?',
+    answer:
+      "Un SaaS est pertinent quand votre besoin est standard. Dès que vous payez des licences par utilisateur pour n'utiliser que 15 % des fonctions, ou que vos équipes contournent le logiciel avec des fichiers Excel, un outil interne ciblé devient plus rentable, plus rapide et 100 % adapté à votre fonctionnement.",
+  },
+  {
+    question: 'Sommes-nous propriétaires du code source et de l’hébergement ?',
+    answer:
+      "Oui, intégralement. Le dépôt de code, le nom de domaine, les bases de données et l'hébergement restent à votre nom. Vous ne dépendez d'aucune location d'agence ni d'un verrouillage propriétaire.",
+  },
+  {
+    question: 'Pouvez-vous connecter un nouvel outil à notre ERP ou CRM existant ?',
+    answer:
+      "Oui, dès lors que votre outil expose une API, une base de données accessible ou des exports structurés. L'objectif est de s'intégrer proprement à votre existant sans tout remettre à plat.",
+  },
+  {
+    question: 'Comment se déroule un projet concret ?',
+    answer:
+      "On commence par un cadrage écrit précis du besoin et des contraintes techniques, suivi d'un devis au forfait clair. Le développement avance par livraisons testables sur vos cas réels, avec documentation technique à la clé.",
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Développement Web & Outils Métier',
+  serviceType: 'Développement web, applications métier sur-mesure, logiciels locaux natifs et connecteurs internes',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Pyrénées-Orientales (66)', 'Occitanie', 'France'],
+  url: `${SITE_URL}/services/developpement-web-outils-metier`,
+  description:
+    "Sites web rapides sans dette technique, applications métier sur-mesure, logiciels locaux natifs Windows/Linux et connecteurs ERP/CRM pour PME.",
+};
+---
+
+<Layout
+  title="Développement Web & Outils Métier (PME) | Elian Bourdil"
+  description="Sites web rapides sans dette technique, applications métier sur-mesure, logiciels locaux natifs (Windows/Linux) et automatisation de flux internes pour PME."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/studio-native.jpg"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Pilier 01 · Ingénierie logicielle</p>
+          <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Développement Web &amp; Outils Métier.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Sites web rapides et légers, applications métier sur-mesure, logiciels locaux natifs et connecteurs internes conçus pour durer sans dette technique.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact">
+              <span>Discuter d'un projet</span>
+            </MagneticButton>
+            <a href="/services/integration-ia-pme" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Intégration &amp; Hygiène IA →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Des logiciels adaptés à vos flux réels.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Code lisible, déploiement maîtrisé et propriété totale : vous investissez dans un actif durable plutôt que dans des abonnements empilés.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            prestations.map((p) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {p.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {p.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Questions fréquentes — Web & Outils Métier" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Un site ou un outil métier à concevoir ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Présentez-moi votre contexte et vos contraintes par écrit. Réponse technique claire sous 24h ouvrées.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

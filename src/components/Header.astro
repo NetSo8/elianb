@@ -4,21 +4,21 @@ const pathname = Astro.url.pathname;
 const serviceLinks = [
   {
     code: '01',
-    label: 'Outils métier & logiciels sur-mesure',
-    short: 'Applications web légères ou bureau natif (C# / .NET), sans abonnement par utilisateur',
-    href: '/services/developpement-csharp-dotnet',
+    label: 'Développement Web & Outils Métier',
+    short: 'Sites rapides, applications métier sur-mesure et connecteurs internes',
+    href: '/services/developpement-web-outils-metier',
   },
   {
     code: '02',
-    label: 'Maintenance informatique & audit Windows',
-    short: 'Dépannage, préparation de postes, sauvegardes locales et scripts',
-    href: '/services/maintenance-audit-systeme',
+    label: 'Intégration & Hygiène IA pour PME',
+    short: 'IA locale on-premise, cadrage Shadow AI et RAG cloisonné',
+    href: '/services/integration-ia-pme',
   },
   {
     code: '03',
-    label: 'Création & maintenance de sites web',
-    short: 'Sites rapides, sobres et 100 % propriétaires, création ou reprise',
-    href: '/services/creation-maintenance-site-web',
+    label: 'Architecture & Fiabilisation Système',
+    short: 'Audit pragmatique, outils auto-hébergés et automatisation critique',
+    href: '/services/architecture-fiabilisation-systeme',
   },
 ];
 
@@ -99,6 +99,16 @@ const isActive = (href: string) =>
             </div>
           </div>
         </div>
+
+        <a
+          href="/lab"
+          class:list={[
+            'text-sm font-normal transition-colors',
+            isActive('/lab') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+          ]}
+        >
+          Lab &amp; Notes
+        </a>
 
         <a
           href="/realisations"
@@ -250,6 +260,9 @@ const isActive = (href: string) =>
               }
             </div>
             <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
+              <a href="/lab" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
+                Lab &amp; Notes
+              </a>
               <a href="/realisations" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
                 Réalisations
               </a>

@@ -5,6 +5,9 @@ import { SITE_URL, SITE_BASE } from './src/config/site.ts';
 
 const excludedFromSitemap = [
   '/maintenance',
+  '/services/creation-maintenance-site-web',
+  '/services/developpement-csharp-dotnet',
+  '/services/maintenance-audit-systeme',
   '/services/developpement-logiciel',
   '/services/automatisation-ia-pme',
   '/services/formation-ia-entreprise',
