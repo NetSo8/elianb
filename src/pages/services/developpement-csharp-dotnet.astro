@@ -1,20 +1,147 @@
 ﻿---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 import { SITE_URL } from '../../config/site';
-const target = '/services/developpement-web-outils-metier';
-const canonical = `${SITE_URL}${target}`;
+
+const useCases = [
+  {
+    title: 'Remplacement de tableurs fragiles & gestion interne',
+    description:
+      "Conception d'outils métier sur-mesure (web légers ou logiciels de bureau) pour remplacer des fichiers Excel devenus ingérables : suivi de dossiers, devis, stocks ou génération de documents.",
+  },
+  {
+    title: 'Petits portails internes & interfaces claires',
+    description:
+      "Des applications ciblées sur vos usages réels, accessibles sur vos postes ou en interne sans surcharge fonctionnelle ni abonnement mensuel facturé par utilisateur.",
+  },
+  {
+    title: 'Automatisation de traitement de fichiers',
+    description:
+      "Import, nettoyage, conversion ou contrôle automatique de lots de fichiers (CSV, Excel, PDF, XML) pour supprimer les tâches répétitives et éviter les erreurs de recopie.",
+  },
+  {
+    title: 'Connexion à vos bases de données & outils existants',
+    description:
+      "Passerelles propres entre vos bases SQL, vos dossiers et vos logiciels actuels. La technique (C# / .NET, technologies web légères, SQL) est choisie selon votre besoin concret, pas l'inverse.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Pourquoi choisir un outil sur-mesure plutôt qu’un logiciel par abonnement ?',
+    answer:
+      "Un outil conçu autour de votre activité fait exactement ce dont vous avez besoin, sans fonctions inutiles ni licence mensuelle par utilisateur. Il reste rapide, local-first quand c'est pertinent, et vous appartient.",
+  },
+  {
+    question: 'Logiciel de bureau (C# / .NET) ou outil web léger : comment choisissez-vous ?',
+    answer:
+      "Tout dépend de votre usage : un logiciel de bureau en C# / .NET est idéal pour travailler vite en local sur vos fichiers Windows, tandis qu'une interface web légère convient mieux si plusieurs personnes doivent y accéder depuis différents appareils.",
+  },
+  {
+    question: 'Est-ce que je suis propriétaire du code source ?',
+    answer:
+      "Oui, intégralement. Le code source, les instructions de déploiement et la documentation vous sont remis à la livraison.",
+  },
+  {
+    question: 'Comment est facturé un projet d’outil sur-mesure ?',
+    answer:
+      "Chaque projet fait l'objet d'un forfait clair défini après un premier cadrage écrit. Vous savez exactement ce qui est livré, dans quel délai et à quel prix avant de démarrer.",
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Outils métier et logiciels sur-mesure',
+  serviceType: 'Développement d’outils métier web légers et logiciels de bureau (C# / .NET, SQL)',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Pyrénées-Orientales (66)', 'Occitanie', 'France'],
+  url: `${SITE_URL}/services/developpement-csharp-dotnet`,
+  description:
+    "Conception d'outils métier et logiciels sur-mesure (web légers ou bureau en C# / .NET) : remplacement de tableurs, traitement de fichiers et connexions SQL sans abonnement.",
+};
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={canonical} />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <title>Redirection vers Développement Web &amp; Outils Métier | ELIAN B.</title>
-  </head>
-  <body>
-    <p>Cette page a été déplacée vers <a href={target}>Développement Web &amp; Outils Métier</a>.</p>
-    <script is:inline define:vars={{ target }}>window.location.replace(target);</script>
-  </body>
-</html>
+<Layout
+  title="Outils métier & logiciels sur-mesure (66) | ELIAN B."
+  description="Développement d'outils métier sur-mesure (web légers ou bureau C# / .NET) : remplacement de tableurs, traitement de fichiers et connexions BDD. Perpignan & France."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Développement sur-mesure · Web léger &amp; bureau</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Des outils métier rapides, simples et à vous.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Applications web légères ou logiciels de bureau (notamment en C# / .NET) conçus autour de votre activité : locaux, rapides, connectés à vos données et sans abonnement par utilisateur.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact">
+              <span>Écrire un message</span>
+            </MagneticButton>
+            <a href="/services/creation-maintenance-site-web" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Sites web &amp; maintenance →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Des outils pensés pour votre quotidien.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            La technologie s'efface devant le résultat : des logiciels sobres, fiables et adaptés à votre façon de travailler.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            useCases.map((uc) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {uc.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {uc.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Questions fréquentes sur les outils métier sur-mesure" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Un outil métier à concevoir ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Écrivez-moi pour présenter votre besoin concret et recevoir un cadrage forfaitaire clair.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -2,108 +2,70 @@
 import Layout from '../layouts/Layout.astro';
 import InferenceBench from '../components/InferenceBench.astro';
 
-interface NoteFrontmatter {
-  title: string;
-  date: string;
-  category: string;
-  summary: string;
-  draft?: boolean;
-}
-
-interface NoteModule {
-  frontmatter: NoteFrontmatter;
-  Content: any;
-}
-
-const noteModules = import.meta.glob<NoteModule>('../content/notes/*.md', { eager: true });
-const publishedNotes = Object.values(noteModules)
-  .filter((mod) => !mod.frontmatter?.draft)
-  .sort((a, b) => (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''));
-
 const explorations = [
   {
     title: 'Inférence IA locale & quantification',
     summary:
-      "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale ou serveur dédié, sans cloud externe. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour savoir quand un modèle compact suffit à traiter des documents d'entreprise en toute confidentialité.",
-    href: '/services/integration-ia-pme',
-    linkLabel: 'Voir Intégration & Hygiène IA',
+      "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale, sans cloud externe. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour savoir quand un modèle compact suffit à traiter des documents d'entreprise en toute confidentialité.",
+    href: '/services/developpement-csharp-dotnet',
+    linkLabel: 'Voir les outils métier sur-mesure',
   },
   {
-    title: 'Sécurité pragmatique des intégrations IA',
+    title: 'Outils locaux haute performance & sobriété mémoire',
     summary:
-      "Expérimentations concrètes sur les points de défaillance courants : fuites de contexte entre utilisateurs dans un RAG, injections de prompts basiques via des documents ingérés, et filtrage/pseudonymisation avant envoi vers une API externe.",
-    href: '/services/integration-ia-pme',
-    linkLabel: 'Découvrir le cadrage IA pour PME',
+      "Conception d'utilitaires systèmes, moteurs d'indexation instantanés et pipelines de traitement optimisés (C++20 / TypeScript) pour démarrer en quelques millisecondes, afin de bâtir des applications métier rapides et sobres en hébergement.",
+    href: '/services/developpement-csharp-dotnet',
+    linkLabel: 'Découvrir le développement sur-mesure',
   },
   {
-    title: 'Ingénierie logicielle sobre & outils locaux',
+    title: 'Prototypes d’agents & harnais déterministes',
     summary:
-      "Conception d'outils métier rapides, services auto-hébergés et pipelines de traitement optimisés à faible empreinte mémoire, pour bâtir des architectures fiables sans dépendance SaaS superflue.",
-    href: '/services/developpement-web-outils-metier',
-    linkLabel: 'Découvrir Web & Outils Métier',
+      "Moteurs d'encadrement pour modèles IA : validation stricte de schémas de sortie, journaux rejouables étape par étape, plafonnement des coûts et tests de non-régression avant toute mise en production.",
+    href: '/services/creation-maintenance-site-web',
+    linkLabel: 'Découvrir la création & maintenance web',
   },
 ];
 ---
 
 <Layout
-  title="Lab & Notes Techniques · Sécurité IA & Inférence Locale | Elian Bourdil"
-  description="Notes techniques et expérimentations d'Elian Bourdil : inférence IA locale, sécurité pragmatique des usages IA (fuites de contexte, injections de prompts) et ingénierie logicielle sobre."
+  title="Lab R&D · Inférence IA locale & Performance | ELIAN B."
+  description="Le laboratoire personnel d'Elian Bourdil : explorations en inférence IA locale, optimisation logicielle et prototypes de harnais IA déterministes."
   ogImage="/images/lab-silicon.webp"
 >
-  <!-- EN-TÊTE LAB & NOTES -->
+  <!-- EN-TÊTE LAB ÉDITORIAL + VISUEL FULL-BLEED -->
   <section class="pt-20 pb-14 sm:pt-28 sm:pb-20">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
-        <p class="text-sm font-medium text-ink-muted">Lab &amp; Notes Techniques</p>
-        <h1 class="mt-4 font-display text-[clamp(2.6rem,5.4vw,4.75rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Expérimentations en sécurité IA, inférence locale et ingénierie logicielle.
+        <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Un laboratoire personnel pour tester avant de conseiller.
         </h1>
         <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
-          Un carnet technique pour documenter concrètement comment fonctionnent les outils IA, où ils échouent et comment les sécuriser simplement avant de les déployer dans vos{' '}
-          <a href="/services/integration-ia-pme" class="kinetic-link font-medium text-ink">
-            <span>environnements PME</span>
+          Prototypes personnels, mesures matérielles et veille continue autour de l'inférence locale et de la sobriété logicielle : un terrain concret qui nourrit la fiabilité des{' '}
+          <a href="/services/developpement-csharp-dotnet" class="kinetic-link font-medium text-ink">
+            <span>outils développés pour mes clients</span>
           </a>.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- NOTES TECHNIQUES (CHARGÉES DEPUIS src/content/notes/*.md) -->
-  <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
-        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
-          <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Notes publiées.
-          </h2>
-          <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
-            Retours d'essais réels, sans remplissage. De nouvelles notes techniques sont ajoutées au fil des tests.
-          </p>
-        </div>
+  <!-- GRAPHE 3D DE PIPELINE DE DONNÉES -->
+  
 
-        <div class="space-y-12 lg:col-span-7 lg:col-start-6">
-          {
-            publishedNotes.map((note) => {
-              const NoteContent = note.Content;
-              return (
-                <article class="border-t border-b border-line py-10">
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-ink-muted">
-                    <span>{note.frontmatter.category}</span>
-                    <span>·</span>
-                    <time datetime={note.frontmatter.date} class="tabular-nums">
-                      {note.frontmatter.date}
-                    </time>
-                  </div>
-                  <h3 class="mt-4 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
-                    {note.frontmatter.title}
-                  </h3>
-                  <div class="mt-6 max-w-[60ch] space-y-4 text-base leading-relaxed text-ink-secondary [&_strong]:font-semibold [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2.5 [&_ul]:pl-5">
-                    <NoteContent />
-                  </div>
-                </article>
-              );
-            })
-          }
+  <!-- VISUEL MACRO SILICIUM -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="aspect-[16/9] overflow-hidden border border-line bg-surface lg:col-span-9 lg:col-start-4">
+          <img
+            src="/images/lab-silicon.webp"
+            alt="Macro photographie d'un wafer en silicium sombre illustrant le laboratoire R&D"
+            width="1376"
+            height="768"
+            loading="eager"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
         </div>
       </div>
     </div>
@@ -128,16 +90,16 @@ const explorations = [
     </div>
   </section>
 
-  <!-- 3 AXES DE TRAVAIL -->
+  <!-- 3 CHANTIERS EN CARNET DE RECHERCHE ÉDITORIAL (COLONNE GAUCHE STICKY) -->
   <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
         <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Trois axes d'expérimentation.
+            Trois chantiers continus.
           </h2>
           <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
-            Chaque test répond à une contrainte concrète rencontrée lors de déploiements en PME.
+            Chaque expérimentation répond à une contrainte réelle rencontrée sur le terrain.
           </p>
         </div>
 
@@ -173,25 +135,28 @@ const explorations = [
     </div>
   </section>
 
+  <!-- BANDEAU 3D DE TRANSITION (100vw × 24vh) -->
+  
+
   <!-- PASSERELLE VERS LES SERVICES ENTREPRISE -->
   <section class="py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
       <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-7">
           <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
-            Un projet web, outil métier ou intégration IA à cadrer ?
+            Vous cherchez une application concrète et fiable pour votre PME ?
           </h2>
           <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
-            Toute cette démarche technique a un seul but : vous conseiller honnêtement et livrer des systèmes sobres, maîtrisés et fiables.
+            Toute cette veille technique a un seul but : vous conseiller honnêtement et construire des outils simples qui fonctionnent du premier coup.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
           <a
-            href="/services/integration-ia-pme"
+            href="/services/developpement-csharp-dotnet"
             class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
           >
-            <span>Intégration &amp; Hygiène IA</span>
+            <span>Outils métier sur-mesure</span>
             <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>
           <a

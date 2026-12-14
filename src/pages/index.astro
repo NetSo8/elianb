@@ -6,41 +6,41 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 
 const services = [
   {
-    id: 'web-outils',
-    title: 'Développement Web & Outils Métier',
-    subtitle: 'Sites web rapides, applications métier sur-mesure, logiciels locaux natifs (Windows/Linux) et connecteurs internes.',
-    href: '/services/developpement-web-outils-metier',
+    id: 'outils',
+    title: 'Outils métier & logiciels sur-mesure',
+    subtitle: 'Applications web légères ou logiciels de bureau natifs (C# / .NET) conçus autour de vos usages.',
+    href: '/services/developpement-csharp-dotnet',
     image: '/images/studio-native.jpg',
     alt: 'Macro brutaliste d’ailettes de dissipateur en aluminium brossé et blocs de silicium graphite',
     detail:
-      "Sites web sans dette technique, backends fiables et logiciels locaux sans dépendance cloud inutile. Connecteurs et automatisation de flux internes (ERP, CRM, traitement de fichiers).",
+      "Remplacement de tableurs fragiles, petits portails internes, automatisation de fichiers et connexions à vos bases de données, sans abonnement par utilisateur.",
   },
   {
-    id: 'ia-pme',
-    title: 'Intégration & Hygiène IA pour PME',
-    subtitle: 'IA locale on-premise, cadrage contre le Shadow AI et assistants sur vos documents (RAG) avec cloisonnement strict.',
-    href: '/services/integration-ia-pme',
-    image: '/images/studio-local-ai.jpg',
-    alt: 'Composition minimaliste sombre illustrant l’inférence IA locale et le cloisonnement des données',
-    detail:
-      "Déploiement de modèles IA sur serveur dédié pour que vos données sensibles ne quittent pas l'entreprise, filtrage et pseudonymisation avant API externe, et droits d'accès cloisonnés.",
-  },
-  {
-    id: 'architecture',
-    title: 'Architecture & Fiabilisation Système',
-    subtitle: 'Audit pragmatique d’infrastructure logicielle, réduction des dépendances SaaS et automatisation de tâches critiques.',
-    href: '/services/architecture-fiabilisation-systeme',
+    id: 'maintenance',
+    title: 'Maintenance informatique & audit Windows',
+    subtitle: 'Dépannage, préparation de postes, sauvegardes locales et petits scripts.',
+    href: '/services/maintenance-audit-systeme',
     image: '/images/studio-advisory.jpg',
     alt: 'Composition brutaliste de plaques de silicium gravées, fixations acier et blocs de châssis aluminium',
     detail:
-      "Réduction des dépendances SaaS coûteuses, mise en place d'outils auto-hébergés maîtrisés et automatisation fiable et reproductible de vos traitements critiques.",
+      "Maintenance matérielle et logicielle pour indépendants et PME, sauvegardes sur disque ou NAS, optimisation Windows et interlocuteur technique direct.",
+  },
+  {
+    id: 'web',
+    title: 'Création & maintenance de sites web',
+    subtitle: 'Sites rapides, sobres et 100 % propriétaires (sur-mesure ou WordPress).',
+    href: '/services/creation-maintenance-site-web',
+    image: '/images/studio-local-ai.jpg',
+    alt: 'Composition minimaliste sombre illustrant la création et la maintenance de sites web rapides',
+    detail:
+      "Sites vitrines rapides, optimisation pour le référencement local, reprise de sites lents et maintenance claire, sans abonnement d'agence ni frais cachés.",
   },
 ];
 ---
 
 <Layout
-  title="Elian Bourdil — Développement Web, Outils Métier & IA Maîtrisée (PME)"
-  description="Ingénierie logicielle indépendante : sites web sobres, outils métier sur-mesure et intégration d'IA locale sécurisée pour PME."
+  title="Sites web, outils métier & maintenance Windows | Elian Bourdil"
+  description="Elian Bourdil, technicien informatique et développeur indépendant près de Perpignan (66) : sites web sobres, outils métier sur-mesure et maintenance Windows."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO MONUMENTAL (TOPOGRAPHIE 3D ISO-CONTOURS + CONSTELLATION) -->
@@ -54,13 +54,13 @@ const services = [
 
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
-        <h1 class="font-display text-[clamp(2.4rem,5vw,4.5rem)] font-black leading-[1.06] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Développement web, outils métier{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">&amp; intégration IA maîtrisée pour PME.</span></span>
+        <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Des outils propres,{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">rapides et durables.</span></span>
         </h1>
 
-        <p class="mt-9 max-w-[54ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Conception de solutions logicielles sobres, déploiements locaux et sécurisation des usages IA sans fuite de données.
+        <p class="mt-9 max-w-[50ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          Sites web sobres, outils métier sur-mesure et maintenance informatique Windows. Sans usine à gaz ni abonnement inutile, près de Perpignan (66) et à distance en France.
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -159,13 +159,13 @@ const services = [
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="reveal-up lg:col-span-6">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Des logiciels sobres, déployés localement et sous votre contrôle.
+            Des postes stables, des outils rapides et des données chez vous.
           </h2>
           <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Qu'il s'agisse de livrer un site web rapide, un outil métier interne ou une brique IA hébergée chez vous, la priorité reste la même : fiabilité technique et maîtrise de vos données.
+            Qu'il s'agisse de créer ou maintenir un site web, de concevoir un outil métier sur-mesure ou d'entretenir vos postes Windows, l'objectif reste le même : la fiabilité au quotidien.
           </p>
           <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Des architectures documentées, sans dépendance SaaS superflue ni boîte noire, pensées pour durer et rester lisibles par vos équipes.
+            Des solutions documentées, rapides à prendre en main et qui restent sous votre contrôle, pensées pour durer sans friction.
           </p>
           <div class="mt-9">
             <a href="/a-propos" class="kinetic-link text-sm font-bold text-ink">
@@ -208,16 +208,15 @@ const services = [
         </div>
 
         <div class="reveal-up lg:col-span-4 lg:col-start-8">
-          <p class="text-xs font-medium tracking-[0.04em] text-ink-muted">Lab &amp; Notes Techniques</p>
-          <h3 class="mt-3 font-display text-2xl font-bold tracking-[-0.025em] text-ink">
-            Sécurité IA, inférence locale et notes de terrain.
+          <h3 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink">
+            Tester sur matériel réel.
           </h3>
           <p class="mt-4 text-base leading-relaxed text-ink-secondary">
-            Je documente dans le Lab comment fonctionnent concrètement les outils IA, où ils échouent (fuites de contexte, injections de prompts basiques) et comment les sécuriser simplement.
+            Je publie dans le Lab mes essais en ingénierie système, développement natif et performance sur matériel réel.
           </p>
           <div class="mt-6">
             <a href="/lab" class="kinetic-link text-sm font-medium text-ink">
-              <span>Lire les notes du Lab</span>
+              <span>Explorer le Lab</span>
               <span class="kinetic-arrow" aria-hidden="true">→</span>
             </a>
           </div>
@@ -266,7 +265,7 @@ const services = [
           Parlons de votre besoin.
         </h2>
         <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-          Écrivez-moi directement pour faire le point sur votre site web, un outil métier sur-mesure ou un déploiement IA maîtrisé. Réponse claire sous 24h ouvrées.
+          Écrivez-moi directement pour faire le point sur votre site web, votre besoin d'outil sur-mesure ou votre parc informatique. Réponse claire sous 24h ouvrées.
         </p>
 
         <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">
