@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../../components/FaqSection.astro';
+import MagneticButton from '../../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../../components/SystemSignalBackdrop.astro';
+import { SITE_URL } from '../../../config/site';
+
+const interventions = [
+  {
+    title: 'Hardware & software maintenance and workstation setup',
+    description:
+      'Preventive maintenance, controlled updates, component upgrades (SSD, RAM), system cleanup and clean preparation of ready-to-use Windows workstations.',
+  },
+  {
+    title: 'Reliable local backups & useful automation scripts',
+    description:
+      'Automated backups to external drives or local NAS with regular checks, plus focused PowerShell scripts to automate repetitive daily tasks.',
+  },
+  {
+    title: 'Workstation audit & performance optimization',
+    description:
+      'Complete review of your machines: drive health, baseline security, backups, bloatware removal and honest recommendations before buying new hardware.',
+  },
+  {
+    title: 'Clear troubleshooting & SMB fleet support',
+    description:
+      'Fast resolution of hardware failures, slowdowns, Windows freezes or peripheral issues, with a direct technical contact and plain explanations.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do you offer one-off interventions without an annual contract?',
+    answer:
+      'Yes. You can call on me for troubleshooting, an audit or workstation setup with zero long-term commitment, or opt for regular follow-up if your fleet needs it.',
+  },
+  {
+    question: 'Where do you intervene on-site?',
+    answer:
+      'On-site in Perpignan and Pyrénées-Orientales (66, France), and remotely anywhere for software support, diagnostics, backups and Windows optimization.',
+  },
+  {
+    question: 'Can you advise before buying new IT hardware?',
+    answer:
+      'Yes, I provide neutral advice on hardware genuinely suited to your workload (workstations, storage, NAS) with zero sales commission.',
+  },
+  {
+    question: 'How is maintenance billed?',
+    answer:
+      'Simply and transparently: per one-off intervention with no commitment (quoted or hourly rate announced upfront), or as regular follow-up tailored to your fleet.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'IT maintenance & Windows audit',
+  serviceType: 'IT maintenance, Windows workstation setup, local backups, scripts and audit',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'France', 'Remote'],
+  url: `${SITE_URL}/en/services/maintenance-audit-systeme`,
+  description:
+    'Windows hardware and software maintenance, workstation setup, local disk/NAS backups, scripts and audit in Perpignan (France) and remotely.',
+};
+---
+
+<Layout
+  title="IT maintenance & Windows audit | ELIAN B."
+  description="SMB IT maintenance, Windows workstation setup, local disk/NAS backups, audit and troubleshooting in Perpignan (France) and remotely."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">IT maintenance &amp; system audit</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Clear and responsive IT maintenance.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Hardware and software troubleshooting, Windows workstation setup, reliable local backups, useful scripts and fleet audits, with one direct contact.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/en/contact">
+              <span>Write a message</span>
+            </MagneticButton>
+            <a href="/en/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Custom business tools →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Workstations that simply work.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Honest diagnostics, clean interventions and long-term follow-up without impersonal ticket portals.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            interventions.map((item) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {item.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {item.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Frequently asked questions on IT maintenance" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Need troubleshooting or a workstation audit?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Write to me directly to review your setup and priorities.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/en/contact">
+          <span>Write a message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

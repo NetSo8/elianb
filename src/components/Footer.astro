@@ -1,5 +1,9 @@
 ﻿---
+import { getLangFromPath, localizePath } from '../config/i18n';
+
 const year = new Date().getFullYear();
+const lang = getLangFromPath(Astro.url.pathname);
+const isEn = lang === 'en';
 ---
 
 <footer class="border-t border-line bg-surface">
@@ -8,16 +12,24 @@ const year = new Date().getFullYear();
       <!-- Colonne identité & ancrage géographique -->
       <div class="md:col-span-5">
         <a
-          href="/"
+          href={localizePath('/', lang)}
           class="font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
         >
           ELIAN B.
         </a>
         <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
-          Elian Bourdil, technicien informatique et développeur indépendant. Sites web sobres, outils métier sur-mesure et maintenance Windows, avec une approche orientée vie privée et cryptographie appliquée.
+          {
+            isEn
+              ? 'Elian Bourdil, independent IT technician and software developer. Fast websites, custom business tools and Windows maintenance, with a privacy-first and applied cryptography mindset.'
+              : 'Elian Bourdil, technicien informatique et développeur indépendant. Sites web sobres, outils métier sur-mesure et maintenance Windows, avec une approche orientée vie privée et cryptographie appliquée.'
+          }
         </p>
         <p class="mt-6 text-xs text-ink-muted">
-          Perpignan (66) · Pyrénées-Orientales &amp; France entière
+          {
+            isEn
+              ? 'Perpignan (66) · Southern France & remote worldwide'
+              : 'Perpignan (66) · Pyrénées-Orientales & France entière'
+          }
         </p>
       </div>
 
@@ -29,26 +41,26 @@ const year = new Date().getFullYear();
         <ul class="mt-5 space-y-3 text-sm">
           <li>
             <a
-              href="/services/developpement-csharp-dotnet"
+              href={localizePath('/services/developpement-csharp-dotnet', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              Outils métier &amp; logiciels sur-mesure
+              {isEn ? 'Custom business tools & software' : 'Outils métier & logiciels sur-mesure'}
             </a>
           </li>
           <li>
             <a
-              href="/services/maintenance-audit-systeme"
+              href={localizePath('/services/maintenance-audit-systeme', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              Maintenance informatique &amp; audit Windows
+              {isEn ? 'IT maintenance & Windows audit' : 'Maintenance informatique & audit Windows'}
             </a>
           </li>
           <li>
             <a
-              href="/services/creation-maintenance-site-web"
+              href={localizePath('/services/creation-maintenance-site-web', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              Création &amp; maintenance de sites web
+              {isEn ? 'Website creation & maintenance' : 'Création & maintenance de sites web'}
             </a>
           </li>
         </ul>
@@ -57,23 +69,33 @@ const year = new Date().getFullYear();
       <!-- Colonne Navigation & Contact direct -->
       <div class="md:col-span-3">
         <p class="text-xs font-medium tracking-[0.04em] text-ink-muted">
-          Navigation &amp; contact
+          {isEn ? 'Navigation & contact' : 'Navigation & contact'}
         </p>
         <ul class="mt-5 space-y-3 text-sm">
           <li>
-            <a href="/" class="text-ink-secondary transition-colors hover:text-cta-text">Accueil</a>
+            <a href={localizePath('/', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+              {isEn ? 'Home' : 'Accueil'}
+            </a>
           </li>
           <li>
-            <a href="/realisations" class="text-ink-secondary transition-colors hover:text-cta-text">Réalisations</a>
+            <a href={localizePath('/realisations', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+              {isEn ? 'Projects' : 'Réalisations'}
+            </a>
           </li>
           <li>
-            <a href="/lab" class="text-ink-secondary transition-colors hover:text-cta-text">Lab &amp; Veille R&amp;D</a>
+            <a href={localizePath('/lab', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+              {isEn ? 'R&D Lab' : 'Lab & Veille R&D'}
+            </a>
           </li>
           <li>
-            <a href="/a-propos" class="text-ink-secondary transition-colors hover:text-cta-text">À propos</a>
+            <a href={localizePath('/a-propos', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+              {isEn ? 'About' : 'À propos'}
+            </a>
           </li>
           <li>
-            <a href="/contact" class="text-ink-secondary transition-colors hover:text-cta-text">Contact &amp; Devis</a>
+            <a href={localizePath('/contact', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+              {isEn ? 'Contact & Quote' : 'Contact & Devis'}
+            </a>
           </li>
         </ul>
 
@@ -111,11 +133,13 @@ const year = new Date().getFullYear();
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span class="tabular-nums">© {year} Elian Bourdil (ELIAN B.)</span>
         <span>·</span>
-        <a href="/mentions-legales" class="text-ink-secondary transition-colors hover:text-cta-text">
-          Mentions légales &amp; Confidentialité
+        <a href={localizePath('/mentions-legales', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
+          {isEn ? 'Legal Notice & Privacy' : 'Mentions légales & Confidentialité'}
         </a>
       </div>
-      <span>Zéro cookie publicitaire · Code 100 % propriétaire</span>
+      <span>
+        {isEn ? 'Zero ad trackers · 100% owned code' : 'Zéro cookie publicitaire · Code 100 % propriétaire'}
+      </span>
     </div>
   </div>
 </footer>

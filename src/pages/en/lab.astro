@@ -1,0 +1,161 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import InferenceBench from '../../components/InferenceBench.astro';
+
+const explorations = [
+  {
+    title: 'Applied cryptography & data protection',
+    summary:
+      'My main area of hands-on experimentation: end-to-end encryption, key derivation (Argon2id), digital signatures, encrypted local storage and lean protocols to protect files and exchanges without relying on a trusted third party.',
+    href: '/en/services/developpement-csharp-dotnet',
+    linkLabel: 'View custom business tools',
+  },
+  {
+    title: 'Privacy & local AI inference',
+    summary:
+      'Benchmarks around running open-weight models on local hardware with zero external cloud or telemetry. Studying real trade-offs between precision, quantization (FP16, INT8, INT4) and VRAM to process sensitive documents confidentially.',
+    href: '/en/services/developpement-csharp-dotnet',
+    linkLabel: 'Explore custom development',
+  },
+  {
+    title: 'High-performance local tools & low memory footprint',
+    summary:
+      'Building system utilities, instant indexing engines and telemetry-free native software (C++20 / C# / TypeScript) that start in milliseconds and keep full control on your own machines.',
+    href: '/en/services/creation-maintenance-site-web',
+    linkLabel: 'Explore website creation & maintenance',
+  },
+];
+---
+
+<Layout
+  title="R&D Lab · Cryptography, Privacy & Local Inference | ELIAN B."
+  description="Elian Bourdil's personal lab: experiments in applied cryptography, privacy-first tools, local AI inference and software performance."
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-20 pb-14 sm:pt-28 sm:pb-20">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-4xl">
+        <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Cryptography, privacy and real-hardware experiments.
+        </h1>
+        <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
+          My personal playground for hands-on technical research: applied cryptography, telemetry-free tools, local inference and software minimalism. Practical rigor that directly feeds into the{' '}
+          <a href="/en/services/developpement-csharp-dotnet" class="kinetic-link font-medium text-ink">
+            <span>tools built for my clients</span>
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="aspect-[16/9] overflow-hidden border border-line bg-surface lg:col-span-9 lg:col-start-4">
+          <img
+            src="/images/lab-silicon.webp"
+            alt="Macro photograph of a dark silicon wafer illustrating the R&D lab"
+            width="1376"
+            height="768"
+            loading="eager"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+            Measure quantization live.
+          </h2>
+          <p class="mt-5 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
+            Compare the memory footprint and generation speed of a local 8B model across precision levels.
+          </p>
+        </div>
+        <div class="reveal-up lg:col-span-7 lg:col-start-6">
+          <InferenceBench />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-20">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Three ongoing tracks.
+          </h2>
+          <p class="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink-secondary">
+            Every experiment addresses a real constraint encountered in the field.
+          </p>
+        </div>
+
+        <div class="space-y-16 lg:col-span-8">
+          {
+            explorations.map((exp) => (
+              <article class="reveal-up">
+                <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                  {exp.title}
+                </h3>
+                <p class="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
+                  {exp.summary}
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2">
+                  <a href={exp.href} class="kinetic-link text-sm font-medium text-ink">
+                    <span>{exp.linkLabel}</span>
+                    <span class="kinetic-arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href="https://github.com/NetSo8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs text-ink-muted transition-colors hover:text-cta-text"
+                  >
+                    Code &amp; repositories on GitHub ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-28 lg:py-36">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+      <div class="reveal-up grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+            Looking for a reliable, practical application for your business?
+          </h2>
+          <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
+            All this technical research serves one goal: giving honest advice and building simple tools that work reliably from day one.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
+          <a
+            href="/en/services/developpement-csharp-dotnet"
+            class="btn-tactile group inline-flex items-center justify-center gap-2 rounded-md bg-cta px-7 py-4 text-sm font-semibold text-cta-ink hover:bg-cta-hover"
+          >
+            <span>Custom business tools</span>
+            <span class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/en/contact"
+            class="btn-tactile inline-flex items-center justify-center rounded-md bg-surface px-6 py-4 text-sm font-medium text-ink hover:bg-surface-hover hover:text-cta-text"
+          >
+            Contact me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

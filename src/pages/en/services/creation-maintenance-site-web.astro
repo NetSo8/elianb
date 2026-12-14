@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../../components/FaqSection.astro';
+import MagneticButton from '../../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../../components/SystemSignalBackdrop.astro';
+import { SITE_URL } from '../../../config/site';
+
+const prestations = [
+  {
+    title: 'Fast, minimal business websites',
+    description:
+      'Custom lightweight websites or clean, controlled WordPress builds depending on your actual needs. Clear structure, fast loading and solid local SEO.',
+  },
+  {
+    title: 'Maintenance of existing websites',
+    description:
+      'Taking care of your current site: technical updates, automated backups, baseline security, cleanup, hosting follow-up and light system administration.',
+  },
+  {
+    title: 'Speed optimization & site recovery',
+    description:
+      'Auditing and cleaning up slow sites bloated with unnecessary plugins or left unmaintained. Reduced page weight, bug fixes and improved stability.',
+  },
+  {
+    title: 'Full ownership, zero agency lock-in',
+    description:
+      'Your domain name, hosting and source code stay in your name. No monthly agency rental or technical lock-in preventing you from switching providers.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Lightweight custom site or WordPress: how to choose?',
+    answer:
+      'If you want an ultra-fast, reliable showcase site with near-zero maintenance, a lightweight custom static site is often best. If you regularly publish articles or edit pages yourself, a clean WordPress setup makes sense. We decide together based on your real usage.',
+  },
+  {
+    question: 'Do you offer standalone maintenance for an existing site?',
+    answer:
+      'Yes. I can take over maintenance, updates, backups, security or speed optimization for an existing website, even if someone else built it.',
+  },
+  {
+    question: 'Do I fully own my website and domain name?',
+    answer:
+      'Yes, 100%. The domain and hosting are registered in your name and all site files belong to you from delivery, with no hidden fees or agency rental.',
+  },
+  {
+    question: 'How are creation and maintenance billed?',
+    answer:
+      'For a new build or redesign, pricing is a clear fixed quote after written scoping. For maintenance, you choose freely between one-off interventions or simple, transparent follow-up.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Website creation and maintenance',
+  serviceType: 'Fast showcase websites, WordPress maintenance and custom lightweight sites',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'France', 'Remote'],
+  url: `${SITE_URL}/en/services/creation-maintenance-site-web`,
+  description:
+    'Fast, minimal and 100% owned website creation (lightweight custom or clean WordPress), maintenance and optimization in Perpignan (France) and remotely.',
+};
+---
+
+<Layout
+  title="Website creation & maintenance | ELIAN B."
+  description="Fast, minimal and 100% owned websites (custom or WordPress), maintenance and optimization in Perpignan (France) and remotely."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Websites · Creation, recovery &amp; maintenance</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Fast, minimal and lasting websites.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            100% owned professional websites (lightweight custom or clean WordPress depending on your need), recovery of slow sites and clear maintenance without bloat.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/en/contact">
+              <span>Write a message</span>
+            </MagneticButton>
+            <a href="/en/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Custom business tools →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            A website you own that stays fast.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            No agency rental or stack of fragile plugins: a clean tool that is readable for your visitors and easy to maintain.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            prestations.map((p) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {p.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {p.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Frequently asked questions on website creation & maintenance" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        A website to build, recover or maintain?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Write to me with your business details or current URL. Clear reply within 24 business hours.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/en/contact">
+          <span>Write a message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,213 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import { SITE_URL } from '../../config/site';
+
+const principles = [
+  {
+    title: 'Simplicity & real performance',
+    body: 'A good tool gets out of the way: lightweight website, C# / .NET desktop app or internal portal, it loads fast, stays easy to maintain and runs without bloat.',
+  },
+  {
+    title: 'Privacy, local data & cryptography',
+    body: 'Your website, files, backups and business tools stay under your control, with zero ad trackers or unnecessary cloud lock-in. When confidentiality matters, encryption and local processing are built in from the start.',
+  },
+  {
+    title: 'Clear & documented maintenance',
+    body: 'Every intervention on your Windows workstations or website is explained plainly and documented. The goal is long-term stability.',
+  },
+  {
+    title: 'Direct work, zero middlemen',
+    body: 'From the first diagnostic to final delivery, you talk directly with the person actually working on your machines, website or code.',
+  },
+];
+
+const shifts = [
+  {
+    before: 'A slow, poorly maintained website rented every month from an agency without owning it.',
+    after: 'A fast, minimal website that is 100% in your name and easy to keep alive.',
+  },
+  {
+    before: 'Fragile Excel spreadsheets or generic software billed every month per user.',
+    after: 'A custom business tool, fast, tailored to your workflow and fully owned by you.',
+  },
+  {
+    before: 'Slow workstations, unchecked backups and impersonal ticket support.',
+    after: 'Maintained machines, verified local backups and a direct technical contact.',
+  },
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE_URL}/en/a-propos#person`,
+  name: 'Elian Bourdil',
+  jobTitle: 'Independent IT Technician & Software Developer',
+  url: `${SITE_URL}/en/a-propos`,
+  email: 'contact@elianb.dev',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Perpignan',
+    postalCode: '66000',
+    addressRegion: 'Occitanie',
+    addressCountry: 'FR',
+  },
+  sameAs: ['https://github.com/NetSo8', 'https://www.linkedin.com/in/elian-bourdil'],
+};
+---
+
+<Layout
+  title="About · Elian Bourdil, developer & IT technician (France)"
+  description="Elian Bourdil, independent IT technician and developer near Perpignan (France): minimal websites, custom business tools, Windows maintenance and applied cryptography."
+  extraJsonLd={personSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+          <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Technical rigor and direct collaboration.
+          </h1>
+          <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            My name is <strong class="font-bold text-ink">Elian Bourdil</strong>. Independent IT technician and software developer based near Perpignan (France), working on-site in Pyrénées-Orientales and remotely.
+          </p>
+          <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
+            My approach is pragmatic and privacy-first: delivering clean, fast, locally controlled tools (tracker-free websites, custom business software or Windows workstation maintenance), with a strong focus on applied cryptography.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 lg:col-start-8 lg:mt-10">
+          <div class="curtain-reveal relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-surface p-8 text-center">
+            <img
+              src="/images/elian-bourdil.webp"
+              alt="Elian Bourdil, independent IT technician and software developer in Perpignan"
+              width="800"
+              height="1000"
+              loading="eager"
+              decoding="async"
+              onerror="this.classList.add('hidden')"
+              class="absolute inset-0 z-10 h-full w-full object-cover"
+            />
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" class="h-20 w-20 text-line">
+              <circle cx="60" cy="44" r="20" stroke="currentColor" stroke-width="1.5" />
+              <path d="M24 102C24 82 40 70 60 70C80 70 96 82 96 102" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <p class="mt-5 font-display text-lg font-bold text-ink">Elian Bourdil</p>
+            <p class="mt-1 text-xs text-ink-muted">Perpignan · France</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-32 lg:py-44">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
+        <div class="reveal-up lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            High standards, simple everyday use.
+          </h2>
+          <p class="mt-6 max-w-[38ch] text-base leading-relaxed text-ink-secondary">
+            Four non-negotiable principles that guide every mission, from the first sketch to final code handover.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            principles.map((p, idx) => (
+              <article class="reveal-up grid grid-cols-1 gap-4 py-10 sm:grid-cols-12 sm:gap-6">
+                <span class="font-display text-3xl font-black tabular-nums text-cta-text sm:col-span-2">
+                  {idx + 1}
+                </span>
+                <div class="sm:col-span-10">
+                  <h3 class="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+                    {p.title}
+                  </h3>
+                  <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+                    {p.body}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative border-t border-line py-32 lg:py-44">
+    <svg
+      viewBox="0 0 1440 700"
+      fill="none"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full text-ink opacity-[0.055]"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <circle cx="260" cy="350" r="280" stroke="currentColor" stroke-width="1" />
+      <line x1="0" y1="350" x2="1440" y2="350" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+          What changes in practice.
+        </h2>
+      </div>
+
+      <div class="mt-16 divide-y divide-line border-t border-b border-line">
+        {
+          shifts.map((s) => (
+            <div class="reveal-up grid grid-cols-1 gap-6 py-10 lg:grid-cols-12 lg:gap-12">
+              <p class="text-base leading-relaxed text-ink-muted lg:col-span-5">
+                {s.before}
+              </p>
+              <p class="font-display text-xl font-bold leading-snug tracking-[-0.02em] text-ink lg:col-span-6 lg:col-start-7 sm:text-2xl">
+                {s.after}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-32 lg:py-44">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <div class="curtain-reveal scroll-parallax-frame aspect-[16/10] bg-canvas">
+            <img
+              src="/images/studio-craft.jpg"
+              alt="Brutalist macro of anodized aluminum cooling fins and server chassis monoliths"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              data-parallax-speed="24"
+              class="scroll-parallax-img h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="reveal-up lg:col-span-5">
+          <h2 class="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
+            Want to see how I work?
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Browse my experiments in the Lab or write to me directly to discuss your needs.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/en/contact">
+              <span>Write a message</span>
+            </MagneticButton>
+            <a href="/en/lab" class="kinetic-link text-sm font-medium text-ink">
+              <span>Explore the Lab</span>
+              <span class="kinetic-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,45 +1,107 @@
 ﻿---
+import { getLangFromPath, getAlternatePaths, localizePath, stripLangPrefix } from '../config/i18n';
+
 const pathname = Astro.url.pathname;
+const lang = getLangFromPath(pathname);
+const isEn = lang === 'en';
+const alt = getAlternatePaths(pathname);
+const cleanPath = stripLangPrefix(pathname);
 
-const serviceLinks = [
-  {
-    code: '01',
-    label: 'Outils métier & logiciels sur-mesure',
-    short: 'Applications web légères ou bureau natif (C# / .NET), sans abonnement par utilisateur',
-    href: '/services/developpement-csharp-dotnet',
-  },
-  {
-    code: '02',
-    label: 'Maintenance informatique & audit Windows',
-    short: 'Dépannage, préparation de postes, sauvegardes locales et scripts',
-    href: '/services/maintenance-audit-systeme',
-  },
-  {
-    code: '03',
-    label: 'Création & maintenance de sites web',
-    short: 'Sites rapides, sobres et 100 % propriétaires, création ou reprise',
-    href: '/services/creation-maintenance-site-web',
-  },
-];
+const serviceLinks = isEn
+  ? [
+      {
+        code: '01',
+        label: 'Custom business tools & software',
+        short: 'Lightweight web apps or native desktop tools (C# / .NET), no per-seat subscription',
+        href: localizePath('/services/developpement-csharp-dotnet', lang),
+      },
+      {
+        code: '02',
+        label: 'IT maintenance & Windows audit',
+        short: 'Troubleshooting, workstation setup, local backups and scripts',
+        href: localizePath('/services/maintenance-audit-systeme', lang),
+      },
+      {
+        code: '03',
+        label: 'Website creation & maintenance',
+        short: 'Fast, minimal and 100% owned websites, built from scratch or taken over',
+        href: localizePath('/services/creation-maintenance-site-web', lang),
+      },
+    ]
+  : [
+      {
+        code: '01',
+        label: 'Outils métier & logiciels sur-mesure',
+        short: 'Applications web légères ou bureau natif (C# / .NET), sans abonnement par utilisateur',
+        href: '/services/developpement-csharp-dotnet',
+      },
+      {
+        code: '02',
+        label: 'Maintenance informatique & audit Windows',
+        short: 'Dépannage, préparation de postes, sauvegardes locales et scripts',
+        href: '/services/maintenance-audit-systeme',
+      },
+      {
+        code: '03',
+        label: 'Création & maintenance de sites web',
+        short: 'Sites rapides, sobres et 100 % propriétaires, création ou reprise',
+        href: '/services/creation-maintenance-site-web',
+      },
+    ];
 
-const isServicesActive = pathname.startsWith('/services');
-const isActive = (href: string) =>
-  pathname === href || pathname === `${href}/`;
+const t = isEn
+  ? {
+      navLabel: 'Main navigation',
+      mobileNavLabel: 'Mobile navigation',
+      services: 'Services',
+      lab: 'Lab',
+      projects: 'Projects',
+      about: 'About',
+      contact: 'Contact',
+      mobileCta: 'Discuss a project',
+      mobileNote: 'contact@elianb.dev · Reply within 24 business hours',
+      themeLabel: 'Toggle light and dark theme',
+      themeTitle: 'Switch theme',
+      menuOpen: 'Open navigation menu',
+      langLabel: 'Language switcher',
+    }
+  : {
+      navLabel: 'Navigation principale',
+      mobileNavLabel: 'Navigation mobile',
+      services: 'Services',
+      lab: 'Lab',
+      projects: 'Réalisations',
+      about: 'À propos',
+      contact: 'Contact',
+      mobileCta: "Discuter d'un projet",
+      mobileNote: 'contact@elianb.dev · Réponse sous 24h ouvrées',
+      themeLabel: 'Basculer entre le thème clair et le thème sombre',
+      themeTitle: 'Changer de thème',
+      menuOpen: 'Ouvrir le menu de navigation',
+      langLabel: 'Changer de langue',
+    };
+
+const isServicesActive = cleanPath.startsWith('/services');
+const isActive = (href: string) => {
+  const normHref = href.replace(/\/$/, '') || '/';
+  const normPath = pathname.replace(/\/$/, '') || '/';
+  return normPath === normHref;
+};
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-sm">
   <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-6 sm:px-10 lg:px-16">
     <!-- Marque à gauche, ultra-épurée -->
     <a
-      href="/"
+      href={localizePath('/', lang)}
       class="font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
     >
       ELIAN B.
     </a>
 
     <!-- Navigation desktop -->
-    <div id="desktop-nav-container" class="hidden items-center gap-8 md:flex">
-      <nav aria-label="Navigation principale" class="flex items-center gap-8">
+    <div id="desktop-nav-container" class="hidden items-center gap-7 md:flex">
+      <nav aria-label={t.navLabel} class="flex items-center gap-8">
         <!-- Menu déroulant Services avec aria-expanded et fermeture Escape -->
         <div id="desktop-services-menu" class="group relative" data-open="false">
           <button
@@ -101,52 +163,86 @@ const isActive = (href: string) =>
         </div>
 
         <a
-          href="/lab"
+          href={localizePath('/lab', lang)}
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive('/lab') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            isActive(localizePath('/lab', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          Lab
+          {t.lab}
         </a>
 
         <a
-          href="/realisations"
+          href={localizePath('/realisations', lang)}
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive('/realisations') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            isActive(localizePath('/realisations', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          Réalisations
+          {t.projects}
         </a>
 
         <a
-          href="/a-propos"
+          href={localizePath('/a-propos', lang)}
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive('/a-propos') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            isActive(localizePath('/a-propos', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          À propos
+          {t.about}
         </a>
 
         <a
-          href="/contact"
+          href={localizePath('/contact', lang)}
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive('/contact') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            isActive(localizePath('/contact', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          Contact
+          {t.contact}
         </a>
       </nav>
+
+      <!-- Toggle langue FR / EN -->
+      <div
+        role="group"
+        aria-label={t.langLabel}
+        class="inline-flex items-center rounded-full border border-line bg-surface p-0.5 text-[11px] font-semibold tracking-[0.06em]"
+      >
+        <a
+          href={alt.fr}
+          hreflang="fr"
+          aria-current={!isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2.5 py-1 transition-all duration-200',
+            !isEn
+              ? 'bg-ink text-canvas shadow-xs'
+              : 'text-ink-muted hover:text-ink',
+          ]}
+        >
+          FR
+        </a>
+        <a
+          href={alt.en}
+          hreflang="en"
+          aria-current={isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2.5 py-1 transition-all duration-200',
+            isEn
+              ? 'bg-ink text-canvas shadow-xs'
+              : 'text-ink-muted hover:text-ink',
+          ]}
+        >
+          EN
+        </a>
+      </div>
 
       <!-- Toggle Light / Dark discret -->
       <button
         type="button"
         class="theme-toggle-btn inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:text-cta-text"
-        aria-label="Basculer entre le thème clair et le thème sombre"
-        title="Changer de thème"
+        aria-label={t.themeLabel}
+        title={t.themeTitle}
       >
           <svg
             viewBox="0 0 20 20"
@@ -180,11 +276,44 @@ const isActive = (href: string) =>
     </div>
 
     <!-- Navigation mobile (discrète, cibles tactiles >= 44px) -->
-    <div id="mobile-nav-container" class="flex items-center gap-1 md:hidden" aria-hidden="true">
+    <div id="mobile-nav-container" class="flex items-center gap-1.5 md:hidden" aria-hidden="true">
+      <div
+        role="group"
+        aria-label={t.langLabel}
+        class="inline-flex items-center rounded-full border border-line bg-surface p-0.5 text-[11px] font-semibold tracking-[0.06em]"
+      >
+        <a
+          href={alt.fr}
+          hreflang="fr"
+          aria-current={!isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2 py-1 transition-all duration-200',
+            !isEn
+              ? 'bg-ink text-canvas shadow-xs'
+              : 'text-ink-muted hover:text-ink',
+          ]}
+        >
+          FR
+        </a>
+        <a
+          href={alt.en}
+          hreflang="en"
+          aria-current={isEn ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-2 py-1 transition-all duration-200',
+            isEn
+              ? 'bg-ink text-canvas shadow-xs'
+              : 'text-ink-muted hover:text-ink',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
       <button
         type="button"
         class="theme-toggle-btn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:text-cta-text"
-        aria-label="Basculer entre le thème clair et le thème sombre"
+        aria-label={t.themeLabel}
       >
         <svg
           viewBox="0 0 20 20"
@@ -243,9 +372,9 @@ const isActive = (href: string) =>
 
         <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
         <template id="mobile-nav-template">
-          <nav aria-label="Navigation mobile" class="mx-auto max-w-lg">
+          <nav aria-label={t.mobileNavLabel} class="mx-auto max-w-lg">
             <p class="pb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-              Services
+              {t.services}
             </p>
             <div class="divide-y divide-line border-t border-b border-line">
               {
@@ -280,50 +409,50 @@ const isActive = (href: string) =>
 
             <div class="mt-5 grid grid-cols-3 gap-2">
               <a
-                href="/lab"
+                href={localizePath('/lab', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive('/lab')
+                  isActive(localizePath('/lab', lang))
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                Lab
+                {t.lab}
               </a>
               <a
-                href="/realisations"
+                href={localizePath('/realisations', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive('/realisations')
+                  isActive(localizePath('/realisations', lang))
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                Réalisations
+                {t.projects}
               </a>
               <a
-                href="/a-propos"
+                href={localizePath('/a-propos', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive('/a-propos')
+                  isActive(localizePath('/a-propos', lang))
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                À propos
+                {t.about}
               </a>
             </div>
 
             <div class="mt-5 border-t border-line pt-5">
               <a
-                href="/contact"
+                href={localizePath('/contact', lang)}
                 class="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
               >
-                <span>Discuter d'un projet</span>
+                <span>{t.mobileCta}</span>
                 <span aria-hidden="true">→</span>
               </a>
               <p class="mt-3 text-center text-xs text-ink-muted">
-                contact@elianb.dev · Réponse sous 24h ouvrées
+                {t.mobileNote}
               </p>
             </div>
           </nav>
