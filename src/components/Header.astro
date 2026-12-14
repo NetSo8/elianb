@@ -101,6 +101,16 @@ const isActive = (href: string) =>
         </div>
 
         <a
+          href="/lab"
+          class:list={[
+            'text-sm font-normal transition-colors',
+            isActive('/lab') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+          ]}
+        >
+          Lab
+        </a>
+
+        <a
           href="/realisations"
           class:list={[
             'text-sm font-normal transition-colors',
@@ -228,37 +238,93 @@ const isActive = (href: string) =>
           hidden
           inert
           aria-hidden="true"
-          class="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-md border border-line bg-canvas p-3"
+          class="fixed inset-x-0 top-16 z-50 h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain bg-canvas px-6 py-6 sm:px-10"
         ></div>
 
         <!-- Template inerte : zéro lien dupliqué dans le DOM tant que le menu mobile n'est pas ouvert -->
         <template id="mobile-nav-template">
-          <nav aria-label="Navigation mobile">
-            <p class="px-2.5 pb-1.5 text-xs tracking-[0.06em] text-ink-muted">
+          <nav aria-label="Navigation mobile" class="mx-auto max-w-lg">
+            <p class="pb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
               Services
             </p>
-            <div class="divide-y divide-line">
+            <div class="divide-y divide-line border-t border-b border-line">
               {
                 serviceLinks.map((item) => (
                   <a
                     href={item.href}
-                    class="block px-2.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface hover:text-cta-text"
+                    class:list={[
+                      'group flex items-baseline justify-between gap-4 py-3.5 transition-colors',
+                      isActive(item.href) ? 'text-cta-text' : 'text-ink hover:text-cta-text',
+                    ]}
                   >
-                    {item.label}
+                    <div class="flex items-baseline gap-3.5">
+                      <span class="font-mono text-xs tabular-nums text-ink-muted">
+                        {item.code}
+                      </span>
+                      <div>
+                        <span class="block font-display text-base font-bold tracking-[-0.015em]">
+                          {item.label}
+                        </span>
+                        <span class="mt-0.5 block text-xs leading-snug text-ink-secondary">
+                          {item.short}
+                        </span>
+                      </div>
+                    </div>
+                    <span class="text-sm text-ink-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-cta-text" aria-hidden="true">
+                      →
+                    </span>
                   </a>
                 ))
               }
             </div>
-            <div class="mt-2 flex flex-col border-t border-line pt-2 text-sm">
-              <a href="/realisations" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
+
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              <a
+                href="/lab"
+                class:list={[
+                  'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
+                  isActive('/lab')
+                    ? 'border-cta bg-surface text-cta-text'
+                    : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
+                ]}
+              >
+                Lab
+              </a>
+              <a
+                href="/realisations"
+                class:list={[
+                  'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
+                  isActive('/realisations')
+                    ? 'border-cta bg-surface text-cta-text'
+                    : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
+                ]}
+              >
                 Réalisations
               </a>
-              <a href="/a-propos" class="px-2.5 py-2.5 text-ink-secondary hover:bg-surface hover:text-cta-text">
+              <a
+                href="/a-propos"
+                class:list={[
+                  'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
+                  isActive('/a-propos')
+                    ? 'border-cta bg-surface text-cta-text'
+                    : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
+                ]}
+              >
                 À propos
               </a>
-              <a href="/contact" class="px-2.5 py-2.5 font-semibold text-cta-text hover:bg-surface">
-                Discuter d'un projet →
+            </div>
+
+            <div class="mt-5 border-t border-line pt-5">
+              <a
+                href="/contact"
+                class="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-cta-ink transition-colors hover:bg-cta-hover"
+              >
+                <span>Discuter d'un projet</span>
+                <span aria-hidden="true">→</span>
               </a>
+              <p class="mt-3 text-center text-xs text-ink-muted">
+                contact@elianb.dev · Réponse sous 24h ouvrées
+              </p>
             </div>
           </nav>
         </template>
@@ -336,11 +402,15 @@ const isActive = (href: string) =>
       mobilePanel.hidden = false;
       mobilePanel.inert = false;
       mobilePanel.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     } else {
       mobilePanel.hidden = true;
       mobilePanel.inert = true;
       mobilePanel.setAttribute('aria-hidden', 'true');
       mobilePanel.replaceChildren();
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     }
   };
 

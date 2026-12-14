@@ -4,23 +4,23 @@ import InferenceBench from '../components/InferenceBench.astro';
 
 const explorations = [
   {
-    title: 'Inférence IA locale & quantification',
+    title: 'Cryptographie appliquée & protection des données',
     summary:
-      "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale, sans cloud externe. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour savoir quand un modèle compact suffit à traiter des documents d'entreprise en toute confidentialité.",
+      "Mon terrain d'expérimentation principal : chiffrement de bout en bout, dérivation de clés (Argon2id), signatures numériques, stockage chiffré local et protocoles sobres pour protéger concrètement les fichiers et échanges sans dépendre d'un tiers de confiance.",
     href: '/services/developpement-csharp-dotnet',
     linkLabel: 'Voir les outils métier sur-mesure',
   },
   {
-    title: 'Outils locaux haute performance & sobriété mémoire',
+    title: 'Vie privée & inférence IA locale',
     summary:
-      "Conception d'utilitaires systèmes, moteurs d'indexation instantanés et pipelines de traitement optimisés (C++20 / TypeScript) pour démarrer en quelques millisecondes, afin de bâtir des applications métier rapides et sobres en hébergement.",
+      "Bancs d'essai autour de l'exécution de modèles ouverts sur station locale, sans cloud externe ni télémétrie. Étude des compromis réels entre précision, quantification (FP16, INT8, INT4) et mémoire VRAM pour traiter des documents sensibles en toute confidentialité.",
     href: '/services/developpement-csharp-dotnet',
     linkLabel: 'Découvrir le développement sur-mesure',
   },
   {
-    title: 'Prototypes d’agents & harnais déterministes',
+    title: 'Outils locaux haute performance & sobriété mémoire',
     summary:
-      "Moteurs d'encadrement pour modèles IA : validation stricte de schémas de sortie, journaux rejouables étape par étape, plafonnement des coûts et tests de non-régression avant toute mise en production.",
+      "Conception d'utilitaires systèmes, moteurs d'indexation instantanés et logiciels natifs sans télémétrie (C++20 / C# / TypeScript) pour démarrer en quelques millisecondes et garder la maîtrise complète de vos machines.",
     href: '/services/creation-maintenance-site-web',
     linkLabel: 'Découvrir la création & maintenance web',
   },
@@ -28,8 +28,8 @@ const explorations = [
 ---
 
 <Layout
-  title="Lab R&D · Inférence IA locale & Performance | ELIAN B."
-  description="Le laboratoire personnel d'Elian Bourdil : explorations en inférence IA locale, optimisation logicielle et prototypes de harnais IA déterministes."
+  title="Lab R&D · Cryptographie, Vie Privée & Inférence Locale | ELIAN B."
+  description="Le laboratoire personnel d'Elian Bourdil : expérimentations en cryptographie appliquée, outils orientés vie privée, inférence IA locale et performance logicielle."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- EN-TÊTE LAB ÉDITORIAL + VISUEL FULL-BLEED -->
@@ -37,10 +37,10 @@ const explorations = [
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
         <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Un laboratoire personnel pour tester avant de conseiller.
+          Cryptographie, vie privée et essais sur matériel réel.
         </h1>
         <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-ink-secondary">
-          Prototypes personnels, mesures matérielles et veille continue autour de l'inférence locale et de la sobriété logicielle : un terrain concret qui nourrit la fiabilité des{' '}
+          Mon terrain de bidouille et de recherche technique : cryptographie appliquée, outils sans télémétrie, inférence locale et sobriété logicielle. Une rigueur concrète qui nourrit les{' '}
           <a href="/services/developpement-csharp-dotnet" class="kinetic-link font-medium text-ink">
             <span>outils développés pour mes clients</span>
           </a>.
