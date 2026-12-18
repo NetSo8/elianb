@@ -4,74 +4,153 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Mentions légales & Politique de confidentialité | ELIAN B."
-  description="Mentions légales, informations sur l'éditeur Elian Bourdil (Perpignan, 66) et politique de confidentialité RGPD du site elianb.dev."
+  description="Mentions légales (LCEN), hébergement OVHcloud et politique de confidentialité RGPD du site elianb.dev (Elian Bourdil, Rivesaltes)."
 >
   <section class="py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12">
         <div class="lg:col-span-4">
-          <h1 class="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
+          <p class="text-xs text-ink-muted">LCEN · RGPD · Zéro cookie</p>
+          <h1 class="mt-4 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
             Mentions légales &amp; Confidentialité
           </h1>
+          <p class="mt-6 text-xs text-ink-muted">
+            Dernière mise à jour : décembre 2026
+          </p>
         </div>
 
         <div class="space-y-8 lg:col-span-7 lg:col-start-6">
-        <div class="bg-surface p-8 sm:p-10">
-          <h2 class="font-display text-xl font-semibold text-ink">1. Éditeur du site</h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Le site <strong class="font-semibold text-ink">elianb.dev</strong> est édité par :
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-ink">
-            <li>Nom &amp; Prénom : Elian Bourdil (exerçant sous l'enseigne ELIAN B.)</li>
-            <li>Statut juridique : Entrepreneur individuel (Auto-entrepreneur / Micro-entreprise)</li>
-            <li>Localisation : 66000 Perpignan, Pyrénées-Orientales, France</li>
-            <li>Numéro SIRET : [À compléter lors de la mise en ligne]</li>
-            <li>TVA : TVA non applicable, art. 293 B du CGI [À adapter selon régime]</li>
-            <li>
-              Contact électronique :{' '}
-              <a href="mailto:contact@elianb.dev" class="underline transition-colors hover:text-cta-text">
-                contact@elianb.dev
-              </a>
-            </li>
-            <li>Directeur de la publication : Elian Bourdil</li>
-          </ul>
-        </div>
-
-        <div class="bg-surface p-8 sm:p-10">
-          <h2 class="font-display text-xl font-semibold text-ink">2. Hébergement</h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-            Ce site statique est hébergé par :
-          </p>
-          <ul class="mt-4 space-y-2 text-xs text-ink">
-            <li>Hébergeur : [À compléter, ex. Cloudflare Pages / Vercel / OVHcloud]</li>
-            <li>Adresse : [Adresse sociale de l'hébergeur choisi]</li>
-          </ul>
-        </div>
-
-        <div class="bg-surface p-8 sm:p-10">
-          <h2 class="font-display text-xl font-semibold text-ink">3. Propriété intellectuelle</h2>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-            L'ensemble des contenus présents sur le site <strong class="font-semibold text-ink">elianb.dev</strong> (textes, structure, code source de présentation, visuels et éléments graphiques) est la propriété exclusive d'Elian Bourdil, sauf mention contraire explicite. Toute reproduction ou réutilisation non autorisée est interdite.
-          </p>
-        </div>
-
-        <div class="bg-surface p-8 sm:p-10">
-          <h2 class="font-display text-xl font-semibold text-ink">
-            4. Protection des données personnelles (RGPD) &amp; Cookies
-          </h2>
-          <div class="mt-3 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
-            <p>
-              <strong class="font-semibold text-ink">Zéro traceur publicitaire :</strong> Le site <code class="text-xs text-ink">elianb.dev</code> ne dépose aucun cookie publicitaire, aucun pixel de suivi tiers et ne revend aucune donnée personnelle. Seule votre préférence d'affichage (thème clair ou sombre) peut être enregistrée localement sur votre navigateur.
+          <!-- 1. Éditeur du site -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">1. Éditeur du site</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), le site <strong class="font-semibold text-ink">elianb.dev</strong> est édité par :
             </p>
-            <p>
-              <strong class="font-semibold text-ink">Données de contact :</strong> Les informations que vous transmettez volontairement par courrier électronique à <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">contact@elianb.dev</a> (nom, adresse email, contenu de votre demande professionnelle) sont utilisées exclusivement par Elian Bourdil afin de répondre à votre sollicitation commerciale ou établir un devis.
+            <ul class="mt-4 space-y-2 text-xs text-ink">
+              <li>Nom &amp; Prénom : Elian Bourdil (exerçant sous l'enseigne ELIAN B.)</li>
+              <li>Statut juridique : Entrepreneur individuel (Micro-entreprise)</li>
+              <li>Adresse : 66600 Rivesaltes, France</li>
+              <li>Numéro SIRET : 830 777 298 00019</li>
+              <li>TVA : TVA non applicable, art. 293 B du CGI</li>
+              <li>
+                Contact électronique :{' '}
+                <a href="mailto:contact@elianb.dev" class="underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>
+              </li>
+              <li>Directeur de la publication : Elian Bourdil</li>
+            </ul>
+          </div>
+
+          <!-- 2. Hébergement -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">2. Hébergement</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Le site <strong class="font-semibold text-ink">elianb.dev</strong> est un site statique hébergé en France par :
             </p>
-            <p>
-              Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez à tout moment d'un droit d'accès, de rectification et de suppression des informations vous concernant sur simple demande envoyée à <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">contact@elianb.dev</a>.
+            <ul class="mt-4 space-y-2 text-xs text-ink">
+              <li>Hébergeur : OVH SAS (filiale d'OVH Groupe SA)</li>
+              <li>Siège social : 2 rue Kellermann, 59100 Roubaix, France</li>
+              <li>RCS : Lille Métropole 424 761 419 00045</li>
+              <li>Téléphone : 1007 (depuis la France) ou +33 9 72 10 10 07</li>
+              <li>
+                Site web :{' '}
+                <a
+                  href="https://www.ovhcloud.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline transition-colors hover:text-cta-text"
+                >
+                  https://www.ovhcloud.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. Propriété intellectuelle -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">3. Propriété intellectuelle</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              L'ensemble des contenus présents sur le site <strong class="font-semibold text-ink">elianb.dev</strong> (textes, structure, code source, animations, visuels et éléments graphiques) est la propriété exclusive d'Elian Bourdil, sauf mention contraire explicite. Toute reproduction, représentation, modification ou réutilisation totale ou partielle sans autorisation écrite préalable est interdite (articles L.335-2 et suivants du Code de la propriété intellectuelle).
+            </p>
+          </div>
+
+          <!-- 4. Responsabilité & Liens externes -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">4. Responsabilité &amp; Liens externes</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Les informations publiées sur ce site sont fournies à titre indicatif et peuvent évoluer sans préavis. Le site peut contenir des liens hypertextes vers des plateformes tierces (telles que GitHub ou LinkedIn) sur lesquelles l'éditeur n'exerce aucun contrôle et décline toute responsabilité quant à leur contenu ou leur politique de confidentialité.
+            </p>
+          </div>
+
+          <!-- 5. Protection des données personnelles (RGPD) -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">
+              5. Protection des données personnelles (RGPD)
+            </h2>
+            <div class="mt-3 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              <p>
+                <strong class="font-semibold text-ink">Responsable du traitement :</strong> Elian Bourdil (
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>
+                ).
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Aucune collecte passive sur le site :</strong> Le site <code class="text-xs text-ink">elianb.dev</code> est un site vitrine statique. Il ne comporte aucun formulaire de collecte, aucun espace membre, aucun outil de mesure d'audience intrusif et ne collecte aucune donnée personnelle lors de votre navigation.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Prise de contact par email :</strong> Les seules données personnelles susceptibles d'être traitées sont celles que vous transmettez volontairement en écrivant à{' '}
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>{' '}
+                (nom, prénom, adresse email, contenu de votre message). Elles sont traitées exclusivement par Elian Bourdil pour répondre à votre demande ou établir un devis (base légale : exécution de mesures précontractuelles et intérêt légitime, art. 6.1.b et 6.1.f du RGPD). Elles ne sont jamais cédées ni revendues à des tiers et sont conservées au maximum <strong class="font-semibold text-ink">3 ans</strong> après le dernier échange (ou pendant la durée légale applicable en cas de relation commerciale).
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Journaux techniques &amp; ressources tierces :</strong> Pour assurer la sécurité et la disponibilité du site, l'hébergeur OVH SAS peut enregistrer des journaux techniques de connexion (adresse IP, date, URL demandée) conformément à ses obligations légales. Les polices de caractères sont chargées via Fontshare (<code class="text-xs text-ink">api.fontshare.com</code> / <code class="text-xs text-ink">cdn.fontshare.com</code>), ce qui implique une requête technique directe de votre navigateur vers ce CDN.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Vos droits :</strong> Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur les données vous concernant. Pour exercer ces droits, écrivez à{' '}
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>
+                . Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la{' '}
+                <a
+                  href="https://www.cnil.fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-ink underline transition-colors hover:text-cta-text"
+                >
+                  CNIL
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+
+          <!-- 6. Cookies & Stockage local -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">
+              6. Cookies &amp; Stockage local
+            </h2>
+            <div class="mt-3 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              <p>
+                <strong class="font-semibold text-ink">Aucun cookie :</strong> Le site <code class="text-xs text-ink">elianb.dev</code> ne dépose aucun cookie sur votre terminal (ni cookie publicitaire, ni cookie analytique, ni traceur tiers). Conformément aux recommandations de la CNIL, aucun bandeau de recueil de consentement n'est donc nécessaire.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Préférence d'affichage locale :</strong> Seule la clé technique <code class="text-xs text-ink">elianb-theme</code> peut être enregistrée dans le stockage local (<code class="text-xs text-ink">localStorage</code>) de votre navigateur afin de mémoriser votre choix entre le mode clair et le mode sombre. Ce stockage strictement fonctionnel reste sur votre appareil et est exempté de consentement (article 82 de la loi Informatique et Libertés).
+              </p>
+            </div>
+          </div>
+
+          <!-- 7. Droit applicable -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">7. Droit applicable</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Les présentes mentions légales sont régies par le droit français. En cas de litige et à défaut de résolution amiable, les tribunaux français seront seuls compétents.
             </p>
           </div>
         </div>
-      </div>
       </div>
     </div>
   </section>

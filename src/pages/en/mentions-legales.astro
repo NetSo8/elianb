@@ -4,27 +4,34 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout
   title="Legal Notice & Privacy Policy | ELIAN B."
-  description="Legal notice, publisher details for Elian Bourdil (Perpignan, France) and GDPR privacy policy for elianb.dev."
+  description="Legal notice (French LCEN), OVHcloud hosting details and GDPR privacy policy for elianb.dev (Elian Bourdil, Rivesaltes, France)."
 >
   <section class="py-24 sm:py-28 lg:py-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12">
         <div class="lg:col-span-4">
-          <h1 class="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
+          <p class="text-xs text-ink-muted">LCEN · GDPR · Zero cookies</p>
+          <h1 class="mt-4 font-display text-[clamp(2.5rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
             Legal Notice &amp; Privacy
           </h1>
+          <p class="mt-6 text-xs text-ink-muted">
+            Last updated: December 2026
+          </p>
         </div>
 
         <div class="space-y-8 lg:col-span-7 lg:col-start-6">
+          <!-- 1. Publisher -->
           <div class="bg-surface p-8 sm:p-10">
             <h2 class="font-display text-xl font-semibold text-ink">1. Publisher</h2>
             <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
-              The website <strong class="font-semibold text-ink">elianb.dev</strong> is published by:
+              In accordance with French Law No. 2004-575 of 21 June 2004 (LCEN), the website <strong class="font-semibold text-ink">elianb.dev</strong> is published by:
             </p>
             <ul class="mt-4 space-y-2 text-xs text-ink">
               <li>Full name: Elian Bourdil (operating under ELIAN B.)</li>
-              <li>Legal status: Sole proprietor (Auto-entrepreneur / Micro-entreprise, France)</li>
-              <li>Location: 66000 Perpignan, Pyrénées-Orientales, France</li>
+              <li>Legal status: Sole proprietor (Entrepreneur individuel / Micro-entreprise, France)</li>
+              <li>Address: 66600 Rivesaltes, France</li>
+              <li>SIRET number: 830 777 298 00019</li>
+              <li>VAT: VAT not applicable, art. 293 B of the French General Tax Code (CGI)</li>
               <li>
                 Email:{' '}
                 <a href="mailto:contact@elianb.dev" class="underline transition-colors hover:text-cta-text">
@@ -35,25 +42,113 @@ import Layout from '../../layouts/Layout.astro';
             </ul>
           </div>
 
+          <!-- 2. Hosting -->
           <div class="bg-surface p-8 sm:p-10">
-            <h2 class="font-display text-xl font-semibold text-ink">2. Intellectual property</h2>
+            <h2 class="font-display text-xl font-semibold text-ink">2. Hosting</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              <strong class="font-semibold text-ink">elianb.dev</strong> is a static website hosted in France by:
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-ink">
+              <li>Host: OVH SAS (subsidiary of OVH Groupe SA)</li>
+              <li>Registered office: 2 rue Kellermann, 59100 Roubaix, France</li>
+              <li>Trade register: RCS Lille Métropole 424 761 419 00045</li>
+              <li>Phone: 1007 (from France) or +33 9 72 10 10 07</li>
+              <li>
+                Website:{' '}
+                <a
+                  href="https://www.ovhcloud.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline transition-colors hover:text-cta-text"
+                >
+                  https://www.ovhcloud.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. Intellectual property -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">3. Intellectual property</h2>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              All content on <strong class="font-semibold text-ink">elianb.dev</strong> (copy, layout, source code and visuals) is the exclusive property of Elian Bourdil unless stated otherwise.
+              All content on <strong class="font-semibold text-ink">elianb.dev</strong> (copy, layout, source code, animations and visuals) is the exclusive property of Elian Bourdil unless stated otherwise. Any unauthorized reproduction or reuse is prohibited under the French Intellectual Property Code.
             </p>
           </div>
 
+          <!-- 4. Liability & External links -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">4. Liability &amp; External links</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Information published on this site is provided for informational purposes and may change without notice. This site may include links to third-party platforms (such as GitHub or LinkedIn) over which the publisher has no control and assumes no responsibility.
+            </p>
+          </div>
+
+          <!-- 5. Personal data (GDPR) -->
           <div class="bg-surface p-8 sm:p-10">
             <h2 class="font-display text-xl font-semibold text-ink">
-              3. Personal data (GDPR) &amp; Cookies
+              5. Personal data (GDPR)
             </h2>
             <div class="mt-3 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
               <p>
-                <strong class="font-semibold text-ink">Zero ad trackers:</strong> <code class="text-xs text-ink">elianb.dev</code> sets no advertising cookies, no third-party tracking pixels and sells no personal data. Only your display preference (light or dark theme) may be stored locally in your browser.
+                <strong class="font-semibold text-ink">Data controller:</strong> Elian Bourdil (
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>
+                ).
               </p>
               <p>
-                <strong class="font-semibold text-ink">Contact data:</strong> Information sent voluntarily by email to <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">contact@elianb.dev</a> is used solely by Elian Bourdil to answer your inquiry or prepare a quote. Under GDPR, you may request access, correction or deletion at any time by emailing <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">contact@elianb.dev</a>.
+                <strong class="font-semibold text-ink">No passive data collection:</strong> <code class="text-xs text-ink">elianb.dev</code> is a static showcase website. It has no contact forms, no user accounts, no intrusive analytics and collects no personal data while you browse.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Direct email contact:</strong> The only personal data that may be processed is information you voluntarily send by email to{' '}
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>{' '}
+                (name, email address, message content). It is used solely by Elian Bourdil to respond to your inquiry or prepare a quote (legal basis: pre-contractual measures and legitimate interest, GDPR Art. 6.1.b and 6.1.f). It is never sold or shared with third parties and is retained for a maximum of <strong class="font-semibold text-ink">3 years</strong> after the last exchange (or the statutory retention period in the event of a commercial relationship).
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Technical logs &amp; third-party assets:</strong> To ensure security and uptime, the hosting provider OVH SAS may record standard server access logs (IP address, timestamp, requested URL) in accordance with its legal obligations. Web fonts are loaded via Fontshare (<code class="text-xs text-ink">api.fontshare.com</code> / <code class="text-xs text-ink">cdn.fontshare.com</code>), which involves a direct technical request from your browser to that CDN.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Your rights:</strong> Under the GDPR, you have the right to access, rectify, erase, restrict, object to and port your personal data. To exercise these rights, email{' '}
+                <a href="mailto:contact@elianb.dev" class="font-medium text-ink underline transition-colors hover:text-cta-text">
+                  contact@elianb.dev
+                </a>
+                . You also have the right to lodge a complaint with the French supervisory authority (
+                <a
+                  href="https://www.cnil.fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-ink underline transition-colors hover:text-cta-text"
+                >
+                  CNIL
+                </a>
+                ).
               </p>
             </div>
+          </div>
+
+          <!-- 6. Cookies & Local storage -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">
+              6. Cookies &amp; Local storage
+            </h2>
+            <div class="mt-3 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              <p>
+                <strong class="font-semibold text-ink">No cookies:</strong> <code class="text-xs text-ink">elianb.dev</code> sets no cookies on your device (no advertising, analytics or third-party tracking cookies). Accordingly, no cookie consent banner is required.
+              </p>
+              <p>
+                <strong class="font-semibold text-ink">Local display preference:</strong> Only the technical key <code class="text-xs text-ink">elianb-theme</code> may be stored in your browser's <code class="text-xs text-ink">localStorage</code> to remember your light/dark theme choice. This strictly functional preference remains on your device and is exempt from consent.
+              </p>
+            </div>
+          </div>
+
+          <!-- 7. Governing law -->
+          <div class="bg-surface p-8 sm:p-10">
+            <h2 class="font-display text-xl font-semibold text-ink">7. Governing law</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              This legal notice is governed by French law. In the event of a dispute and failing amicable resolution, the French courts shall have sole jurisdiction.
+            </p>
           </div>
         </div>
       </div>
