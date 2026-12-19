@@ -1,5 +1,6 @@
 ﻿---
 import { getLangFromPath, localizePath } from '../config/i18n';
+import BrandLogo from './BrandLogo.astro';
 
 const year = new Date().getFullYear();
 const lang = getLangFromPath(Astro.url.pathname);
@@ -13,9 +14,10 @@ const isEn = lang === 'en';
       <div class="md:col-span-5">
         <a
           href={localizePath('/', lang)}
-          class="font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
+          class="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-[0.04em] text-ink transition-colors hover:text-cta-text"
         >
-          ELIAN B.
+          <BrandLogo class="h-6 w-6 shrink-0" />
+          <span>ELIAN B.</span>
         </a>
         <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
           {

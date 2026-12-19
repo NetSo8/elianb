@@ -45,6 +45,7 @@ const professionalServiceSchema = {
     "Elian Bourdil, technicien informatique et développeur indépendant près de Perpignan (66) : création et maintenance de sites web, outils métier sur-mesure et maintenance Windows.",
   url: `${SITE_URL}/`,
   email: 'contact@elianb.dev',
+  logo: new URL('/favicon-192x192.png', siteUrl).toString(),
   image: absoluteOgImage,
   founder: {
     '@type': 'Person',
@@ -177,11 +178,11 @@ const extraSchemas = extraJsonLd
       })();
     </script>
 
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3' fill='%231D4ED8'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
