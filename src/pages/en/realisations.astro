@@ -5,20 +5,18 @@ import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 ---
 
 <Layout
-  title="Projects & open-source | ELIAN B."
-  description="Technical projects, custom business tools and open-source repositories by Elian Bourdil. Detailed client case studies coming soon."
+  title="Technical work & Lab | ELIAN B."
+  description="Proof by code: open-source repositories on GitHub (NetSo8), Lab notes, native tools (C#, C/C++) and local benchmarks by Elian Bourdil."
 >
   <section class="pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
-        <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Technical projects and case studies.
+        <p class="text-sm font-medium text-ink-muted">Proof by code</p>
+        <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Technical work &amp; Lab.
         </h1>
         <p class="mt-8 max-w-[54ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Detailed client case studies will be added gradually as they go live.
-        </p>
-        <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
-          In the meantime, you can explore my repositories, system utilities and open-source technical projects directly on GitHub.
+          Source code, native utilities and engineering notes published on GitHub and in the Lab. Each technical sheet follows the same structure: stack, constraint solved and real measurements (memory footprint, execution time).
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -26,10 +24,79 @@ import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
             <span>Browse GitHub (NetSo8)</span>
           </MagneticButton>
           <a href="/en/lab" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>View R&amp;D Lab</span>
+            <span>Read Lab notes</span>
             <span class="kinetic-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+      </div>
+
+      <!-- Minimal technical card template (ready for real metrics) -->
+      <div class="mt-20 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>GITHUB · NETSO8</span>
+              <span>SOURCE CODE</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Public repositories &amp; native utilities
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Local utilities, systems components and cloud-free prototypes available directly in their source repositories.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Stack</dt>
+              <dd class="mt-1 text-ink">C# / C++ / Web</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Constraint</dt>
+              <dd class="mt-1 text-ink">Local execution</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Repo</dt>
+              <dd class="mt-1">
+                <a href="https://github.com/NetSo8" target="_blank" rel="noopener noreferrer" class="text-cta-text hover:underline">
+                  NetSo8 ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>LAB · R&amp;D NOTES</span>
+              <span>BENCHMARKS</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Applied cryptography &amp; hardware tests
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Research notes, real-hardware benchmarks, memory footprint and offline processing architectures.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Focus</dt>
+              <dd class="mt-1 text-ink">Crypto / Local</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Metrics</dt>
+              <dd class="mt-1 text-ink">RAM / Latency</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Notes</dt>
+              <dd class="mt-1">
+                <a href="/en/lab" class="text-cta-text hover:underline">
+                  /en/lab →
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
@@ -38,10 +105,10 @@ import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Need a website, custom tool or maintenance?
+        Building a native tool or local-first engine?
       </h2>
       <p class="mx-auto mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-        Write to me directly to describe your technical context and see what makes sense to build.
+        Write to me directly to share your technical context, data constraints and performance targets.
       </p>
       <div class="mt-10">
         <MagneticButton href="/en/contact">

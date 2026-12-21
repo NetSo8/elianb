@@ -38,11 +38,13 @@ const showBusinessSchema = cleanPath === '/' || cleanPath === '/contact';
 
 const professionalServiceSchema = {
   '@context': 'https://schema.org',
-  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#business`,
   name: 'ELIAN B. · Elian Bourdil',
   description:
-    "Elian Bourdil, technicien informatique et développeur indépendant près de Perpignan (66) : création et maintenance de sites web, outils métier sur-mesure et maintenance Windows.",
+    lang === 'en'
+      ? 'Elian Bourdil, independent systems-oriented software engineer: native software (C#, C/C++), deterministic local-first engines, applied cryptography and minimal high-performance web. Based between Perpignan & Barcelona, remote across Europe.'
+      : 'Elian Bourdil, ingénieur logiciel indépendant orienté systèmes : logiciels natifs (C#, C/C++), moteurs déterministes local-first, cryptographie appliquée et web sobre haute performance. Basé entre Perpignan et Barcelone, missions à distance en Europe.',
   url: `${SITE_URL}/`,
   email: 'contact@elianb.dev',
   logo: new URL('/favicon-192x192.png', siteUrl).toString(),
@@ -50,7 +52,10 @@ const professionalServiceSchema = {
   founder: {
     '@type': 'Person',
     name: 'Elian Bourdil',
-    jobTitle: 'Technicien informatique et développeur indépendant',
+    jobTitle:
+      lang === 'en'
+        ? 'Independent Systems & Local-First Software Engineer'
+        : 'Ingénieur logiciel indépendant · Systèmes, natif & local-first',
   },
   address: {
     '@type': 'PostalAddress',
@@ -61,18 +66,17 @@ const professionalServiceSchema = {
   },
   areaServed: [
     { '@type': 'City', name: 'Perpignan' },
-    { '@type': 'City', name: 'Rivesaltes' },
-    { '@type': 'AdministrativeArea', name: 'Pyrénées-Orientales (66)' },
-    { '@type': 'AdministrativeArea', name: 'Occitanie' },
+    { '@type': 'City', name: 'Barcelona' },
     { '@type': 'Country', name: 'France' },
+    { '@type': 'Country', name: 'Spain' },
+    { '@type': 'Place', name: 'Europe' },
   ],
   knowsAbout: [
-    'Création et maintenance de sites web',
-    'Outils métier et logiciels sur-mesure',
-    'Vie privée, données locales et cryptographie appliquée',
-    'Développement C# / .NET et web léger',
-    'Maintenance informatique et audit Windows',
-    'Sauvegardes locales et scripts PowerShell',
+    'Logiciels natifs et outils métier sur-mesure (C#, C/C++)',
+    'Moteurs déterministes et architectures local-first',
+    'Traitement de fichiers volumineux hors-ligne et garde-fous de données',
+    'Cryptographie appliquée et zéro télémétrie',
+    'Performance matérielle et web sobre 100 % propriétaire',
   ],
   sameAs: [
     'https://github.com/NetSo8',
@@ -82,14 +86,17 @@ const professionalServiceSchema = {
 
 const breadcrumbLabels: Record<string, string> = {
   services: 'Services',
-  'creation-maintenance-site-web': 'Création & maintenance de sites web',
-  'developpement-csharp-dotnet': 'Outils métier & logiciels sur-mesure',
-  'maintenance-audit-systeme': 'Maintenance informatique & audit Windows',
-  realisations: 'Réalisations',
-  lab: 'Lab R&D',
-  'a-propos': 'À propos',
+  'developpement-csharp-dotnet':
+    lang === 'en' ? 'Native software & custom tools' : 'Logiciels natifs & outils métier',
+  'moteurs-deterministes-local-first':
+    lang === 'en' ? 'Deterministic engines & local privacy' : 'Moteurs déterministes & confidentialité locale',
+  'creation-maintenance-site-web':
+    lang === 'en' ? 'Minimal, high-performance web' : 'Web sobre & haute performance',
+  realisations: lang === 'en' ? 'Technical work' : 'Travaux techniques',
+  lab: 'Lab',
+  'a-propos': lang === 'en' ? 'About' : 'À propos',
   contact: 'Contact',
-  'mentions-legales': 'Mentions légales',
+  'mentions-legales': lang === 'en' ? 'Legal Notice' : 'Mentions légales',
 };
 
 const segments = normalizedPath.split('/').filter(Boolean);

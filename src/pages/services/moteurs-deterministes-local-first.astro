@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+import { SITE_URL } from '../../config/site';
+
+const capabilities = [
+  {
+    title: 'Traitement de fichiers volumineux hors-ligne',
+    description:
+      "Conception de moteurs locaux en streaming capables d'ingérer, transformer, contrôler et exporter des volumes importants (CSV, JSON, XML, binaires, PDF) sans saturation mémoire ni envoi vers un cloud tiers.",
+  },
+  {
+    title: 'Garde-fous de données & validation déterministe',
+    description:
+      "Règles strictes de schéma, contrôles d'intégrité, journalisation reproductible et comportement identique d'une exécution à l'autre pour fiabiliser vos pipelines sensibles.",
+  },
+  {
+    title: 'Cryptographie appliquée & confidentialité locale',
+    description:
+      "Chiffrement au repos et en transit, gestion rigoureuse des clés, vérification d'intégrité et architectures local-first conçues pour que vos données restent sous votre contrôle exclusif.",
+  },
+  {
+    title: 'Zéro télémétrie & exécution air-gapped',
+    description:
+      "Logiciels fonctionnant sans connexion réseau requise, sans collecte d'usage et sans dépendance externe : auditables, autonomes et adaptés aux environnements R&D ou réglementés.",
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Qu’entendez-vous par moteur déterministe ?',
+    answer:
+      "Un traitement dont le résultat est strictement reproductible à entrées identiques, sans effet de bord caché ni dépendance à des services distants imprévisibles. Chaque étape est testable et vérifiable.",
+  },
+  {
+    question: 'Ces moteurs peuvent-ils fonctionner entièrement hors-ligne ?',
+    answer:
+      "Oui. L'architecture est pensée local-first dès le départ : aucune connexion Internet n'est requise en exécution, ce qui convient aux environnements isolés ou soumis à des contraintes de confidentialité strictes.",
+  },
+  {
+    question: 'Comment sont mesurées les performances ?',
+    answer:
+      "Sur matériel réel et jeux de données représentatifs : empreinte mémoire, débit de traitement et temps d'exécution sont profilés avant la livraison.",
+  },
+  {
+    question: 'Intervenez-vous pour des équipes R&D ou B2B en remote ?',
+    answer:
+      "Oui. Basé entre Perpignan et Barcelone, j'interviens à distance en Europe avec des échanges écrits clairs, un dépôt Git propre et des livrables documentés.",
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Moteurs déterministes & confidentialité locale',
+  serviceType: 'Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et architectures local-first',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Barcelona', 'France', 'Spain', 'Europe'],
+  url: `${SITE_URL}/services/moteurs-deterministes-local-first`,
+  description:
+    "Conception de moteurs déterministes et architectures local-first : traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie.",
+};
+---
+
+<Layout
+  title="Moteurs déterministes & confidentialité locale | ELIAN B."
+  description="Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie. Basé entre Perpignan et Barcelone, missions à distance en Europe."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Local-first · Déterminisme &amp; cryptographie</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Moteurs déterministes &amp; confidentialité locale.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie, conçus pour les environnements exigeants.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/contact">
+              <span>Écrire un message</span>
+            </MagneticButton>
+            <a href="/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Logiciels natifs (C#, C/C++) →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Des traitements reproductibles, hors-ligne par défaut.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Vos données restent sur votre infrastructure, traitées par un code auditable à l'empreinte mémoire maîtrisée.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            capabilities.map((item) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {item.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {item.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Questions fréquentes sur les moteurs local-first" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Un pipeline hors-ligne ou un moteur local à fiabiliser ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Écrivez-moi directement pour présenter vos contraintes de volume, de confidentialité et de performance.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

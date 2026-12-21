@@ -6,41 +6,41 @@ import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 
 const services = [
   {
-    id: 'outils',
-    title: 'Custom business tools & software',
-    subtitle: 'Lightweight web apps or native desktop software (C# / .NET) built around your workflow.',
+    id: 'natif',
+    title: 'Native software & custom business tools',
+    subtitle: 'Fast local applications (C#, C/C++), zero per-seat subscription, replacing heavy or cloud-bound workflows.',
     href: '/en/services/developpement-csharp-dotnet',
     image: '/images/studio-native.jpg',
     alt: 'Brutalist macro of brushed aluminum heatsink fins and graphite silicon blocks',
     detail:
-      'Replacing fragile spreadsheets, internal portals, file automation and database connectors, with zero per-user subscription.',
+      'Native desktop applications and internal tools built for local execution: replacing fragile spreadsheets, SQL integration and full source-code ownership.',
   },
   {
-    id: 'maintenance',
-    title: 'IT maintenance & Windows audit',
-    subtitle: 'Troubleshooting, workstation setup, local backups and automation scripts.',
-    href: '/en/services/maintenance-audit-systeme',
+    id: 'moteurs',
+    title: 'Deterministic engines & local privacy',
+    subtitle: 'Offline large-file processing, data guardrails, applied cryptography, zero telemetry.',
+    href: '/en/services/moteurs-deterministes-local-first',
     image: '/images/studio-advisory.jpg',
     alt: 'Brutalist composition of etched silicon plates, steel fasteners and aluminum chassis blocks',
     detail:
-      'Hardware and software maintenance for freelancers and SMBs, local disk or NAS backups, Windows optimization and direct technical support.',
+      'Reproducible local pipelines, strict data validation, encryption and offline processing engineered for sensitive environments and R&D teams.',
   },
   {
     id: 'web',
-    title: 'Website creation & maintenance',
-    subtitle: 'Fast, minimal and 100% owned websites (custom static or clean WordPress).',
+    title: 'Minimal, high-performance web',
+    subtitle: 'Clean, lightweight and 100% owned code, with no CMS or trackers.',
     href: '/en/services/creation-maintenance-site-web',
     image: '/images/studio-local-ai.jpg',
-    alt: 'Minimal dark composition illustrating fast website creation and maintenance',
+    alt: 'Minimal dark composition illustrating clean, fast web architecture',
     detail:
-      'Fast showcase websites, local SEO optimization, recovery of slow websites and transparent maintenance, with no agency lock-in or hidden fees.',
+      'Static interfaces and lightweight technical sites, fast to load, free of heavy dependencies and delivered with full source code.',
   },
 ];
 ---
 
 <Layout
-  title="Websites, custom tools & Windows maintenance | Elian Bourdil"
-  description="Elian Bourdil, independent IT technician and software developer near Perpignan (France): fast websites, custom business tools and Windows maintenance with a privacy-first and applied cryptography mindset."
+  title="Systems Software Engineering · Native, Local-First & Performance | Elian Bourdil"
+  description="Elian Bourdil, independent systems-oriented software engineer: native software (C#, C/C++), deterministic local-first engines, applied cryptography and minimal high-performance web. Based between Perpignan & Barcelona, remote across Europe."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO MONUMENTAL -->
@@ -60,7 +60,7 @@ const services = [
         </h1>
 
         <p class="mt-9 max-w-[52ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Minimal websites, custom business tools and Windows IT maintenance, built with a privacy-first, local-data and applied cryptography approach. Based near Perpignan (France) and working remotely.
+          Systems-oriented software engineering, native tools (C#, C/C++), hardware performance and local-first privacy. Based between Perpignan &amp; Barcelona · Remote across Europe.
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -159,13 +159,13 @@ const services = [
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="reveal-up lg:col-span-6">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Fast tools designed for privacy and local data.
+            Native software, local execution and controlled data.
           </h2>
           <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Whether it is a tracker-free website, a custom business tool or your Windows workstations, the guiding principle stays the same: simplicity, encryption where it matters and zero unnecessary cloud dependency.
+            Whether it is a C# / C++ business tool, an offline processing engine or a minimal web interface, the guiding principle stays the same: simplicity, determinism, applied cryptography and zero unnecessary cloud dependency.
           </p>
           <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-            Documented solutions that are quick to adopt and remain under your control, with no hidden telemetry or black boxes.
+            Documented systems measured on real hardware and delivered with full source code, free of telemetry or black boxes.
           </p>
           <div class="mt-9">
             <a href="/en/a-propos" class="kinetic-link text-sm font-bold text-ink">
@@ -225,16 +225,17 @@ const services = [
     </div>
   </section>
 
-  <!-- 4. PROJECTS & OPEN-SOURCE -->
+  <!-- 4. TECHNICAL WORK & LAB -->
   <section class="border-t border-line py-32 lg:py-44">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="reveal-up grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Technical projects &amp; open-source.
+          <p class="text-sm font-medium text-ink-muted">Proof by code</p>
+          <h2 class="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Technical work &amp; Lab.
           </h2>
           <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-secondary">
-            Detailed client case studies will be added soon. In the meantime, you can browse my tools and technical repositories directly on GitHub.
+            Source code, native prototypes and engineering notes published directly on GitHub and in the Lab: each entry documents the stack, the constraint solved and real measurements.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-6 lg:col-span-4 lg:col-start-9 lg:justify-end">
@@ -244,14 +245,87 @@ const services = [
             rel="noopener noreferrer"
             class="kinetic-link text-sm font-bold text-ink"
           >
-            <span>View GitHub (NetSo8)</span>
+            <span>GitHub (NetSo8)</span>
             <span class="kinetic-arrow" aria-hidden="true">↗</span>
           </a>
+          <a href="/en/lab" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Lab notes</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
           <a href="/en/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Projects page</span>
+            <span>All work</span>
             <span class="kinetic-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+      </div>
+
+      <!-- Minimal technical card template (ready for real metrics) -->
+      <div class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>GITHUB · NETSO8</span>
+              <span>SOURCE CODE</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Public repositories &amp; native utilities
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Command-line tools, systems components and local-first prototypes available directly as source code.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Stack</dt>
+              <dd class="mt-1 text-ink">C# / C++ / Web</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Constraint</dt>
+              <dd class="mt-1 text-ink">Local execution</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Access</dt>
+              <dd class="mt-1">
+                <a href="https://github.com/NetSo8" target="_blank" rel="noopener noreferrer" class="text-cta-text hover:underline">
+                  github.com/NetSo8 ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>LAB · R&amp;D NOTES</span>
+              <span>BENCHMARKS</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Hardware tests, cryptography &amp; benchmarks
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Measurement protocols, memory footprint, execution time and offline guardrails documented in the Lab.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Focus</dt>
+              <dd class="mt-1 text-ink">Crypto / Local</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Metrics</dt>
+              <dd class="mt-1 text-ink">RAM / Latency</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Access</dt>
+              <dd class="mt-1">
+                <a href="/en/lab" class="text-cta-text hover:underline">
+                  /en/lab →
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
@@ -265,7 +339,7 @@ const services = [
           Let's discuss your needs.
         </h2>
         <p class="mx-auto mt-7 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-          Write to me directly to review your website, custom tool idea or IT setup. Clear reply within 24 business hours.
+          Write to me directly to outline your technical context, a native tool to build or a local-first engine to harden. Clear reply within 24 business hours.
         </p>
 
         <div class="mt-11 flex flex-col items-center justify-center gap-6 sm:flex-row">

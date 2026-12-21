@@ -7,66 +7,66 @@ import { SITE_URL } from '../../config/site';
 
 const prestations = [
   {
-    title: 'Création de sites vitrines rapides et sobres',
+    title: 'Architecture statique & code minimaliste',
     description:
-      "Conception de sites professionnels sur-mesure légers ou sous WordPress propre et maîtrisé, selon votre besoin réel. Structure claire, chargement rapide et optimisation pour le référencement local.",
+      "Conception de sites techniques et d'interfaces web sobres en code propre (HTML/CSS/TypeScript, Astro), sans CMS, sans surcharge JavaScript et rapides au chargement.",
   },
   {
-    title: 'Maintenance de sites existants',
+    title: 'Code 100 % propriétaire & sans verrouillage',
     description:
-      "Prise en charge de votre site actuel : mises à jour techniques, sauvegardes automatisées, sécurité de base, nettoyage, suivi d'hébergement et administration système légère.",
+      "Le dépôt Git, le code source, le nom de domaine et l'hébergement restent intégralement à votre nom. Zéro abonnement d'agence, zéro dépendance opaque.",
   },
   {
-    title: 'Optimisation de vitesse & reprise de sites',
+    title: 'Performance, accessibilité & zéro traceur',
     description:
-      "Audit et remise au propre de sites lents, encombrés d'extensions inutiles ou laissés sans suivi. Réduction du poids des pages, correction des erreurs et amélioration de la stabilité.",
+      "Poids des pages maîtrisé, temps de chargement courts, structure sémantique propre et absence totale de cookies publicitaires ou de scripts tiers intrusifs.",
   },
   {
-    title: 'Propriété totale, sans location ni frais cachés',
+    title: 'Refonte sobre & reprise de code existant',
     description:
-      "Le nom de domaine, l'hébergement et le code du site restent à votre nom. Pas de location mensuelle d'agence ni de verrouillage technique qui vous empêche de changer de prestataire.",
+      "Audit technique et réécriture d'interfaces lentes ou surchargées de dépendances vers une base statique légère, maintenable et prévisible.",
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: 'Site sur-mesure léger ou WordPress : comment choisir ?',
+    question: 'Pourquoi une approche sans CMS ?',
     answer:
-      "Si vous cherchez un site vitrine ultra-rapide, fiable et quasi sans maintenance, un site statique sur-mesure léger est souvent le meilleur choix. Si vous publiez régulièrement des articles ou modifiez souvent vos pages en autonomie, un WordPress propre et bien cadré reste pertinent. On choisit ensemble selon votre usage réel.",
+      "Un site statique en code propre élimine la surface d'attaque, les mises à jour fragiles d'extensions et la latence serveur. Le résultat est plus rapide, plus fiable et beaucoup plus simple à maintenir dans le temps.",
   },
   {
-    question: 'Proposez-vous la maintenance seule sur un site déjà existant ?',
+    question: 'Suis-je pleinement propriétaire du code source ?',
     answer:
-      "Oui. Je peux reprendre la maintenance, les mises à jour, les sauvegardes, la sécurité ou l'optimisation de vitesse d'un site existant, même s'il a été réalisé par quelqu'un d'autre.",
+      "Oui, à 100 %. Le dépôt, l'ensemble des fichiers sources et la documentation de déploiement vous sont remis dès la livraison.",
   },
   {
-    question: 'Suis-je pleinement propriétaire de mon site et de mon nom de domaine ?',
+    question: 'Quelles technologies utilisez-vous ?',
     answer:
-      "Oui, à 100 %. Le nom de domaine et l'hébergement sont ouverts à votre nom et l'intégralité des fichiers du site vous appartient dès la livraison, sans aucun frais caché ni location d'agence.",
+      "Principalement des architectures statiques modernes (Astro, TypeScript, CSS minimaliste) choisies pour leur faible empreinte, leur lisibilité et leur pérennité.",
   },
   {
-    question: 'Comment sont facturées la création et la maintenance ?',
+    question: 'Comment se déroule la collaboration ?',
     answer:
-      "Pour une création ou une refonte, le tarif est défini au forfait clair après un premier cadrage écrit. Pour la maintenance, vous choisissez librement entre une intervention ponctuelle ou un suivi simple et transparent.",
+      "Cadrage écrit des besoins et contraintes techniques, proposition forfaitaire claire, puis développement itératif jusqu'à la mise en ligne.",
   },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Création et maintenance de sites web',
-  serviceType: 'Création de sites vitrines rapides, maintenance WordPress et sites sur-mesure',
+  name: 'Web sobre & haute performance',
+  serviceType: 'Développement web minimaliste, statique et 100 % propriétaire sans CMS',
   provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: ['Perpignan', 'Pyrénées-Orientales (66)', 'Occitanie', 'France'],
+  areaServed: ['Perpignan', 'Barcelona', 'France', 'Spain', 'Europe'],
   url: `${SITE_URL}/services/creation-maintenance-site-web`,
   description:
-    "Création de sites web rapides, minimalistes et 100 % propriétaires (sur-mesure léger ou WordPress propre), maintenance et optimisation à Perpignan (66) et en France.",
+    "Conception de sites web sobres, rapides et 100 % propriétaires en code propre, sans CMS ni traceur. Basé entre Perpignan et Barcelone, missions à distance en Europe.",
 };
 ---
 
 <Layout
-  title="Création & maintenance de sites web (66) | ELIAN B."
-  description="Création de sites web rapides, sobres et 100 % propriétaires (sur-mesure ou WordPress), maintenance et optimisation à Perpignan (66) et à distance en France."
+  title="Web sobre & haute performance | ELIAN B."
+  description="Sites web sobres, rapides et 100 % propriétaires en code propre, sans CMS ni traceur. Basé entre Perpignan et Barcelone, missions à distance en Europe."
   extraJsonLd={serviceSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -74,21 +74,21 @@ const serviceSchema = {
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-sm font-medium text-ink-muted">Sites web · Création, reprise &amp; maintenance</p>
+          <p class="text-sm font-medium text-ink-muted">Web sobre · Code propre &amp; haute performance</p>
           <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Des sites web rapides, sobres et durables.
+            Du web minimaliste, rapide et 100 % propriétaire.
           </h1>
         </div>
         <div class="lg:col-span-5">
           <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
-            Création de sites professionnels 100 % propriétaires (sur-mesure léger ou WordPress propre selon votre besoin), reprise de sites lents et maintenance claire, sans usine à gaz.
+            Code propre, architectures statiques légères, zéro traceur et zéro dépendance CMS : des sites conçus pour charger vite et rester maintenables.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <MagneticButton href="/contact">
               <span>Écrire un message</span>
             </MagneticButton>
             <a href="/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
-              <span>Outils métier sur-mesure →</span>
+              <span>Logiciels natifs (C#, C/C++) →</span>
             </a>
           </div>
         </div>
@@ -101,10 +101,10 @@ const serviceSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Un site qui vous appartient et reste rapide.
+            Un code lisible, rapide et sous votre contrôle.
           </h2>
           <p class="mt-5 text-base leading-relaxed text-ink-secondary">
-            Pas d'abonnement d'agence ni d'empilement de plugins fragiles : un outil propre, lisible pour vos clients et simple à faire vivre.
+            Pas de piles d'extensions fragiles ni de scripts tiers superflus : uniquement le code nécessaire.
           </p>
         </div>
 
@@ -126,16 +126,16 @@ const serviceSchema = {
     </div>
   </section>
 
-  <FaqSection items={faqs} heading="Questions fréquentes sur la création & maintenance web" />
+  <FaqSection items={faqs} heading="Questions fréquentes sur le web sobre" />
 
   <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Un site à créer, reprendre ou maintenir ?
+        Un site technique ou une interface sobre à concevoir ?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Écrivez-moi pour présenter votre activité ou l'adresse de votre site actuel. Réponse claire sous 24h ouvrées.
+        Écrivez-moi directement pour présenter votre besoin. Réponse claire sous 24h ouvrées.
       </p>
       <div class="mt-9">
         <MagneticButton href="/contact">

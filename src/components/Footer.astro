@@ -22,15 +22,15 @@ const isEn = lang === 'en';
         <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
           {
             isEn
-              ? 'Elian Bourdil, independent IT technician and software developer. Fast websites, custom business tools and Windows maintenance, with a privacy-first and applied cryptography mindset.'
-              : 'Elian Bourdil, technicien informatique et développeur indépendant. Sites web sobres, outils métier sur-mesure et maintenance Windows, avec une approche orientée vie privée et cryptographie appliquée.'
+              ? 'Elian Bourdil, independent systems-oriented software engineer. Native tools (C#, C/C++), deterministic local-first engines, applied cryptography and minimal high-performance web.'
+              : 'Elian Bourdil, ingénieur logiciel indépendant orienté systèmes. Logiciels natifs (C#, C/C++), moteurs déterministes local-first, cryptographie appliquée et web sobre haute performance.'
           }
         </p>
         <p class="mt-6 text-xs text-ink-muted">
           {
             isEn
-              ? 'Perpignan (66) · Southern France & remote worldwide'
-              : 'Perpignan (66) · Pyrénées-Orientales & France entière'
+              ? 'Based between Perpignan & Barcelona · Remote across Europe'
+              : 'Basé entre Perpignan et Barcelone · Missions à distance en Europe'
           }
         </p>
       </div>
@@ -46,15 +46,15 @@ const isEn = lang === 'en';
               href={localizePath('/services/developpement-csharp-dotnet', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              {isEn ? 'Custom business tools & software' : 'Outils métier & logiciels sur-mesure'}
+              {isEn ? 'Native software & custom tools' : 'Logiciels natifs & outils métier sur-mesure'}
             </a>
           </li>
           <li>
             <a
-              href={localizePath('/services/maintenance-audit-systeme', lang)}
+              href={localizePath('/services/moteurs-deterministes-local-first', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              {isEn ? 'IT maintenance & Windows audit' : 'Maintenance informatique & audit Windows'}
+              {isEn ? 'Deterministic engines & local privacy' : 'Moteurs déterministes & confidentialité locale'}
             </a>
           </li>
           <li>
@@ -62,7 +62,7 @@ const isEn = lang === 'en';
               href={localizePath('/services/creation-maintenance-site-web', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              {isEn ? 'Website creation & maintenance' : 'Création & maintenance de sites web'}
+              {isEn ? 'Minimal, high-performance web' : 'Web sobre & haute performance'}
             </a>
           </li>
         </ul>
@@ -81,12 +81,12 @@ const isEn = lang === 'en';
           </li>
           <li>
             <a href={localizePath('/realisations', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
-              {isEn ? 'Projects' : 'Réalisations'}
+              {isEn ? 'Technical work' : 'Travaux techniques'}
             </a>
           </li>
           <li>
             <a href={localizePath('/lab', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
-              {isEn ? 'R&D Lab' : 'Lab & Veille R&D'}
+              {isEn ? 'Lab' : 'Lab'}
             </a>
           </li>
           <li>
@@ -96,7 +96,7 @@ const isEn = lang === 'en';
           </li>
           <li>
             <a href={localizePath('/contact', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
-              {isEn ? 'Contact & Quote' : 'Contact & Devis'}
+              {isEn ? 'Contact' : 'Contact'}
             </a>
           </li>
         </ul>

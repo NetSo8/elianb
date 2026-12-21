@@ -7,66 +7,66 @@ import { SITE_URL } from '../../../config/site';
 
 const useCases = [
   {
-    title: 'Replacing fragile spreadsheets & internal management',
+    title: 'Fast local applications (C#, C/C++)',
     description:
-      'Custom business tools (lightweight web apps or native desktop software) to replace unmanageable Excel files: case tracking, quotes, inventory or document generation.',
+      'Responsive, low-footprint native software built to replace sluggish cloud workflows, bloated web interfaces or fragile internal scripts.',
   },
   {
-    title: 'Small internal portals & clear interfaces',
+    title: 'Replacing spreadsheets & custom business tools',
     description:
-      'Focused applications built around your real workflow, accessible on your machines or internally without feature bloat or per-user monthly subscriptions.',
+      'Focused internal applications engineered around your exact business rules: record tracking, document generation, consistency checks and local or SQL data access.',
   },
   {
-    title: 'Automated file processing',
+    title: 'Zero per-seat subscription',
     description:
-      'Automated import, cleanup, conversion or validation of file batches (CSV, Excel, PDF, XML) to eliminate repetitive tasks and copy-paste errors.',
+      'Delivered as a compiled binary with 100% owned source code, free of per-user monthly licensing or SaaS vendor lock-in.',
   },
   {
-    title: 'Connecting to your databases & existing tools',
+    title: 'Database & existing system integration',
     description:
-      'Clean bridges between your SQL databases, folders and current software. The stack (C# / .NET, lightweight web, SQL) is chosen to fit your real needs.',
+      'Clean bridges between your SQL databases, local file trees and existing software, backed by documented, maintainable architecture.',
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: 'Why choose a custom tool over a subscription SaaS?',
+    question: 'Why build a native tool instead of using a subscription SaaS?',
     answer:
-      'A tool built around your workflow does exactly what you need without bloated features or per-seat monthly fees. It stays fast, local-first when relevant, and belongs to you.',
+      'A native tool built around your constraints runs directly on your hardware with no network latency and zero per-seat monthly fees. It stays fast, works offline and belongs to you.',
   },
   {
-    question: 'Desktop app (C# / .NET) or lightweight web tool: how do you choose?',
+    question: 'When should we choose C# / .NET vs C/C++?',
     answer:
-      'It depends on usage: a C# / .NET desktop app is ideal for fast local work on Windows files, while a lightweight web interface fits better when multiple people need access from different devices.',
+      'C# / .NET is a strong fit for business desktop applications and SQL connectors. C/C++ is preferred when raw throughput, tight memory footprint or low-level hardware access is the primary constraint.',
   },
   {
-    question: 'Do I own the source code?',
+    question: 'Is the full source code handed over?',
     answer:
-      'Yes, 100%. The source code, deployment instructions and documentation are handed over at delivery.',
+      'Yes, in full. Source code, build/deployment instructions and technical documentation are delivered with the project.',
   },
   {
-    question: 'How is a custom tool project priced?',
+    question: 'How is an engagement scoped?',
     answer:
-      'Every project is quoted as a clear fixed price after an initial written scoping phase. You know what is delivered, when and for how much before starting.',
+      'After a written review of your technical constraints and goals, scope, timeline and fixed pricing are defined clearly before work starts.',
   },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Custom business tools and software',
-  serviceType: 'Lightweight web tools and desktop software development (C# / .NET, SQL)',
+  name: 'Native software & custom business tools',
+  serviceType: 'Native software and local business tool engineering (C#, C/C++, SQL)',
   provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: ['Perpignan', 'France', 'Remote'],
+  areaServed: ['Perpignan', 'Barcelona', 'France', 'Spain', 'Europe'],
   url: `${SITE_URL}/en/services/developpement-csharp-dotnet`,
   description:
-    'Custom business tools and software (lightweight web or C# / .NET desktop): spreadsheet replacement, file processing and SQL connectors with zero subscription.',
+    'Fast native applications (C#, C/C++) and custom business tools: local execution, zero per-seat subscription, replacing heavy or cloud-bound workflows.',
 };
 ---
 
 <Layout
-  title="Custom business tools & software | ELIAN B."
-  description="Custom business tool development (lightweight web or C# / .NET desktop): spreadsheet replacement, file processing and database connectors. Perpignan & remote."
+  title="Native software & custom tools (C#, C/C++) | ELIAN B."
+  description="Fast native applications (C#, C/C++) and custom business tools: local execution, zero per-seat subscription. Based between Perpignan & Barcelona, remote across Europe."
   extraJsonLd={serviceSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -74,21 +74,21 @@ const serviceSchema = {
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-sm font-medium text-ink-muted">Custom development · Lightweight web &amp; desktop</p>
+          <p class="text-sm font-medium text-ink-muted">Native software · C#, C/C++ &amp; custom tools</p>
           <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Fast, simple business tools that belong to you.
+            Fast, local native software that belongs to you.
           </h1>
         </div>
         <div class="lg:col-span-5">
           <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
-            Lightweight web apps or native desktop software (including C# / .NET) designed around your workflow: local, fast, connected to your data and free of per-user subscriptions.
+            Fast local applications (C#, C/C++), zero per-seat subscription, engineered to replace heavy or cloud-bound workflows with reliable tools.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <MagneticButton href="/en/contact">
               <span>Write a message</span>
             </MagneticButton>
-            <a href="/en/services/creation-maintenance-site-web" class="kinetic-link text-sm font-medium text-ink-secondary">
-              <span>Websites &amp; maintenance →</span>
+            <a href="/en/services/moteurs-deterministes-local-first" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Deterministic engines &amp; local privacy →</span>
             </a>
           </div>
         </div>
@@ -101,10 +101,10 @@ const serviceSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Tools built for everyday work.
+            Hardware performance, without bloat.
           </h2>
           <p class="mt-5 text-base leading-relaxed text-ink-secondary">
-            Technology stays out of the way: minimal, reliable software tailored to how you actually operate.
+            Lean software compiled for your environment and built to last without external dependencies.
           </p>
         </div>
 
@@ -126,16 +126,16 @@ const serviceSchema = {
     </div>
   </section>
 
-  <FaqSection items={faqs} heading="Frequently asked questions on custom business tools" />
+  <FaqSection items={faqs} heading="Frequently asked questions on native software" />
 
   <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Have a custom tool in mind?
+        Building a native tool or custom application?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Write to me to describe your concrete need and receive a clear fixed-price proposal.
+        Write to me with your technical context to receive a clear scoping reply within 24 business hours.
       </p>
       <div class="mt-9">
         <MagneticButton href="/en/contact">

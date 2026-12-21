@@ -5,35 +5,35 @@ import { SITE_URL } from '../../config/site';
 
 const principles = [
   {
-    title: 'Simplicity & real performance',
-    body: 'A good tool gets out of the way: lightweight website, C# / .NET desktop app or internal portal, it loads fast, stays easy to maintain and runs without bloat.',
+    title: 'Hardware performance & simplicity',
+    body: 'Well-engineered software respects the machine: native tools in C# or C/C++, lightweight interfaces and lean architectures measured on real hardware.',
   },
   {
-    title: 'Privacy, local data & cryptography',
-    body: 'Your website, files, backups and business tools stay under your control, with zero ad trackers or unnecessary cloud lock-in. When confidentiality matters, encryption and local processing are built in from the start.',
+    title: 'Local privacy & applied cryptography',
+    body: 'Your data, files and processing stay local by default, with zero telemetry or unnecessary cloud dependency. When confidentiality requires it, encryption and data guardrails are built into the architecture.',
   },
   {
-    title: 'Clear & documented maintenance',
-    body: 'Every intervention on your Windows workstations or website is explained plainly and documented. The goal is long-term stability.',
+    title: 'Determinism & documented code',
+    body: 'Every engine, pipeline or application is built to be reproducible, readable and maintainable over time. Source code and documentation are handed over in full.',
   },
   {
-    title: 'Direct work, zero middlemen',
-    body: 'From the first diagnostic to final delivery, you talk directly with the person actually working on your machines, website or code.',
+    title: 'Direct collaboration, zero middlemen',
+    body: 'From technical scoping to final delivery, you work directly with the engineer designing, writing and testing the code.',
   },
 ];
 
 const shifts = [
   {
-    before: 'A slow, poorly maintained website rented every month from an agency without owning it.',
-    after: 'A fast, minimal website that is 100% in your name and easy to keep alive.',
+    before: 'Slow cloud workflows billed per seat and tied to third-party services.',
+    after: 'A fast native application (C#, C/C++), running locally and 100% owned by you.',
   },
   {
-    before: 'Fragile Excel spreadsheets or generic software billed every month per user.',
-    after: 'A custom business tool, fast, tailored to your workflow and fully owned by you.',
+    before: 'Fragile, opaque large-file processing exposed outside your network.',
+    after: 'A deterministic offline engine, encrypted where needed, with zero telemetry.',
   },
   {
-    before: 'Slow workstations, unchecked backups and impersonal ticket support.',
-    after: 'Maintained machines, verified local backups and a direct technical contact.',
+    before: 'Websites weighed down by heavy dependencies, trackers or fragile CMS stacks.',
+    after: 'A minimal, fast-loading web codebase delivered with full source ownership.',
   },
 ];
 
@@ -42,7 +42,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/en/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Independent IT Technician & Software Developer',
+  jobTitle: 'Independent Systems & Local-First Software Engineer',
   url: `${SITE_URL}/en/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -57,8 +57,8 @@ const personSchema = {
 ---
 
 <Layout
-  title="About · Elian Bourdil, developer & IT technician (France)"
-  description="Elian Bourdil, independent IT technician and developer near Perpignan (France): minimal websites, custom business tools, Windows maintenance and applied cryptography."
+  title="About · Elian Bourdil, systems & local-first software engineer"
+  description="Elian Bourdil, independent systems-oriented software engineer: native software (C#, C/C++), deterministic local-first engines and hardware performance. Based between Perpignan & Barcelona, remote across Europe."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -70,10 +70,10 @@ const personSchema = {
             Technical rigor and direct collaboration.
           </h1>
           <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            My name is <strong class="font-bold text-ink">Elian Bourdil</strong>. Independent IT technician and software developer based near Perpignan (France), working on-site in Pyrénées-Orientales and remotely.
+            My name is <strong class="font-bold text-ink">Elian Bourdil</strong>. Independent systems-oriented software engineer focused on native tools and local-first privacy. Based between Perpignan &amp; Barcelona · Remote across Europe.
           </p>
           <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
-            My approach is pragmatic and privacy-first: delivering clean, fast, locally controlled tools (tracker-free websites, custom business software or Windows workstation maintenance), with a strong focus on applied cryptography.
+            I work with B2B tech teams and R&amp;D groups to build fast native software (C#, C/C++), deterministic offline engines and local-first architectures with applied cryptography.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ const personSchema = {
           <div class="curtain-reveal relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-surface p-8 text-center">
             <img
               src="/images/elian-bourdil.webp"
-              alt="Elian Bourdil, independent IT technician and software developer in Perpignan"
+              alt="Elian Bourdil, independent systems and local-first software engineer"
               width="800"
               height="1000"
               loading="eager"
@@ -94,7 +94,7 @@ const personSchema = {
               <path d="M24 102C24 82 40 70 60 70C80 70 96 82 96 102" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
             </svg>
             <p class="mt-5 font-display text-lg font-bold text-ink">Elian Bourdil</p>
-            <p class="mt-1 text-xs text-ink-muted">Perpignan · France</p>
+            <p class="mt-1 text-xs text-ink-muted">Perpignan · Barcelona · Europe</p>
           </div>
         </div>
       </div>

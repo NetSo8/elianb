@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FaqSection, { type FaqItem } from '../../../components/FaqSection.astro';
+import MagneticButton from '../../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../../components/SystemSignalBackdrop.astro';
+import { SITE_URL } from '../../../config/site';
+
+const capabilities = [
+  {
+    title: 'Offline large-file processing',
+    description:
+      'Streaming local engines built to ingest, transform, validate and export large datasets (CSV, JSON, XML, binaries, PDF) without memory blowups or third-party cloud uploads.',
+  },
+  {
+    title: 'Data guardrails & deterministic validation',
+    description:
+      'Strict schema checks, integrity verification, reproducible logs and identical outputs across runs to harden sensitive pipelines.',
+  },
+  {
+    title: 'Applied cryptography & local privacy',
+    description:
+      'Encryption at rest and in transit, disciplined key handling, integrity checks and local-first architectures so your data stays strictly under your control.',
+  },
+  {
+    title: 'Zero telemetry & air-gapped execution',
+    description:
+      'Software that runs with no required network connection, no usage tracking and no external dependencies: auditable, self-contained and suited for R&D or regulated environments.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: 'What do you mean by a deterministic engine?',
+    answer:
+      'A processing pipeline that produces strictly reproducible outputs for identical inputs, with no hidden side effects or unpredictable remote dependencies. Every stage is testable and verifiable.',
+  },
+  {
+    question: 'Can these engines run completely offline?',
+    answer:
+      'Yes. The architecture is local-first from day one: no internet connection is required at runtime, making it suitable for isolated environments or strict confidentiality requirements.',
+  },
+  {
+    question: 'How is performance verified?',
+    answer:
+      'On real hardware and representative datasets: memory footprint, throughput and execution time are profiled before handover.',
+  },
+  {
+    question: 'Do you work remotely with B2B and R&D teams across Europe?',
+    answer:
+      'Yes. Based between Perpignan & Barcelona, I work remotely across Europe with clear written communication, clean Git repositories and documented deliverables.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Deterministic engines & local privacy',
+  serviceType: 'Offline large-file processing, data guardrails, applied cryptography and local-first architectures',
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: ['Perpignan', 'Barcelona', 'France', 'Spain', 'Europe'],
+  url: `${SITE_URL}/en/services/moteurs-deterministes-local-first`,
+  description:
+    'Deterministic engines and local-first architectures: offline large-file processing, data guardrails, applied cryptography and zero telemetry.',
+};
+---
+
+<Layout
+  title="Deterministic engines & local privacy | ELIAN B."
+  description="Offline large-file processing, data guardrails, applied cryptography and zero telemetry. Based between Perpignan & Barcelona, remote across Europe."
+  extraJsonLd={serviceSchema}
+  ogImage="/images/lab-silicon.webp"
+>
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-28 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="text-sm font-medium text-ink-muted">Local-first · Determinism &amp; cryptography</p>
+          <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+            Deterministic engines &amp; local privacy.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
+            Offline large-file processing, data guardrails, applied cryptography and zero telemetry, engineered for demanding technical environments.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <MagneticButton href="/en/contact">
+              <span>Write a message</span>
+            </MagneticButton>
+            <a href="/en/services/developpement-csharp-dotnet" class="kinetic-link text-sm font-medium text-ink-secondary">
+              <span>Native software (C#, C/C++) →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface py-24 sm:py-32">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
+        <div class="lg:sticky lg:top-28 lg:col-span-4">
+          <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            Reproducible processing, offline by default.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-ink-secondary">
+            Your data stays on your infrastructure, processed by auditable code with a controlled memory footprint.
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-t border-b border-line lg:col-span-7 lg:col-start-6">
+          {
+            capabilities.map((item) => (
+              <article class="py-8">
+                <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  {item.title}
+                </h3>
+                <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
+                  {item.description}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} heading="Frequently asked questions on local-first engines" />
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Need to build or harden an offline engine?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
+        Write to me directly with your data volume, privacy and performance constraints.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/en/contact">
+          <span>Write a message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

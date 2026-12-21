@@ -5,20 +5,18 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 ---
 
 <Layout
-  title="Réalisations & projets open-source | ELIAN B."
-  description="Projets techniques, outils métier sur-mesure et dépôts open-source d'Elian Bourdil. Les études de cas clients détaillées seront publiées prochainement."
+  title="Travaux techniques & Lab | ELIAN B."
+  description="Preuve par le code : dépôts open-source sur GitHub (NetSo8), notes du Lab, outils natifs (C#, C/C++) et benchmarks locaux d'Elian Bourdil."
 >
   <section class="pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
-        <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Projets techniques et études de cas.
+        <p class="text-sm font-medium text-ink-muted">Preuve par le code</p>
+        <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Travaux techniques &amp; Lab.
         </h1>
         <p class="mt-8 max-w-[54ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Les études de cas clients détaillées seront ajoutées prochainement, au fur et à mesure de leur mise en ligne.
-        </p>
-        <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-ink-secondary">
-          En attendant, vous pouvez consulter mes dépôts, utilitaires système et projets techniques open-source directement sur GitHub.
+          Code source, utilitaires natifs et notes techniques publiés sur GitHub et dans le Lab. Chaque fiche technique suit le même format : stack, contrainte résolue et mesures réelles (empreinte mémoire, temps d'exécution).
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
@@ -26,10 +24,79 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
             <span>Consulter GitHub (NetSo8)</span>
           </MagneticButton>
           <a href="/lab" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Voir le Lab R&amp;D</span>
+            <span>Lire les notes du Lab</span>
             <span class="kinetic-arrow" aria-hidden="true">→</span>
           </a>
         </div>
+      </div>
+
+      <!-- Gabarit de fiches techniques sobres (prêt pour métriques réelles) -->
+      <div class="mt-20 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>GITHUB · NETSO8</span>
+              <span>CODE SOURCE</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Dépôts publics &amp; outils natifs
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Utilitaires locaux, composants systèmes et prototypes sans dépendance cloud, consultables directement dans leur dépôt d'origine.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Stack</dt>
+              <dd class="mt-1 text-ink">C# / C++ / Web</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Contrainte</dt>
+              <dd class="mt-1 text-ink">Exécution locale</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Dépôt</dt>
+              <dd class="mt-1">
+                <a href="https://github.com/NetSo8" target="_blank" rel="noopener noreferrer" class="text-cta-text hover:underline">
+                  NetSo8 ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>LAB · NOTES R&amp;D</span>
+              <span>MESURES</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              Cryptographie appliquée &amp; essais matériels
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Notes de recherche, benchmarks sur matériel réel, empreinte mémoire et architecture de traitements hors-ligne.
+            </p>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Domaine</dt>
+              <dd class="mt-1 text-ink">Crypto / Local</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Métriques</dt>
+              <dd class="mt-1 text-ink">RAM / Latence</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Notes</dt>
+              <dd class="mt-1">
+                <a href="/lab" class="text-cta-text hover:underline">
+                  /lab →
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
@@ -38,10 +105,10 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Un besoin en site web, outil sur-mesure ou maintenance ?
+        Un outil natif ou un moteur local-first à concevoir ?
       </h2>
       <p class="mx-auto mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-        Écrivez-moi directement pour présenter votre contexte technique et voir ce qu'il est pertinent de mettre en place.
+        Écrivez-moi directement pour présenter votre contexte technique, vos contraintes de données et vos objectifs de performance.
       </p>
       <div class="mt-10">
         <MagneticButton href="/contact">
