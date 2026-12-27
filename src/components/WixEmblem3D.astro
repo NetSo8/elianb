@@ -23,7 +23,7 @@
         stroke-linejoin="round"
       />
       <line x1="176" y1="58" x2="176" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
-      <circle cx="176" cy="40" r="3.5" fill="var(--cta)" />
+      <circle cx="176" cy="40" r="3.5" fill="var(--text-primary)" />
       <line x1="212" y1="48" x2="274" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
       <line x1="274" y1="48" x2="212" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
     </svg>
@@ -170,7 +170,7 @@
       idx++;
     }
 
-    // 2. Point du "i" (accent bleu du site)
+    // 2. Point du "i" (même couleur neutre que le reste du logo)
     for (let i = 0; i < DOT_POINTS; i++) {
       const u = rand();
       const v = rand();
@@ -182,7 +182,7 @@
       positions[idx * 3 + 2] = rad * Math.cos(phi);
       phases[idx] = rand() * Math.PI * 2;
       sizes[idx] = 1.9 + rand() * 2.0;
-      accents[idx] = 1.0;
+      accents[idx] = 0.0;
       idx++;
     }
 
@@ -253,8 +253,8 @@
     const getThemeColors = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
       return {
-        base: isDark ? new THREE.Color(0xf4f3ee) : new THREE.Color(0x111111),
-        accent: isDark ? new THREE.Color(0x4f7cff) : new THREE.Color(0x1d4ed8),
+        base: isDark ? new THREE.Color(0xe5e4de) : new THREE.Color(0x18181b),
+        accent: isDark ? new THREE.Color(0x8ea4c8) : new THREE.Color(0x475569),
       };
     };
 
@@ -292,42 +292,46 @@
           vec3 pos = position;
           float glow = 0.0;
 
-          // 1. Survol : tourbillon magnétique organique (ferrofluide) exactement sous le curseur
+          // 1. Survol : effet trou noir (attraction gravitationnelle + disque d'accrétion en spirale)
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float hoverField = exp(-dist * dist * 0.55) * uHover;
-          if (hoverField > 0.001) {
+          float gravity = exp(-dist * dist * 0.45) * uHover;
+          if (gravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            float wave = sin(dist * 3.2 - uTime * 3.6 + aPhase * 0.25);
-            pos.xy += tangent * (hoverField * 0.22) + radial * (wave * hoverField * 0.11);
-            pos.z += hoverField * 0.45 + wave * hoverField * 0.16;
-            glow += hoverField * 0.65;
+            float pull = gravity * min(dist * 0.62, 0.72);
+            float swirl = gravity * (0.48 + 0.14 * sin(uTime * 2.8 + aPhase));
+            pos.xy -= radial * pull;
+            pos.xy += tangent * swirl;
+            pos.z -= gravity * 0.65;
+            glow += gravity * 0.32;
           }
 
-          // 2. Clic : explosion 3D en spirale + onde de choc bleue + réassemblage magnétique
+          // 2. Clic : effondrement gravitationnel (singularité) puis relâchement doux
           if (uBurstProgress < 1.0) {
             vec2 bDelta = pos.xy - uBurstOrigin;
             float bDist = length(bDelta);
             vec2 bDir = bDist > 0.001 ? bDelta / bDist : vec2(cos(aPhase), sin(aPhase));
             vec2 bTan = vec2(-bDir.y, bDir.x);
 
-            float envelope = sin(uBurstProgress * 3.14159265) * pow(1.0 - uBurstProgress, 0.55);
-            float ring = exp(-pow(bDist - uBurstProgress * 5.2, 2.0) * 1.0);
-            float blast = (exp(-bDist * 0.4) * 0.9 + ring * 0.8) * envelope;
+            // Phase 1 (0 -> 0.4) : aspiration vers le trou noir ; Phase 2 (0.4 -> 1.0) : relâchement radial
+            float collapse = exp(-pow((uBurstProgress - 0.28) / 0.18, 2.0));
+            float release = exp(-pow((uBurstProgress - 0.62) / 0.22, 2.0)) * 0.75;
+            float field = exp(-bDist * 0.35);
 
-            float zScatter = sin(aPhase * 5.0 + bDist * 2.0) * 1.4;
-            pos.xy += bDir * (blast * 1.75) + bTan * (blast * 0.55 * sin(aPhase));
-            pos.z += blast * (1.25 + zScatter);
-            glow += blast * 1.25;
+            pos.xy -= bDir * (collapse * field * min(bDist * 0.85, 1.8));
+            pos.xy += bTan * ((collapse * 0.9 + release * 0.4) * field);
+            pos.xy += bDir * (release * field * 1.15);
+            pos.z += (release - collapse) * field * 1.1;
+            glow += (collapse + release) * field * 0.45;
           }
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = (aSize + glow * 1.15) * uPixelRatio * (6.2 / -mvPosition.z);
+          gl_PointSize = (aSize + glow * 0.6) * uPixelRatio * (6.2 / -mvPosition.z);
 
-          vAccent = clamp(aAccent + glow, 0.0, 1.0);
-          vAlpha = smoothstep(-2.6, 1.4, pos.z) * 0.82 + 0.16;
+          vAccent = clamp(aAccent * 0.35 + glow, 0.0, 1.0);
+          vAlpha = smoothstep(-2.8, 1.4, pos.z) * 0.82 + 0.14;
         }
       `,
       fragmentShader: `
@@ -367,14 +371,16 @@
 
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float hoverField = exp(-dist * dist * 0.55) * uHover;
-          if (hoverField > 0.001) {
+          float gravity = exp(-dist * dist * 0.45) * uHover;
+          if (gravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            float wave = sin(dist * 3.2 - uTime * 3.6 + aPhase * 0.25);
-            pos.xy += tangent * (hoverField * 0.22) + radial * (wave * hoverField * 0.11);
-            pos.z += hoverField * 0.45 + wave * hoverField * 0.16;
-            glow += hoverField * 0.65;
+            float pull = gravity * min(dist * 0.62, 0.72);
+            float swirl = gravity * (0.48 + 0.14 * sin(uTime * 2.8 + aPhase));
+            pos.xy -= radial * pull;
+            pos.xy += tangent * swirl;
+            pos.z -= gravity * 0.65;
+            glow += gravity * 0.32;
           }
 
           if (uBurstProgress < 1.0) {
@@ -383,19 +389,20 @@
             vec2 bDir = bDist > 0.001 ? bDelta / bDist : vec2(cos(aPhase), sin(aPhase));
             vec2 bTan = vec2(-bDir.y, bDir.x);
 
-            float envelope = sin(uBurstProgress * 3.14159265) * pow(1.0 - uBurstProgress, 0.55);
-            float ring = exp(-pow(bDist - uBurstProgress * 5.2, 2.0) * 1.0);
-            float blast = (exp(-bDist * 0.4) * 0.9 + ring * 0.8) * envelope;
+            float collapse = exp(-pow((uBurstProgress - 0.28) / 0.18, 2.0));
+            float release = exp(-pow((uBurstProgress - 0.62) / 0.22, 2.0)) * 0.75;
+            float field = exp(-bDist * 0.35);
 
-            float zScatter = sin(aPhase * 5.0 + bDist * 2.0) * 1.4;
-            pos.xy += bDir * (blast * 1.75) + bTan * (blast * 0.55 * sin(aPhase));
-            pos.z += blast * (1.25 + zScatter);
-            glow += blast * 1.25;
+            pos.xy -= bDir * (collapse * field * min(bDist * 0.85, 1.8));
+            pos.xy += bTan * ((collapse * 0.9 + release * 0.4) * field);
+            pos.xy += bDir * (release * field * 1.15);
+            pos.z += (release - collapse) * field * 1.1;
+            glow += (collapse + release) * field * 0.45;
           }
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-          vAccent = clamp(aAccent + glow, 0.0, 1.0);
-          vAlpha = 0.22 + glow * 0.35;
+          vAccent = clamp(aAccent * 0.35 + glow, 0.0, 1.0);
+          vAlpha = 0.2 + glow * 0.24;
         }
       `,
       fragmentShader: `
