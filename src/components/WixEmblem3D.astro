@@ -94,21 +94,23 @@
     let logoOffsetX = 3.2;
     let logoOffsetY = 0.25;
 
-    const points = new THREE.Points();
+    const group = new THREE.Group();
+    const SCALE = 0.68;
+    group.scale.setScalar(SCALE);
 
     const updateLayout = (w: number, h: number) => {
       const aspect = Math.max(w / Math.max(h, 1), 0.7);
-      const z = 10.2;
+      const z = 10.6;
       camera.aspect = aspect;
       camera.position.set(0, 0, z);
       camera.updateProjectionMatrix();
       visibleHalfH = z * HALF_FOV_TAN;
       visibleHalfW = visibleHalfH * aspect;
 
-      // Positionne le grand logo WIX confortablement dans la moitié droite du hero, avec marge libre autour
-      logoOffsetX = Math.max(0.8, visibleHalfW - 4.1);
-      logoOffsetY = 0.35;
-      points.position.set(logoOffsetX, logoOffsetY, 0);
+      // Compact et bien calé sur la droite à hauteur du titre hero
+      logoOffsetX = Math.max(1.2, visibleHalfW - 3.0);
+      logoOffsetY = 0.85;
+      group.position.set(logoOffsetX, logoOffsetY, 0);
     };
 
     // Générateur pseudo-aléatoire déterministe
@@ -203,6 +205,50 @@
     geometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
     geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
     geometry.setAttribute('aAccent', new THREE.BufferAttribute(accents, 1));
+
+    // Réseau de traits fins connectant des paires de points proches dans le logo WIX (mélange points + traits)
+    const LINE_SEGMENTS = 1800;
+    const linePositions = new Float32Array(LINE_SEGMENTS * 2 * 3);
+    const linePhases = new Float32Array(LINE_SEGMENTS * 2);
+    const lineAccents = new Float32Array(LINE_SEGMENTS * 2);
+    for (let i = 0; i < LINE_SEGMENTS; i++) {
+      const seg = segments[Math.floor(rand() * segments.length)];
+      const t1 = rand();
+      const t2 = Math.min(1, Math.max(0, t1 + (rand() - 0.5) * 0.22));
+      const r = seg[4] * 0.9;
+      const a1 = rand() * Math.PI * 2;
+      const a2 = rand() * Math.PI * 2;
+      const r1 = Math.sqrt(rand()) * r;
+      const r2 = Math.sqrt(rand()) * r;
+
+      const x1 = seg[0] + (seg[2] - seg[0]) * t1 + Math.cos(a1) * r1;
+      const y1 = seg[1] + (seg[3] - seg[1]) * t1 + Math.sin(a1) * r1 * 0.85;
+      const z1 = (rand() - 0.5) * 0.52;
+
+      const x2 = seg[0] + (seg[2] - seg[0]) * t2 + Math.cos(a2) * r2;
+      const y2 = seg[1] + (seg[3] - seg[1]) * t2 + Math.sin(a2) * r2 * 0.85;
+      const z2 = z1 + (rand() - 0.5) * 0.28;
+
+      const pIdx = i * 6;
+      linePositions[pIdx] = x1;
+      linePositions[pIdx + 1] = y1;
+      linePositions[pIdx + 2] = z1;
+      linePositions[pIdx + 3] = x2;
+      linePositions[pIdx + 4] = y2;
+      linePositions[pIdx + 5] = z2;
+
+      const ph = rand() * Math.PI * 2;
+      linePhases[i * 2] = ph;
+      linePhases[i * 2 + 1] = ph;
+      const acc = rand() < 0.14 ? 1.0 : 0.0;
+      lineAccents[i * 2] = acc;
+      lineAccents[i * 2 + 1] = acc;
+    }
+
+    const lineGeometry = new THREE.BufferGeometry();
+    lineGeometry.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    lineGeometry.setAttribute('aPhase', new THREE.BufferAttribute(linePhases, 1));
+    lineGeometry.setAttribute('aAccent', new THREE.BufferAttribute(lineAccents, 1));
 
     const getThemeColors = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
@@ -300,9 +346,76 @@
       `,
     });
 
-    points.geometry = geometry;
-    points.material = material;
-    scene.add(points);
+    const lineMaterial = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uHover;
+        uniform vec2 uBurstOrigin;
+        uniform float uBurstProgress;
+        attribute float aPhase;
+        attribute float aAccent;
+        varying float vAccent;
+        varying float vAlpha;
+
+        void main() {
+          vec3 pos = position;
+          float glow = 0.0;
+
+          vec2 delta = pos.xy - uMouse;
+          float dist = length(delta);
+          float hoverField = exp(-dist * dist * 0.55) * uHover;
+          if (hoverField > 0.001) {
+            vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
+            vec2 tangent = vec2(-radial.y, radial.x);
+            float wave = sin(dist * 3.2 - uTime * 3.6 + aPhase * 0.25);
+            pos.xy += tangent * (hoverField * 0.22) + radial * (wave * hoverField * 0.11);
+            pos.z += hoverField * 0.45 + wave * hoverField * 0.16;
+            glow += hoverField * 0.65;
+          }
+
+          if (uBurstProgress < 1.0) {
+            vec2 bDelta = pos.xy - uBurstOrigin;
+            float bDist = length(bDelta);
+            vec2 bDir = bDist > 0.001 ? bDelta / bDist : vec2(cos(aPhase), sin(aPhase));
+            vec2 bTan = vec2(-bDir.y, bDir.x);
+
+            float envelope = sin(uBurstProgress * 3.14159265) * pow(1.0 - uBurstProgress, 0.55);
+            float ring = exp(-pow(bDist - uBurstProgress * 5.2, 2.0) * 1.0);
+            float blast = (exp(-bDist * 0.4) * 0.9 + ring * 0.8) * envelope;
+
+            float zScatter = sin(aPhase * 5.0 + bDist * 2.0) * 1.4;
+            pos.xy += bDir * (blast * 1.75) + bTan * (blast * 0.55 * sin(aPhase));
+            pos.z += blast * (1.25 + zScatter);
+            glow += blast * 1.25;
+          }
+
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+          vAccent = clamp(aAccent + glow, 0.0, 1.0);
+          vAlpha = 0.22 + glow * 0.35;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uAccentColor;
+        varying float vAccent;
+        varying float vAlpha;
+
+        void main() {
+          vec3 color = mix(uBaseColor, uAccentColor, vAccent);
+          gl_FragColor = vec4(color, vAlpha);
+        }
+      `,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+    group.add(lines);
+    group.add(points);
+    scene.add(group);
     updateLayout(width, height);
 
     let targetMouseX = 0;
@@ -316,8 +429,8 @@
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       if (nx < -1.0 || nx > 1.0 || ny < -1.0 || ny > 1.0) return null;
       return {
-        x: nx * visibleHalfW - logoOffsetX,
-        y: ny * visibleHalfH - logoOffsetY,
+        x: (nx * visibleHalfW - logoOffsetX) / SCALE,
+        y: (ny * visibleHalfH - logoOffsetY) / SCALE,
       };
     };
 
@@ -419,6 +532,8 @@
       window.removeEventListener('resize', onResize);
       geometry.dispose();
       material.dispose();
+      lineGeometry.dispose();
+      lineMaterial.dispose();
       renderer.dispose();
       root.dataset.initialized = 'false';
     };
