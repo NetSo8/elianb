@@ -1,12 +1,14 @@
 ---
 // Nuage de points WebGL hyper-dense (Three.js + ShaderMaterial GPU) formant le logo "WIX"
-// Conforme elianb-procedural-3d : 100% procédural, accélération matérielle WebGL,
-// dpr <= 2, pause hors viewport, zéro allocation dans la boucle de rendu, dispose() complet, fallback SVG.
+// - Plus grand, légèrement déporté sur la droite, sans rognage (cadrage large)
+// - Réaction organique à la souris (ondes fluides calculées sur GPU dans le vertex shader)
+// - Conforme elianb-procedural-3d : 100% procédural, dpr <= 2, pause hors viewport,
+//   zéro allocation dans la boucle de rendu, dispose() complet, fallback SVG.
 ---
 
 <div
   id="wix-emblem-3d-root"
-  class="pointer-events-none relative h-48 w-full overflow-hidden select-none sm:h-56 lg:h-72"
+  class="pointer-events-none relative h-64 w-full select-none sm:h-72 lg:h-[26rem] lg:translate-x-6"
   aria-hidden="true"
 >
   <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
@@ -60,8 +62,8 @@
     }
 
     root.dataset.initialized = 'true';
-    const width = root.clientWidth || 420;
-    const height = root.clientHeight || 260;
+    const width = root.clientWidth || 520;
+    const height = root.clientHeight || 400;
 
     let renderer: import('three').WebGLRenderer;
     try {
@@ -85,8 +87,16 @@
     fallback.classList.add('hidden');
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    camera.position.set(0, 0.1, 7.8);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    // Cadrage dynamique pour garantir zéro rognage quel que soit le ratio
+    const updateCameraDistance = (w: number, h: number) => {
+      const aspect = Math.max(w / Math.max(h, 1), 0.7);
+      const baseZ = aspect < 1.35 ? 10.6 / aspect : 9.4;
+      camera.aspect = aspect;
+      camera.position.set(-0.35, 0.05, Math.max(8.6, Math.min(baseZ, 12.8)));
+      camera.updateProjectionMatrix();
+    };
+    updateCameraDistance(width, height);
 
     // Générateur pseudo-aléatoire déterministe
     let seed = 1337;
@@ -99,20 +109,20 @@
     type Seg = [number, number, number, number, number];
     const segments: Seg[] = [
       // W
-      [-3.1, 1.05, -2.4, -1.05, 0.24],
-      [-2.4, -1.05, -1.65, 0.65, 0.22],
-      [-1.65, 0.65, -0.9, -1.05, 0.22],
-      [-0.9, -1.05, -0.2, 1.05, 0.24],
+      [-3.15, 1.08, -2.42, -1.08, 0.25],
+      [-2.42, -1.08, -1.65, 0.68, 0.23],
+      [-1.65, 0.68, -0.88, -1.08, 0.23],
+      [-0.88, -1.08, -0.15, 1.08, 0.25],
       // I (tige)
-      [0.55, 0.52, 0.55, -1.05, 0.22],
+      [0.62, 0.54, 0.62, -1.08, 0.23],
       // X
-      [1.35, 1.05, 2.95, -1.05, 0.23],
-      [2.95, 1.05, 1.35, -1.05, 0.23],
+      [1.42, 1.08, 3.05, -1.08, 0.24],
+      [3.05, 1.08, 1.42, -1.08, 0.24],
     ];
 
-    const LOGO_POINTS = 6800;
-    const DOT_POINTS = 450;
-    const AMBIENT_POINTS = 750;
+    const LOGO_POINTS = 7600;
+    const DOT_POINTS = 520;
+    const AMBIENT_POINTS = 880;
     const TOTAL = LOGO_POINTS + DOT_POINTS + AMBIENT_POINTS;
 
     const positions = new Float32Array(TOTAL * 3);
@@ -130,18 +140,17 @@
       const y0 = seg[1] + (seg[3] - seg[1]) * t;
       const r = seg[4];
 
-      // Distribution gaussienne approchée dans le volume 3D du trait
       const angle = rand() * Math.PI * 2;
       const rad = Math.sqrt(rand()) * r;
       const x = x0 + Math.cos(angle) * rad;
       const y = y0 + Math.sin(angle) * rad * 0.85;
-      const z = (rand() - 0.5) * 0.58;
+      const z = (rand() - 0.5) * 0.62;
 
       positions[idx * 3] = x;
       positions[idx * 3 + 1] = y;
       positions[idx * 3 + 2] = z;
       phases[idx] = rand() * Math.PI * 2;
-      sizes[idx] = 1.6 + rand() * 2.1;
+      sizes[idx] = 1.65 + rand() * 2.15;
       accents[idx] = rand() < 0.05 ? 1.0 : 0.0;
       idx++;
     }
@@ -152,24 +161,24 @@
       const v = rand();
       const theta = u * 2.0 * Math.PI;
       const phi = Math.acos(2.0 * v - 1.0);
-      const rad = Math.cbrt(rand()) * 0.22;
-      positions[idx * 3] = 0.55 + rad * Math.sin(phi) * Math.cos(theta);
-      positions[idx * 3 + 1] = 1.02 + rad * Math.sin(phi) * Math.sin(theta);
+      const rad = Math.cbrt(rand()) * 0.23;
+      positions[idx * 3] = 0.62 + rad * Math.sin(phi) * Math.cos(theta);
+      positions[idx * 3 + 1] = 1.05 + rad * Math.sin(phi) * Math.sin(theta);
       positions[idx * 3 + 2] = rad * Math.cos(phi);
       phases[idx] = rand() * Math.PI * 2;
-      sizes[idx] = 1.8 + rand() * 2.0;
+      sizes[idx] = 1.85 + rand() * 2.0;
       accents[idx] = 1.0;
       idx++;
     }
 
-    // 3. Poussière orbitale très discrète autour du logo
+    // 3. Poussière orbitale discrète autour du logo
     for (let i = 0; i < AMBIENT_POINTS; i++) {
       const angle = rand() * Math.PI * 2;
-      const rx = 3.2 + rand() * 1.1;
-      const ry = 1.45 + rand() * 0.65;
+      const rx = 3.25 + rand() * 0.85;
+      const ry = 1.45 + rand() * 0.55;
       positions[idx * 3] = Math.cos(angle) * rx;
       positions[idx * 3 + 1] = Math.sin(angle) * ry;
-      positions[idx * 3 + 2] = (rand() - 0.5) * 1.4;
+      positions[idx * 3 + 2] = (rand() - 0.5) * 1.3;
       phases[idx] = rand() * Math.PI * 2;
       sizes[idx] = 1.1 + rand() * 1.3;
       accents[idx] = rand() < 0.08 ? 1.0 : 0.0;
@@ -192,6 +201,8 @@
       uPixelRatio: { value: dpr },
       uBaseColor: { value: getBaseColor() },
       uAccentColor: { value: new THREE.Color(0xd95d39) },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uHover: { value: 0 },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -201,6 +212,8 @@
       vertexShader: `
         uniform float uTime;
         uniform float uPixelRatio;
+        uniform vec2 uMouse;
+        uniform float uHover;
         attribute float aPhase;
         attribute float aSize;
         attribute float aAccent;
@@ -209,17 +222,29 @@
 
         void main() {
           vec3 pos = position;
-          float wave = sin(uTime * 1.15 + pos.x * 0.9 + aPhase) * 0.055;
-          float drift = cos(uTime * 0.85 + pos.y * 1.1 + aPhase) * 0.04;
-          pos.z += wave;
-          pos.y += drift;
+
+          // Respiration organique de fond
+          float baseWave = sin(uTime * 1.1 + pos.x * 0.85 + aPhase) * 0.05;
+          float baseDrift = cos(uTime * 0.8 + pos.y * 1.05 + aPhase) * 0.035;
+          pos.z += baseWave;
+          pos.y += baseDrift;
+
+          // Onde organique au passage de la souris (accélération matérielle GPU)
+          vec2 delta = pos.xy - uMouse;
+          float dist = length(delta);
+          float influence = exp(-dist * 0.85) * uHover;
+          float ripple = sin(dist * 4.8 - uTime * 5.2 + aPhase * 0.35) * influence;
+
+          pos.z += ripple * 0.42 + influence * 0.28;
+          vec2 dir = dist > 0.001 ? delta / dist : vec2(0.0);
+          pos.xy += dir * (ripple * 0.14);
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = aSize * uPixelRatio * (5.2 / -mvPosition.z);
+          gl_PointSize = (aSize + influence * 1.1) * uPixelRatio * (5.8 / -mvPosition.z);
 
-          vAccent = aAccent;
-          vAlpha = smoothstep(-2.0, 1.2, pos.z) * 0.78 + 0.16;
+          vAccent = clamp(aAccent + influence * 0.35, 0.0, 1.0);
+          vAlpha = smoothstep(-2.2, 1.4, pos.z) * 0.8 + 0.16;
         }
       `,
       fragmentShader: `
@@ -231,7 +256,7 @@
         void main() {
           float dist = length(gl_PointCoord - vec2(0.5));
           if (dist > 0.5) discard;
-          float alpha = smoothstep(0.5, 0.15, dist) * vAlpha;
+          float alpha = smoothstep(0.5, 0.14, dist) * vAlpha;
           vec3 color = mix(uBaseColor, uAccentColor, vAccent);
           gl_FragColor = vec4(color, alpha);
         }
@@ -239,9 +264,36 @@
     });
 
     const points = new THREE.Points(geometry, material);
+    // Légèrement déporté sur la droite pour un effet sculptural équilibré
+    points.position.x = 0.2;
     scene.add(points);
 
-    // Synchronisation thème clair/sombre
+    // Suivi fluide de la souris (zéro allocation par frame)
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let targetHover = 0;
+    let cachedRect = root.getBoundingClientRect();
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (disposed || !isVisible) return;
+      const nx = ((e.clientX - cachedRect.left) / Math.max(cachedRect.width, 1)) * 2 - 1;
+      const ny = -(((e.clientY - cachedRect.top) / Math.max(cachedRect.height, 1)) * 2 - 1);
+      if (nx >= -1.25 && nx <= 1.25 && ny >= -1.25 && ny <= 1.25) {
+        targetMouseX = nx * 3.8;
+        targetMouseY = ny * 2.1;
+        targetHover = 1;
+      } else {
+        targetHover = 0;
+      }
+    };
+
+    const onPointerLeave = () => {
+      targetHover = 0;
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
     const themeObserver = new MutationObserver(() => {
       uniforms.uBaseColor.value.copy(getBaseColor());
     });
@@ -257,10 +309,16 @@
     const animate = () => {
       if (disposed || !isVisible) return;
       rafId = requestAnimationFrame(animate);
-      uniforms.uTime.value += 0.014;
+      uniforms.uTime.value += 0.015;
       const t = uniforms.uTime.value;
-      points.rotation.y = Math.sin(t * 0.35) * 0.28;
-      points.rotation.x = Math.cos(t * 0.25) * 0.08;
+
+      // Lissage organique de la souris et de l'intensité d'onde
+      uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.08;
+      uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.08;
+      uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.06;
+
+      points.rotation.y = Math.sin(t * 0.32) * 0.2 + uniforms.uMouse.value.x * 0.03 * uniforms.uHover.value;
+      points.rotation.x = Math.cos(t * 0.24) * 0.06 - uniforms.uMouse.value.y * 0.025 * uniforms.uHover.value;
       renderer.render(scene, camera);
     };
 
@@ -269,6 +327,7 @@
         const entry = entries[0];
         if (!entry) return;
         const nextVisible = entry.isIntersecting;
+        if (nextVisible) cachedRect = root.getBoundingClientRect();
         if (nextVisible && !isVisible) {
           isVisible = true;
           animate();
@@ -283,13 +342,16 @@
 
     const onResize = () => {
       if (disposed) return;
-      const w = root.clientWidth || 420;
-      const h = root.clientHeight || 260;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      const w = root.clientWidth || 520;
+      const h = root.clientHeight || 400;
+      cachedRect = root.getBoundingClientRect();
+      updateCameraDistance(w, h);
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!disposed && isVisible) cachedRect = root.getBoundingClientRect();
+    }, { passive: true });
 
     const cleanup = () => {
       if (disposed) return;
@@ -297,6 +359,8 @@
       cancelAnimationFrame(rafId);
       observer.disconnect();
       themeObserver.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('resize', onResize);
       geometry.dispose();
       material.dispose();
