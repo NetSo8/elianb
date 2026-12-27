@@ -253,8 +253,8 @@
     const getThemeColors = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
       return {
-        base: isDark ? new THREE.Color(0x6e6d68) : new THREE.Color(0xa6a49c),
-        accent: isDark ? new THREE.Color(0x8391a8) : new THREE.Color(0x64748b),
+        base: isDark ? new THREE.Color(0xc2c0b8) : new THREE.Color(0x3f3e39),
+        accent: isDark ? new THREE.Color(0x8ea4c8) : new THREE.Color(0x475569),
       };
     };
 
@@ -305,33 +305,42 @@
             glow += hoverGravity * 0.25;
           }
 
-          // 2. Maintien du clic : vrai trou noir global qui aspire progressivement TOUS les points
+          // 2. Maintien du clic : horizon gravitationnel qui grandit progressivement + disque d'accrétion en rotation continue
           if (uPull > 0.001) {
             vec2 hDelta = pos.xy - uHoldOrigin;
             float hDist = length(hDelta);
 
-            // Les points proches sont aspirés en premier, puis tout le logo suit progressivement
-            float distFactor = clamp(1.25 - hDist * 0.14, 0.2, 1.0);
-            float absorb = clamp(pow(uPull, 1.15) * (0.55 + distFactor * 0.75), 0.0, 0.96);
+            // L'horizon s'étend progressivement : seuls les points proches sont aspirés au début, puis le reste suit
+            float horizon = uPull * 8.5;
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.4), hDist);
 
-            // Rotation orbitale (disque d'accrétion) qui accélère près du centre
-            float spinAngle = absorb * (3.2 + 2.4 / (hDist + 0.45)) + uPull * sin(aPhase) * 0.35;
-            float cs = cos(spinAngle);
-            float sn = sin(spinAngle);
-            vec2 spun = vec2(hDelta.x * cs - hDelta.y * sn, hDelta.x * sn + hDelta.y * cs);
+            if (localPull > 0.001) {
+              // Rayon cible dans le disque d'accrétion (anneau autour du centre noir)
+              float ringRadius = 0.28 + fract(aPhase * 1.73) * 0.62;
+              float angle0 = atan(hDelta.y, hDelta.x);
+              // Rotation continue tant que l'utilisateur maintient appuyé (plus rapide près du centre)
+              float orbitSpeed = 2.4 + 2.2 / (ringRadius + 0.25);
+              float spinAngle = angle0 + localPull * (2.5 + uTime * orbitSpeed);
 
-            // Aspiration vers la singularité
-            pos.xy = mix(pos.xy, uHoldOrigin + spun * (1.0 - absorb * 0.92), absorb);
-            pos.z = mix(pos.z, -1.2 * absorb + sin(aPhase * 3.0 + uTime * 2.0) * 0.15 * absorb, absorb);
-            glow += absorb * 0.35;
+              // Disque d'accrétion légèrement incliné en 3D
+              vec3 diskPos = vec3(
+                uHoldOrigin.x + cos(spinAngle) * ringRadius,
+                uHoldOrigin.y + sin(spinAngle) * ringRadius * 0.58,
+                sin(spinAngle) * ringRadius * 0.45 - 0.35
+              );
+
+              float ease = localPull * localPull * (3.0 - 2.0 * localPull);
+              pos = mix(pos, diskPos, ease);
+              glow += ease * 0.4;
+            }
           }
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = (aSize + glow * 0.45) * uPixelRatio * (5.8 / -mvPosition.z);
+          gl_PointSize = (aSize + glow * 0.5) * uPixelRatio * (6.0 / -mvPosition.z);
 
           vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
-          vAlpha = smoothstep(-3.0, 1.4, pos.z) * 0.56 + 0.08;
+          vAlpha = smoothstep(-3.0, 1.4, pos.z) * 0.74 + 0.14;
         }
       `,
       fragmentShader: `
@@ -384,22 +393,30 @@
           if (uPull > 0.001) {
             vec2 hDelta = pos.xy - uHoldOrigin;
             float hDist = length(hDelta);
-            float distFactor = clamp(1.25 - hDist * 0.14, 0.2, 1.0);
-            float absorb = clamp(pow(uPull, 1.15) * (0.55 + distFactor * 0.75), 0.0, 0.96);
+            float horizon = uPull * 8.5;
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.4), hDist);
 
-            float spinAngle = absorb * (3.2 + 2.4 / (hDist + 0.45)) + uPull * sin(aPhase) * 0.35;
-            float cs = cos(spinAngle);
-            float sn = sin(spinAngle);
-            vec2 spun = vec2(hDelta.x * cs - hDelta.y * sn, hDelta.x * sn + hDelta.y * cs);
+            if (localPull > 0.001) {
+              float ringRadius = 0.28 + fract(aPhase * 1.73) * 0.62;
+              float angle0 = atan(hDelta.y, hDelta.x);
+              float orbitSpeed = 2.4 + 2.2 / (ringRadius + 0.25);
+              float spinAngle = angle0 + localPull * (2.5 + uTime * orbitSpeed);
 
-            pos.xy = mix(pos.xy, uHoldOrigin + spun * (1.0 - absorb * 0.92), absorb);
-            pos.z = mix(pos.z, -1.2 * absorb, absorb);
-            glow += absorb * 0.35;
+              vec3 diskPos = vec3(
+                uHoldOrigin.x + cos(spinAngle) * ringRadius,
+                uHoldOrigin.y + sin(spinAngle) * ringRadius * 0.58,
+                sin(spinAngle) * ringRadius * 0.45 - 0.35
+              );
+
+              float ease = localPull * localPull * (3.0 - 2.0 * localPull);
+              pos = mix(pos, diskPos, ease);
+              glow += ease * 0.4;
+            }
           }
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
           vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
-          vAlpha = 0.13 + glow * 0.16;
+          vAlpha = 0.18 + glow * 0.2;
         }
       `,
       fragmentShader: `
