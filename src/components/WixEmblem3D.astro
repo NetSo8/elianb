@@ -253,8 +253,8 @@
     const getThemeColors = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
       return {
-        base: isDark ? new THREE.Color(0xe5e4de) : new THREE.Color(0x18181b),
-        accent: isDark ? new THREE.Color(0x8ea4c8) : new THREE.Color(0x475569),
+        base: isDark ? new THREE.Color(0x6e6d68) : new THREE.Color(0xa6a49c),
+        accent: isDark ? new THREE.Color(0x8391a8) : new THREE.Color(0x64748b),
       };
     };
 
@@ -266,8 +266,8 @@
       uAccentColor: { value: initialColors.accent },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
-      uBurstOrigin: { value: new THREE.Vector2(0, 0) },
-      uBurstProgress: { value: 1.0 },
+      uHoldOrigin: { value: new THREE.Vector2(0, 0) },
+      uPull: { value: 0.0 },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -279,8 +279,8 @@
         uniform float uPixelRatio;
         uniform vec2 uMouse;
         uniform float uHover;
-        uniform vec2 uBurstOrigin;
-        uniform float uBurstProgress;
+        uniform vec2 uHoldOrigin;
+        uniform float uPull;
         attribute float aPhase;
         attribute float aSize;
         attribute float aAccent;
@@ -292,46 +292,46 @@
           vec3 pos = position;
           float glow = 0.0;
 
-          // 1. Survol : effet trou noir (attraction gravitationnelle + disque d'accrétion en spirale)
+          // 1. Survol léger : courbure gravitationnelle douce sous le curseur
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float gravity = exp(-dist * dist * 0.45) * uHover;
-          if (gravity > 0.001) {
+          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.7);
+          if (hoverGravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            float pull = gravity * min(dist * 0.62, 0.72);
-            float swirl = gravity * (0.48 + 0.14 * sin(uTime * 2.8 + aPhase));
-            pos.xy -= radial * pull;
-            pos.xy += tangent * swirl;
-            pos.z -= gravity * 0.65;
-            glow += gravity * 0.32;
+            pos.xy -= radial * (hoverGravity * min(dist * 0.45, 0.5));
+            pos.xy += tangent * (hoverGravity * 0.28);
+            pos.z -= hoverGravity * 0.35;
+            glow += hoverGravity * 0.25;
           }
 
-          // 2. Clic : effondrement gravitationnel (singularité) puis relâchement doux
-          if (uBurstProgress < 1.0) {
-            vec2 bDelta = pos.xy - uBurstOrigin;
-            float bDist = length(bDelta);
-            vec2 bDir = bDist > 0.001 ? bDelta / bDist : vec2(cos(aPhase), sin(aPhase));
-            vec2 bTan = vec2(-bDir.y, bDir.x);
+          // 2. Maintien du clic : vrai trou noir global qui aspire progressivement TOUS les points
+          if (uPull > 0.001) {
+            vec2 hDelta = pos.xy - uHoldOrigin;
+            float hDist = length(hDelta);
 
-            // Phase 1 (0 -> 0.4) : aspiration vers le trou noir ; Phase 2 (0.4 -> 1.0) : relâchement radial
-            float collapse = exp(-pow((uBurstProgress - 0.28) / 0.18, 2.0));
-            float release = exp(-pow((uBurstProgress - 0.62) / 0.22, 2.0)) * 0.75;
-            float field = exp(-bDist * 0.35);
+            // Les points proches sont aspirés en premier, puis tout le logo suit progressivement
+            float distFactor = clamp(1.25 - hDist * 0.14, 0.2, 1.0);
+            float absorb = clamp(pow(uPull, 1.15) * (0.55 + distFactor * 0.75), 0.0, 0.96);
 
-            pos.xy -= bDir * (collapse * field * min(bDist * 0.85, 1.8));
-            pos.xy += bTan * ((collapse * 0.9 + release * 0.4) * field);
-            pos.xy += bDir * (release * field * 1.15);
-            pos.z += (release - collapse) * field * 1.1;
-            glow += (collapse + release) * field * 0.45;
+            // Rotation orbitale (disque d'accrétion) qui accélère près du centre
+            float spinAngle = absorb * (3.2 + 2.4 / (hDist + 0.45)) + uPull * sin(aPhase) * 0.35;
+            float cs = cos(spinAngle);
+            float sn = sin(spinAngle);
+            vec2 spun = vec2(hDelta.x * cs - hDelta.y * sn, hDelta.x * sn + hDelta.y * cs);
+
+            // Aspiration vers la singularité
+            pos.xy = mix(pos.xy, uHoldOrigin + spun * (1.0 - absorb * 0.92), absorb);
+            pos.z = mix(pos.z, -1.2 * absorb + sin(aPhase * 3.0 + uTime * 2.0) * 0.15 * absorb, absorb);
+            glow += absorb * 0.35;
           }
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = (aSize + glow * 0.6) * uPixelRatio * (6.2 / -mvPosition.z);
+          gl_PointSize = (aSize + glow * 0.45) * uPixelRatio * (5.8 / -mvPosition.z);
 
-          vAccent = clamp(aAccent * 0.35 + glow, 0.0, 1.0);
-          vAlpha = smoothstep(-2.8, 1.4, pos.z) * 0.82 + 0.14;
+          vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
+          vAlpha = smoothstep(-3.0, 1.4, pos.z) * 0.56 + 0.08;
         }
       `,
       fragmentShader: `
@@ -358,8 +358,8 @@
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uHover;
-        uniform vec2 uBurstOrigin;
-        uniform float uBurstProgress;
+        uniform vec2 uHoldOrigin;
+        uniform float uPull;
         attribute float aPhase;
         attribute float aAccent;
         varying float vAccent;
@@ -371,38 +371,35 @@
 
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float gravity = exp(-dist * dist * 0.45) * uHover;
-          if (gravity > 0.001) {
+          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.7);
+          if (hoverGravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            float pull = gravity * min(dist * 0.62, 0.72);
-            float swirl = gravity * (0.48 + 0.14 * sin(uTime * 2.8 + aPhase));
-            pos.xy -= radial * pull;
-            pos.xy += tangent * swirl;
-            pos.z -= gravity * 0.65;
-            glow += gravity * 0.32;
+            pos.xy -= radial * (hoverGravity * min(dist * 0.45, 0.5));
+            pos.xy += tangent * (hoverGravity * 0.28);
+            pos.z -= hoverGravity * 0.35;
+            glow += hoverGravity * 0.25;
           }
 
-          if (uBurstProgress < 1.0) {
-            vec2 bDelta = pos.xy - uBurstOrigin;
-            float bDist = length(bDelta);
-            vec2 bDir = bDist > 0.001 ? bDelta / bDist : vec2(cos(aPhase), sin(aPhase));
-            vec2 bTan = vec2(-bDir.y, bDir.x);
+          if (uPull > 0.001) {
+            vec2 hDelta = pos.xy - uHoldOrigin;
+            float hDist = length(hDelta);
+            float distFactor = clamp(1.25 - hDist * 0.14, 0.2, 1.0);
+            float absorb = clamp(pow(uPull, 1.15) * (0.55 + distFactor * 0.75), 0.0, 0.96);
 
-            float collapse = exp(-pow((uBurstProgress - 0.28) / 0.18, 2.0));
-            float release = exp(-pow((uBurstProgress - 0.62) / 0.22, 2.0)) * 0.75;
-            float field = exp(-bDist * 0.35);
+            float spinAngle = absorb * (3.2 + 2.4 / (hDist + 0.45)) + uPull * sin(aPhase) * 0.35;
+            float cs = cos(spinAngle);
+            float sn = sin(spinAngle);
+            vec2 spun = vec2(hDelta.x * cs - hDelta.y * sn, hDelta.x * sn + hDelta.y * cs);
 
-            pos.xy -= bDir * (collapse * field * min(bDist * 0.85, 1.8));
-            pos.xy += bTan * ((collapse * 0.9 + release * 0.4) * field);
-            pos.xy += bDir * (release * field * 1.15);
-            pos.z += (release - collapse) * field * 1.1;
-            glow += (collapse + release) * field * 0.45;
+            pos.xy = mix(pos.xy, uHoldOrigin + spun * (1.0 - absorb * 0.92), absorb);
+            pos.z = mix(pos.z, -1.2 * absorb, absorb);
+            glow += absorb * 0.35;
           }
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-          vAccent = clamp(aAccent * 0.35 + glow, 0.0, 1.0);
-          vAlpha = 0.2 + glow * 0.24;
+          vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
+          vAlpha = 0.13 + glow * 0.16;
         }
       `,
       fragmentShader: `
@@ -428,6 +425,7 @@
     let targetMouseX = 0;
     let targetMouseY = 0;
     let targetHover = 0;
+    let isHolding = false;
 
     const getLocalMouse = (e: PointerEvent) => {
       const rect = root.getBoundingClientRect();
@@ -448,6 +446,9 @@
         targetMouseX = local.x;
         targetMouseY = local.y;
         targetHover = 1;
+        if (isHolding) {
+          uniforms.uHoldOrigin.value.set(local.x, local.y);
+        }
       } else {
         targetHover = 0;
       }
@@ -455,20 +456,26 @@
 
     const onPointerLeave = () => {
       targetHover = 0;
+      isHolding = false;
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (disposed || !isVisible) return;
-      if (uniforms.uBurstProgress.value < 1.0) return;
       const local = getLocalMouse(e);
-      if (local && Math.abs(local.x) < 4.5 && Math.abs(local.y) < 2.6) {
-        uniforms.uBurstOrigin.value.set(local.x, local.y);
-        uniforms.uBurstProgress.value = 0.0;
+      if (local) {
+        isHolding = true;
+        uniforms.uHoldOrigin.value.set(local.x, local.y);
       }
+    };
+
+    const onPointerUp = () => {
+      isHolding = false;
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { passive: true });
     document.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     const themeObserver = new MutationObserver(() => {
@@ -494,8 +501,14 @@
       uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.14;
       uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.08;
 
-      if (uniforms.uBurstProgress.value < 1.0) {
-        uniforms.uBurstProgress.value = Math.min(1.0, uniforms.uBurstProgress.value + 0.016);
+      if (isHolding) {
+        // Aspiration progressive tant que l'utilisateur maintient le clic
+        uniforms.uPull.value = Math.min(1.0, uniforms.uPull.value + 0.008);
+      } else if (uniforms.uPull.value > 0.0005) {
+        // Relâchement fluide : tous les points et traits reviennent former le logo WIX
+        uniforms.uPull.value *= 0.945;
+      } else {
+        uniforms.uPull.value = 0.0;
       }
 
       renderer.render(scene, camera);
@@ -535,6 +548,8 @@
       themeObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('resize', onResize);
       geometry.dispose();
