@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import MagneticButton from '../../../components/MagneticButton.astro';
 import FaqSection, { type FaqItem } from '../../../components/FaqSection.astro';
 import SystemSignalBackdrop from '../../../components/SystemSignalBackdrop.astro';
+import WixEmblem3D from '../../../components/WixEmblem3D.astro';
 
 const faqItems: FaqItem[] = [
   {
@@ -60,28 +61,30 @@ const softwareJsonLd = {
         <span>Back to projects</span>
       </a>
 
-      <div class="mt-8 max-w-4xl">
-        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
-          <span class="border border-line px-2.5 py-1 text-ink">WIX APP · LIVE PRODUCT</span>
-          <span>REAL-TIME EXTERNAL DATA</span>
+      <div class="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+            <span class="border border-line px-2.5 py-1 text-ink">WIX APP · LIVE PRODUCT</span>
+            <span>REAL-TIME EXTERNAL DATA</span>
+          </div>
+
+          <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+            Connect your database to Wix, without migrating a thing.
+          </h1>
+
+          <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            <strong class="font-semibold text-ink">DataBridge</strong> links your existing database (PostgreSQL, Supabase, Neon, or AWS) directly to your Wix site. Your catalogs, listings, and business records stay up to date automatically—no copy-pasting, no duplicate maintenance.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <MagneticButton href="https://www.wix.com/app-market">
+              <span>Install on Wix App Market ↗</span>
+            </MagneticButton>
+          </div>
         </div>
 
-        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Connect your database to Wix, without migrating a thing.
-        </h1>
-
-        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          <strong class="font-semibold text-ink">DataBridge</strong> links your existing database (PostgreSQL, Supabase, Neon, or AWS) directly to your Wix site. Your catalogs, listings, and business records stay up to date automatically—no copy-pasting, no duplicate maintenance.
-        </p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
-          <MagneticButton href="https://databridge.elianb.dev">
-            <span>Open DataBridge ↗</span>
-          </MagneticButton>
-          <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Request a custom integration</span>
-            <span class="kinetic-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="lg:col-span-4">
+          <WixEmblem3D />
         </div>
       </div>
 
@@ -193,16 +196,12 @@ const softwareJsonLd = {
         Ready to connect your data to Wix without friction?
       </h2>
       <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-        Get started with DataBridge today, or message me if you need a custom integration built for your business.
+        Install DataBridge on Wix or Wix Studio and connect your database in minutes.
       </p>
       <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
-        <MagneticButton href="https://databridge.elianb.dev">
-          <span>Open DataBridge ↗</span>
+        <MagneticButton href="https://www.wix.com/app-market">
+          <span>Install on Wix App Market ↗</span>
         </MagneticButton>
-        <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-          <span>Discuss your project</span>
-          <span class="kinetic-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
   </section>

@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import MagneticButton from '../../components/MagneticButton.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
 import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+import WixEmblem3D from '../../components/WixEmblem3D.astro';
 
 const faqItems: FaqItem[] = [
   {
@@ -60,28 +61,30 @@ const softwareJsonLd = {
         <span>Retour aux réalisations</span>
       </a>
 
-      <div class="mt-8 max-w-4xl">
-        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
-          <span class="border border-line px-2.5 py-1 text-ink">APP WIX BOOKINGS · EN PRODUCTION</span>
-          <span>RESSOURCES PARTAGÉES &amp; TARIFICATION DYNAMIQUE</span>
+      <div class="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+            <span class="border border-line px-2.5 py-1 text-ink">APP WIX BOOKINGS · EN PRODUCTION</span>
+            <span>RESSOURCES PARTAGÉES &amp; TARIFICATION DYNAMIQUE</span>
+          </div>
+
+          <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+            Zéro double réservation et tarifs automatiques sur Wix Bookings.
+          </h1>
+
+          <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            <strong class="font-semibold text-ink">SlotGuard</strong> protège votre agenda dès qu'une salle, une machine ou un équipement est partagé entre plusieurs prestations — avec temps de préparation inclus. Il ajuste aussi vos prix automatiquement selon la demande pour augmenter votre marge.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <MagneticButton href="https://www.wix.com/app-market">
+              <span>Installer sur Wix App Market ↗</span>
+            </MagneticButton>
+          </div>
         </div>
 
-        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Zéro double réservation et tarifs automatiques sur Wix Bookings.
-        </h1>
-
-        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          <strong class="font-semibold text-ink">SlotGuard</strong> protège votre agenda dès qu'une salle, une machine ou un équipement est partagé entre plusieurs prestations — avec temps de préparation inclus. Il ajuste aussi vos prix automatiquement selon la demande pour augmenter votre marge.
-        </p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
-          <MagneticButton href="https://slotguard.elianb.dev">
-            <span>Accéder à SlotGuard ↗</span>
-          </MagneticButton>
-          <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Besoin d'une règle métier sur-mesure ?</span>
-            <span class="kinetic-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="lg:col-span-4">
+          <WixEmblem3D />
         </div>
       </div>
 
@@ -193,16 +196,12 @@ const softwareJsonLd = {
         Sécurisez votre agenda Wix Bookings dès aujourd'hui.
       </h2>
       <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-        Démarrez avec SlotGuard en quelques minutes, ou écrivez-moi si vous avez besoin d'une logique de réservation sur-mesure.
+        Installez SlotGuard sur Wix ou Wix Studio et sécurisez votre calendrier en quelques minutes.
       </p>
       <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
-        <MagneticButton href="https://slotguard.elianb.dev">
-          <span>Ouvrir SlotGuard ↗</span>
+        <MagneticButton href="https://www.wix.com/app-market">
+          <span>Installer sur Wix App Market ↗</span>
         </MagneticButton>
-        <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-          <span>Parler de votre projet</span>
-          <span class="kinetic-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
   </section>

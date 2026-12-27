@@ -1,0 +1,223 @@
+---
+// Emblème 3D procédural "W" (Wix) sobre et discret
+// Conforme elianb-procedural-3d : 100% procédural, dpr <= 2, pause hors viewport,
+// zéro allocation dans la boucle de rendu, dispose() complet, fallback SVG minimaliste.
+---
+
+<div
+  id="wix-emblem-3d-root"
+  class="pointer-events-none relative h-44 w-full overflow-hidden select-none sm:h-52 lg:h-64"
+  aria-hidden="true"
+>
+  <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
+
+  <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou sans WebGL) -->
+  <div id="wix-emblem-3d-fallback" class="absolute inset-0 flex items-center justify-center lg:justify-end">
+    <svg viewBox="0 0 260 180" class="h-full w-auto max-w-full opacity-40" fill="none">
+      <circle cx="130" cy="90" r="76" stroke="var(--text-primary)" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.4" />
+      <path
+        d="M42 46 L76 134 L106 66 L130 120 L154 66 L184 134 L218 46"
+        stroke="var(--text-primary)"
+        stroke-width="2"
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+      />
+      <circle cx="130" cy="120" r="3.5" fill="#D95D39" />
+      <circle cx="218" cy="46" r="3" fill="#D95D39" />
+    </svg>
+  </div>
+</div>
+
+<script>
+  async function initWixEmblem3D() {
+    const root = document.getElementById('wix-emblem-3d-root');
+    const mount = document.getElementById('wix-emblem-3d-mount');
+    const fallback = document.getElementById('wix-emblem-3d-fallback');
+    if (!root || !mount || !fallback || root.dataset.initialized === 'true') return;
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    if (!gl) return;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererInfo = dbg
+      ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '')
+      : String(gl.getParameter(gl.RENDERER) || '');
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if (/SwiftShader|llvmpipe|Software|Mesa OffScreen|Microsoft Basic Render/i.test(rendererInfo)) {
+      return;
+    }
+
+    let THREE: typeof import('three');
+    try {
+      THREE = await import('three');
+    } catch {
+      return;
+    }
+
+    root.dataset.initialized = 'true';
+    const width = root.clientWidth || 320;
+    const height = root.clientHeight || 220;
+
+    let renderer: import('three').WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+
+    mount.innerHTML = '';
+    mount.appendChild(renderer.domElement);
+    mount.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 0.15, 7.6);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Géométrie procédurale d'un "W" architectural fin
+    const wShape = new THREE.Shape();
+    wShape.moveTo(-2.1, 1.15);
+    wShape.lineTo(-1.62, 1.15);
+    wShape.lineTo(-0.98, -0.58);
+    wShape.lineTo(-0.32, 0.85);
+    wShape.lineTo(0.32, 0.85);
+    wShape.lineTo(0.98, -0.58);
+    wShape.lineTo(1.62, 1.15);
+    wShape.lineTo(2.1, 1.15);
+    wShape.lineTo(1.22, -1.15);
+    wShape.lineTo(0.74, -1.15);
+    wShape.lineTo(0.0, 0.36);
+    wShape.lineTo(-0.74, -1.15);
+    wShape.lineTo(-1.22, -1.15);
+    wShape.closePath();
+
+    const extrudeGeo = new THREE.ExtrudeGeometry(wShape, {
+      depth: 0.38,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.04,
+      bevelSegments: 2,
+    });
+    extrudeGeo.center();
+
+    // Volume sombre translucide (esthétique industrielle sombre)
+    const bodyMat = new THREE.MeshBasicMaterial({
+      color: 0x09090b,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const bodyMesh = new THREE.Mesh(extrudeGeo, bodyMat);
+    group.add(bodyMesh);
+
+    // Arêtes fines (wireframe technique)
+    const edgesGeo = new THREE.EdgesGeometry(extrudeGeo, 20);
+    const edgesMat = new THREE.LineBasicMaterial({
+      color: 0xa1a1aa,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const edgesLine = new THREE.LineSegments(edgesGeo, edgesMat);
+    group.add(edgesLine);
+
+    // Anneau orbital discret
+    const ringGeo = new THREE.RingGeometry(2.55, 2.57, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x71717a,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.25,
+    });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = Math.PI * 0.36;
+    ringMesh.rotation.y = Math.PI * 0.1;
+    group.add(ringMesh);
+
+    // Points d'accent (#D95D39) discrets
+    const dotGeo = new THREE.SphereGeometry(0.065, 12, 12);
+    const dotMat = new THREE.MeshBasicMaterial({ color: 0xd95d39 });
+    const dot1 = new THREE.Mesh(dotGeo, dotMat);
+    dot1.position.set(1.86, 1.15, 0.22);
+    const dot2 = new THREE.Mesh(dotGeo, dotMat);
+    dot2.position.set(0, 0.36, 0.22);
+    group.add(dot1, dot2);
+
+    let rafId = 0;
+    let isVisible = true;
+    let disposed = false;
+    let t = 0;
+
+    const animate = () => {
+      if (disposed || !isVisible) return;
+      rafId = requestAnimationFrame(animate);
+      t += 0.008;
+      group.rotation.y = Math.sin(t * 0.7) * 0.32;
+      group.rotation.x = Math.cos(t * 0.45) * 0.08;
+      ringMesh.rotation.z = t * 0.18;
+      renderer.render(scene, camera);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          animate();
+        } else if (!nextVisible && isVisible) {
+          isVisible = false;
+          cancelAnimationFrame(rafId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(root);
+
+    const onResize = () => {
+      if (disposed) return;
+      const w = root.clientWidth || 320;
+      const h = root.clientHeight || 220;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const cleanup = () => {
+      if (disposed) return;
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      extrudeGeo.dispose();
+      bodyMat.dispose();
+      edgesGeo.dispose();
+      edgesMat.dispose();
+      ringGeo.dispose();
+      ringMat.dispose();
+      dotGeo.dispose();
+      dotMat.dispose();
+      renderer.dispose();
+      root.dataset.initialized = 'false';
+    };
+
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    window.addEventListener('pagehide', cleanup, { once: true });
+
+    animate();
+  }
+
+  initWixEmblem3D();
+  document.addEventListener('astro:page-load', initWixEmblem3D);
+</script>

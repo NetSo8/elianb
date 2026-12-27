@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import MagneticButton from '../../components/MagneticButton.astro';
 import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
 import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+import WixEmblem3D from '../../components/WixEmblem3D.astro';
 
 const faqItems: FaqItem[] = [
   {
@@ -60,28 +61,30 @@ const softwareJsonLd = {
         <span>Retour aux réalisations</span>
       </a>
 
-      <div class="mt-8 max-w-4xl">
-        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
-          <span class="border border-line px-2.5 py-1 text-ink">APP WIX · EN PRODUCTION</span>
-          <span>DONNÉES EXTERNES EN TEMPS RÉEL</span>
+      <div class="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+            <span class="border border-line px-2.5 py-1 text-ink">APP WIX · EN PRODUCTION</span>
+            <span>DONNÉES EXTERNES EN TEMPS RÉEL</span>
+          </div>
+
+          <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+            Connectez votre base de données à Wix, sans rien migrer.
+          </h1>
+
+          <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+            <strong class="font-semibold text-ink">DataBridge</strong> relie directement votre base existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix. Vos fiches produits, catalogues ou données métier restent à jour automatiquement — zéro copier-coller, zéro double saisie.
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <MagneticButton href="https://www.wix.com/app-market">
+              <span>Installer sur Wix App Market ↗</span>
+            </MagneticButton>
+          </div>
         </div>
 
-        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Connectez votre base de données à Wix, sans rien migrer.
-        </h1>
-
-        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          <strong class="font-semibold text-ink">DataBridge</strong> relie directement votre base existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix. Vos fiches produits, catalogues ou données métier restent à jour automatiquement — zéro copier-coller, zéro double saisie.
-        </p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
-          <MagneticButton href="https://databridge.elianb.dev">
-            <span>Accéder à DataBridge ↗</span>
-          </MagneticButton>
-          <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Demander une intégration sur-mesure</span>
-            <span class="kinetic-arrow" aria-hidden="true">→</span>
-          </a>
+        <div class="lg:col-span-4">
+          <WixEmblem3D />
         </div>
       </div>
 
@@ -193,16 +196,12 @@ const softwareJsonLd = {
         Prêt à connecter vos données à Wix sans friction ?
       </h2>
       <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-        Démarrez avec DataBridge dès maintenant, ou contactez-moi si vous avez besoin d'une intégration sur-mesure pour votre entreprise.
+        Installez DataBridge sur Wix ou Wix Studio et reliez votre base de données en quelques minutes.
       </p>
       <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
-        <MagneticButton href="https://databridge.elianb.dev">
-          <span>Ouvrir DataBridge ↗</span>
+        <MagneticButton href="https://www.wix.com/app-market">
+          <span>Installer sur Wix App Market ↗</span>
         </MagneticButton>
-        <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
-          <span>Parler de votre projet</span>
-          <span class="kinetic-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
   </section>
