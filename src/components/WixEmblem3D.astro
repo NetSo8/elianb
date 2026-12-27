@@ -8,7 +8,7 @@
 
 <div
   id="wix-emblem-3d-root"
-  class="pointer-events-none relative h-64 w-full select-none sm:h-72 lg:h-[26rem]"
+  class="pointer-events-none relative h-72 w-full select-none sm:h-80 lg:h-[30rem] lg:w-[128%]"
   aria-hidden="true"
 >
   <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
@@ -93,11 +93,11 @@
     let visibleHalfW = 4.5;
     let visibleHalfH = 2.5;
 
-    // Cadrage mathématique exact : garantit que tout le logo (W-I-X + marge) tient sans aucun rognage
+    // Cadrage agrandi et légèrement déporté vers la droite (effet bleed éditorial)
     const updateCameraDistance = (w: number, h: number) => {
       const aspect = Math.max(w / Math.max(h, 1), 0.5);
-      const minZForWidth = 4.6 / (HALF_FOV_TAN * aspect);
-      const minZForHeight = 2.3 / HALF_FOV_TAN;
+      const minZForWidth = 3.55 / (HALF_FOV_TAN * aspect);
+      const minZForHeight = 1.95 / HALF_FOV_TAN;
       const z = Math.max(minZForWidth, minZForHeight);
       camera.aspect = aspect;
       camera.position.set(0, 0, z);
@@ -273,9 +273,11 @@
     });
 
     const points = new THREE.Points(geometry, material);
+    const OFFSET_X = 0.45;
+    points.position.x = OFFSET_X;
     scene.add(points);
 
-    // Suivi exact de la souris projeté sur le plan z=0 du nuage de points
+    // Suivi exact de la souris projeté sur le plan z=0 du nuage de points (en tenant compte du décalage)
     let targetMouseX = 0;
     let targetMouseY = 0;
     let targetHover = 0;
@@ -287,7 +289,7 @@
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       if (nx >= -1.05 && nx <= 1.05 && ny >= -1.05 && ny <= 1.05) {
-        targetMouseX = nx * visibleHalfW;
+        targetMouseX = nx * visibleHalfW - OFFSET_X;
         targetMouseY = ny * visibleHalfH;
         targetHover = 1;
       } else {
