@@ -8,7 +8,7 @@
 
 <div
   id="wix-emblem-3d-root"
-  class="pointer-events-none relative h-64 w-full select-none sm:h-72 lg:h-[26rem] lg:translate-x-6"
+  class="pointer-events-none relative h-64 w-full select-none sm:h-72 lg:h-[26rem]"
   aria-hidden="true"
 >
   <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
@@ -87,14 +87,23 @@
     fallback.classList.add('hidden');
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    // Cadrage dynamique pour garantir zéro rognage quel que soit le ratio
+    const FOV = 34;
+    const HALF_FOV_TAN = Math.tan((FOV * Math.PI) / 360);
+    const camera = new THREE.PerspectiveCamera(FOV, width / height, 0.1, 100);
+    let visibleHalfW = 4.5;
+    let visibleHalfH = 2.5;
+
+    // Cadrage mathématique exact : garantit que tout le logo (W-I-X + marge) tient sans aucun rognage
     const updateCameraDistance = (w: number, h: number) => {
-      const aspect = Math.max(w / Math.max(h, 1), 0.7);
-      const baseZ = aspect < 1.35 ? 10.6 / aspect : 9.4;
+      const aspect = Math.max(w / Math.max(h, 1), 0.5);
+      const minZForWidth = 4.6 / (HALF_FOV_TAN * aspect);
+      const minZForHeight = 2.3 / HALF_FOV_TAN;
+      const z = Math.max(minZForWidth, minZForHeight);
       camera.aspect = aspect;
-      camera.position.set(-0.35, 0.05, Math.max(8.6, Math.min(baseZ, 12.8)));
+      camera.position.set(0, 0, z);
       camera.updateProjectionMatrix();
+      visibleHalfH = z * HALF_FOV_TAN;
+      visibleHalfW = visibleHalfH * aspect;
     };
     updateCameraDistance(width, height);
 
@@ -229,22 +238,22 @@
           pos.z += baseWave;
           pos.y += baseDrift;
 
-          // Onde organique au passage de la souris (accélération matérielle GPU)
+          // Onde organique douce centrée exactement sur la souris (GPU)
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float influence = exp(-dist * 0.85) * uHover;
-          float ripple = sin(dist * 4.8 - uTime * 5.2 + aPhase * 0.35) * influence;
+          float influence = exp(-dist * dist * 0.52) * uHover;
+          float ripple = sin(dist * 3.1 - uTime * 3.4 + aPhase * 0.2) * influence;
 
-          pos.z += ripple * 0.42 + influence * 0.28;
+          pos.z += ripple * 0.28 + influence * 0.22;
           vec2 dir = dist > 0.001 ? delta / dist : vec2(0.0);
-          pos.xy += dir * (ripple * 0.14);
+          pos.xy += dir * (ripple * 0.09);
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = (aSize + influence * 1.1) * uPixelRatio * (5.8 / -mvPosition.z);
+          gl_PointSize = (aSize + influence * 0.8) * uPixelRatio * (6.2 / -mvPosition.z);
 
-          vAccent = clamp(aAccent + influence * 0.35, 0.0, 1.0);
-          vAlpha = smoothstep(-2.2, 1.4, pos.z) * 0.8 + 0.16;
+          vAccent = clamp(aAccent + influence * 0.25, 0.0, 1.0);
+          vAlpha = smoothstep(-2.4, 1.4, pos.z) * 0.8 + 0.16;
         }
       `,
       fragmentShader: `
@@ -264,23 +273,22 @@
     });
 
     const points = new THREE.Points(geometry, material);
-    // Légèrement déporté sur la droite pour un effet sculptural équilibré
-    points.position.x = 0.2;
     scene.add(points);
 
-    // Suivi fluide de la souris (zéro allocation par frame)
+    // Suivi exact de la souris projeté sur le plan z=0 du nuage de points
     let targetMouseX = 0;
     let targetMouseY = 0;
     let targetHover = 0;
-    let cachedRect = root.getBoundingClientRect();
 
     const onPointerMove = (e: PointerEvent) => {
       if (disposed || !isVisible) return;
-      const nx = ((e.clientX - cachedRect.left) / Math.max(cachedRect.width, 1)) * 2 - 1;
-      const ny = -(((e.clientY - cachedRect.top) / Math.max(cachedRect.height, 1)) * 2 - 1);
-      if (nx >= -1.25 && nx <= 1.25 && ny >= -1.25 && ny <= 1.25) {
-        targetMouseX = nx * 3.8;
-        targetMouseY = ny * 2.1;
+      const rect = root.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      if (nx >= -1.05 && nx <= 1.05 && ny >= -1.05 && ny <= 1.05) {
+        targetMouseX = nx * visibleHalfW;
+        targetMouseY = ny * visibleHalfH;
         targetHover = 1;
       } else {
         targetHover = 0;
@@ -313,12 +321,12 @@
       const t = uniforms.uTime.value;
 
       // Lissage organique de la souris et de l'intensité d'onde
-      uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.08;
-      uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.08;
-      uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.06;
+      uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.14;
+      uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.14;
+      uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.08;
 
-      points.rotation.y = Math.sin(t * 0.32) * 0.2 + uniforms.uMouse.value.x * 0.03 * uniforms.uHover.value;
-      points.rotation.x = Math.cos(t * 0.24) * 0.06 - uniforms.uMouse.value.y * 0.025 * uniforms.uHover.value;
+      points.rotation.y = Math.sin(t * 0.3) * 0.12;
+      points.rotation.x = Math.cos(t * 0.22) * 0.04;
       renderer.render(scene, camera);
     };
 
@@ -327,7 +335,6 @@
         const entry = entries[0];
         if (!entry) return;
         const nextVisible = entry.isIntersecting;
-        if (nextVisible) cachedRect = root.getBoundingClientRect();
         if (nextVisible && !isVisible) {
           isVisible = true;
           animate();
@@ -344,14 +351,10 @@
       if (disposed) return;
       const w = root.clientWidth || 520;
       const h = root.clientHeight || 400;
-      cachedRect = root.getBoundingClientRect();
       updateCameraDistance(w, h);
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('scroll', () => {
-      if (!disposed && isVisible) cachedRect = root.getBoundingClientRect();
-    }, { passive: true });
 
     const cleanup = () => {
       if (disposed) return;
