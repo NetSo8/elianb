@@ -267,6 +267,7 @@
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
       uHoldOrigin: { value: new THREE.Vector2(0, 0) },
+      uHoldTrail: { value: new THREE.Vector2(0, 0) },
       uPull: { value: 0.0 },
     };
 
@@ -280,6 +281,7 @@
         uniform vec2 uMouse;
         uniform float uHover;
         uniform vec2 uHoldOrigin;
+        uniform vec2 uHoldTrail;
         uniform float uPull;
         attribute float aPhase;
         attribute float aSize;
@@ -295,49 +297,72 @@
           // 1. Survol léger : courbure gravitationnelle douce sous le curseur
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.7);
+          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.8);
           if (hoverGravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            pos.xy -= radial * (hoverGravity * min(dist * 0.45, 0.5));
-            pos.xy += tangent * (hoverGravity * 0.28);
-            pos.z -= hoverGravity * 0.35;
-            glow += hoverGravity * 0.25;
+            pos.xy -= radial * (hoverGravity * min(dist * 0.4, 0.45));
+            pos.xy += tangent * (hoverGravity * 0.24);
+            pos.z -= hoverGravity * 0.3;
+            glow += hoverGravity * 0.2;
           }
 
-          // 2. Maintien du clic : horizon gravitationnel qui grandit progressivement + disque d'accrétion en rotation continue
+          // 2. Trou noir supermassif stellaire (10s d'aspiration progressive + lentille gravitationnelle + traînée au déplacement)
           if (uPull > 0.001) {
             vec2 hDelta = pos.xy - uHoldOrigin;
             float hDist = length(hDelta);
 
-            // L'horizon s'étend progressivement : seuls les points proches sont aspirés au début, puis le reste suit
-            float horizon = uPull * 8.5;
-            float localPull = smoothstep(horizon, max(0.0, horizon - 2.4), hDist);
+            // Horizon qui s'étend lentement sur ~10 secondes
+            float horizon = uPull * 9.0;
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.6), hDist);
 
             if (localPull > 0.001) {
-              // Rayon cible dans le disque d'accrétion (anneau autour du centre noir)
-              float ringRadius = 0.28 + fract(aPhase * 1.73) * 0.62;
-              float angle0 = atan(hDelta.y, hDelta.x);
-              // Rotation continue tant que l'utilisateur maintient appuyé (plus rapide près du centre)
-              float orbitSpeed = 2.4 + 2.2 / (ringRadius + 0.25);
-              float spinAngle = angle0 + localPull * (2.5 + uTime * orbitSpeed);
-
-              // Disque d'accrétion légèrement incliné en 3D
-              vec3 diskPos = vec3(
-                uHoldOrigin.x + cos(spinAngle) * ringRadius,
-                uHoldOrigin.y + sin(spinAngle) * ringRadius * 0.58,
-                sin(spinAngle) * ringRadius * 0.45 - 0.35
-              );
-
               float ease = localPull * localPull * (3.0 - 2.0 * localPull);
-              pos = mix(pos, diskPos, ease);
-              glow += ease * 0.4;
+              float seedA = fract(aPhase * 1.73);
+              float seedB = fract(aPhase * 3.17);
+
+              // Centre gravitationnel avec traînée cosmique retardée selon la distance/phase
+              float lag = (0.15 + seedA * 0.85) * (1.0 - ease * 0.35);
+              vec2 center = mix(uHoldOrigin, uHoldTrail, lag);
+
+              // Rayon hors de l'horizon des événements (cœur noir vide)
+              float ringRadius = 0.42 + pow(seedA, 1.35) * 1.15;
+              float angle0 = atan(hDelta.y, hDelta.x);
+              // Vitesse orbitale lente et majestueuse (stellaire)
+              float orbitSpeed = 0.55 + 0.95 / (ringRadius + 0.25);
+              float spinAngle = angle0 + ease * (1.8 + uTime * orbitSpeed);
+
+              vec3 bhPos;
+              if (seedB > 0.34) {
+                // Disque d'accrétion principal avec bras spiraux et épaisseur organique
+                float thickness = (seedB - 0.67) * 0.28 * (ringRadius * 0.8);
+                bhPos = vec3(
+                  center.x + cos(spinAngle) * ringRadius,
+                  center.y + sin(spinAngle) * ringRadius * 0.42 + thickness,
+                  sin(spinAngle) * ringRadius * 0.72 - 0.25
+                );
+              } else {
+                // Halo de lentille gravitationnelle (lumière courbée au-dessus et en-dessous du trou noir, façon Gargantua)
+                float haloR = 0.48 + seedA * 0.48;
+                bhPos = vec3(
+                  center.x + cos(spinAngle) * haloR * 0.92,
+                  center.y + sin(spinAngle) * haloR * 0.95,
+                  cos(spinAngle * 2.0) * 0.35 - 0.4
+                );
+              }
+
+              // Traînée gravitationnelle lors du déplacement du trou noir
+              vec2 wake = (uHoldTrail - uHoldOrigin) * (0.4 + seedA * 1.1) * ease;
+              bhPos.xy += wake;
+
+              pos = mix(pos, bhPos, ease);
+              glow += ease * (0.28 + 0.22 * exp(-abs(ringRadius - 0.52) * 3.5));
             }
           }
 
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = (aSize + glow * 0.5) * uPixelRatio * (6.0 / -mvPosition.z);
+          gl_PointSize = (aSize + glow * 0.55) * uPixelRatio * (6.0 / -mvPosition.z);
 
           vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
           vAlpha = smoothstep(-3.0, 1.4, pos.z) * 0.74 + 0.14;
@@ -368,6 +393,7 @@
         uniform vec2 uMouse;
         uniform float uHover;
         uniform vec2 uHoldOrigin;
+        uniform vec2 uHoldTrail;
         uniform float uPull;
         attribute float aPhase;
         attribute float aAccent;
@@ -380,37 +406,56 @@
 
           vec2 delta = pos.xy - uMouse;
           float dist = length(delta);
-          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.7);
+          float hoverGravity = exp(-dist * dist * 0.52) * uHover * (1.0 - uPull * 0.8);
           if (hoverGravity > 0.001) {
             vec2 radial = dist > 0.001 ? delta / dist : vec2(0.0);
             vec2 tangent = vec2(-radial.y, radial.x);
-            pos.xy -= radial * (hoverGravity * min(dist * 0.45, 0.5));
-            pos.xy += tangent * (hoverGravity * 0.28);
-            pos.z -= hoverGravity * 0.35;
-            glow += hoverGravity * 0.25;
+            pos.xy -= radial * (hoverGravity * min(dist * 0.4, 0.45));
+            pos.xy += tangent * (hoverGravity * 0.24);
+            pos.z -= hoverGravity * 0.3;
+            glow += hoverGravity * 0.2;
           }
 
           if (uPull > 0.001) {
             vec2 hDelta = pos.xy - uHoldOrigin;
             float hDist = length(hDelta);
-            float horizon = uPull * 8.5;
-            float localPull = smoothstep(horizon, max(0.0, horizon - 2.4), hDist);
+            float horizon = uPull * 9.0;
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.6), hDist);
 
             if (localPull > 0.001) {
-              float ringRadius = 0.28 + fract(aPhase * 1.73) * 0.62;
-              float angle0 = atan(hDelta.y, hDelta.x);
-              float orbitSpeed = 2.4 + 2.2 / (ringRadius + 0.25);
-              float spinAngle = angle0 + localPull * (2.5 + uTime * orbitSpeed);
-
-              vec3 diskPos = vec3(
-                uHoldOrigin.x + cos(spinAngle) * ringRadius,
-                uHoldOrigin.y + sin(spinAngle) * ringRadius * 0.58,
-                sin(spinAngle) * ringRadius * 0.45 - 0.35
-              );
-
               float ease = localPull * localPull * (3.0 - 2.0 * localPull);
-              pos = mix(pos, diskPos, ease);
-              glow += ease * 0.4;
+              float seedA = fract(aPhase * 1.73);
+              float seedB = fract(aPhase * 3.17);
+              float lag = (0.15 + seedA * 0.85) * (1.0 - ease * 0.35);
+              vec2 center = mix(uHoldOrigin, uHoldTrail, lag);
+
+              float ringRadius = 0.42 + pow(seedA, 1.35) * 1.15;
+              float angle0 = atan(hDelta.y, hDelta.x);
+              float orbitSpeed = 0.55 + 0.95 / (ringRadius + 0.25);
+              float spinAngle = angle0 + ease * (1.8 + uTime * orbitSpeed);
+
+              vec3 bhPos;
+              if (seedB > 0.34) {
+                float thickness = (seedB - 0.67) * 0.28 * (ringRadius * 0.8);
+                bhPos = vec3(
+                  center.x + cos(spinAngle) * ringRadius,
+                  center.y + sin(spinAngle) * ringRadius * 0.42 + thickness,
+                  sin(spinAngle) * ringRadius * 0.72 - 0.25
+                );
+              } else {
+                float haloR = 0.48 + seedA * 0.48;
+                bhPos = vec3(
+                  center.x + cos(spinAngle) * haloR * 0.92,
+                  center.y + sin(spinAngle) * haloR * 0.95,
+                  cos(spinAngle * 2.0) * 0.35 - 0.4
+                );
+              }
+
+              vec2 wake = (uHoldTrail - uHoldOrigin) * (0.4 + seedA * 1.1) * ease;
+              bhPos.xy += wake;
+
+              pos = mix(pos, bhPos, ease);
+              glow += ease * 0.35;
             }
           }
 
@@ -471,22 +516,35 @@
       }
     };
 
+    const setNoSelect = (active: boolean) => {
+      document.body.style.userSelect = active ? 'none' : '';
+      if (active) window.getSelection()?.removeAllRanges();
+    };
+
     const onPointerLeave = () => {
       targetHover = 0;
       isHolding = false;
+      setNoSelect(false);
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (disposed || !isVisible) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest('a, button, input, textarea, select, summary')) return;
       const local = getLocalMouse(e);
       if (local) {
         isHolding = true;
+        setNoSelect(true);
         uniforms.uHoldOrigin.value.set(local.x, local.y);
+        uniforms.uHoldTrail.value.set(local.x, local.y);
       }
     };
 
     const onPointerUp = () => {
-      isHolding = false;
+      if (isHolding) {
+        isHolding = false;
+        setNoSelect(false);
+      }
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -518,12 +576,16 @@
       uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.14;
       uniforms.uHover.value += (targetHover - uniforms.uHover.value) * 0.08;
 
+      // Traînée cosmique retardée derrière le trou noir lors du déplacement
+      uniforms.uHoldTrail.value.x += (uniforms.uHoldOrigin.value.x - uniforms.uHoldTrail.value.x) * 0.045;
+      uniforms.uHoldTrail.value.y += (uniforms.uHoldOrigin.value.y - uniforms.uHoldTrail.value.y) * 0.045;
+
       if (isHolding) {
-        // Aspiration progressive tant que l'utilisateur maintient le clic
-        uniforms.uPull.value = Math.min(1.0, uniforms.uPull.value + 0.008);
+        // Aspiration lente et stellaire (~10 secondes pour tout avaler)
+        uniforms.uPull.value = Math.min(1.0, uniforms.uPull.value + 0.00165);
       } else if (uniforms.uPull.value > 0.0005) {
-        // Relâchement fluide : tous les points et traits reviennent former le logo WIX
-        uniforms.uPull.value *= 0.945;
+        // Relâchement majestueux : tous les points et traits reviennent former le logo WIX
+        uniforms.uPull.value *= 0.965;
       } else {
         uniforms.uPull.value = 0.0;
       }
