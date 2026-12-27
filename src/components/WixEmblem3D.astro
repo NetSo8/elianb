@@ -1,29 +1,30 @@
 ---
-// Emblème 3D procédural "W" (Wix) sobre et discret
-// Conforme elianb-procedural-3d : 100% procédural, dpr <= 2, pause hors viewport,
-// zéro allocation dans la boucle de rendu, dispose() complet, fallback SVG minimaliste.
+// Nuage de points WebGL hyper-dense (Three.js + ShaderMaterial GPU) formant le logo "WIX"
+// Conforme elianb-procedural-3d : 100% procédural, accélération matérielle WebGL,
+// dpr <= 2, pause hors viewport, zéro allocation dans la boucle de rendu, dispose() complet, fallback SVG.
 ---
 
 <div
   id="wix-emblem-3d-root"
-  class="pointer-events-none relative h-44 w-full overflow-hidden select-none sm:h-52 lg:h-64"
+  class="pointer-events-none relative h-48 w-full overflow-hidden select-none sm:h-56 lg:h-72"
   aria-hidden="true"
 >
   <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
 
   <!-- Fallback SVG minimaliste (mobile, reduced-motion, ou sans WebGL) -->
   <div id="wix-emblem-3d-fallback" class="absolute inset-0 flex items-center justify-center lg:justify-end">
-    <svg viewBox="0 0 260 180" class="h-full w-auto max-w-full opacity-40" fill="none">
-      <circle cx="130" cy="90" r="76" stroke="var(--text-primary)" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.4" />
+    <svg viewBox="0 0 320 160" class="h-full w-auto max-w-full opacity-45" fill="none">
       <path
-        d="M42 46 L76 134 L106 66 L130 120 L154 66 L184 134 L218 46"
+        d="M28 42 L58 118 L86 58 L114 118 L144 42"
         stroke="var(--text-primary)"
-        stroke-width="2"
-        stroke-linecap="square"
-        stroke-linejoin="miter"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       />
-      <circle cx="130" cy="120" r="3.5" fill="#D95D39" />
-      <circle cx="218" cy="46" r="3" fill="#D95D39" />
+      <line x1="176" y1="58" x2="176" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="176" cy="40" r="3.5" fill="#D95D39" />
+      <line x1="212" y1="48" x2="274" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="274" y1="48" x2="212" y2="118" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round" />
     </svg>
   </div>
 </div>
@@ -59,17 +60,22 @@
     }
 
     root.dataset.initialized = 'true';
-    const width = root.clientWidth || 320;
-    const height = root.clientHeight || 220;
+    const width = root.clientWidth || 420;
+    const height = root.clientHeight || 260;
 
     let renderer: import('three').WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
 
@@ -80,90 +86,181 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 7.6);
+    camera.position.set(0, 0.1, 7.8);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    // Générateur pseudo-aléatoire déterministe
+    let seed = 1337;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
 
-    // Géométrie procédurale d'un "W" architectural fin
-    const wShape = new THREE.Shape();
-    wShape.moveTo(-2.1, 1.15);
-    wShape.lineTo(-1.62, 1.15);
-    wShape.lineTo(-0.98, -0.58);
-    wShape.lineTo(-0.32, 0.85);
-    wShape.lineTo(0.32, 0.85);
-    wShape.lineTo(0.98, -0.58);
-    wShape.lineTo(1.62, 1.15);
-    wShape.lineTo(2.1, 1.15);
-    wShape.lineTo(1.22, -1.15);
-    wShape.lineTo(0.74, -1.15);
-    wShape.lineTo(0.0, 0.36);
-    wShape.lineTo(-0.74, -1.15);
-    wShape.lineTo(-1.22, -1.15);
-    wShape.closePath();
+    // Segments du logo WIX en 3D (W + i + X)
+    type Seg = [number, number, number, number, number];
+    const segments: Seg[] = [
+      // W
+      [-3.1, 1.05, -2.4, -1.05, 0.24],
+      [-2.4, -1.05, -1.65, 0.65, 0.22],
+      [-1.65, 0.65, -0.9, -1.05, 0.22],
+      [-0.9, -1.05, -0.2, 1.05, 0.24],
+      // I (tige)
+      [0.55, 0.52, 0.55, -1.05, 0.22],
+      // X
+      [1.35, 1.05, 2.95, -1.05, 0.23],
+      [2.95, 1.05, 1.35, -1.05, 0.23],
+    ];
 
-    const extrudeGeo = new THREE.ExtrudeGeometry(wShape, {
-      depth: 0.38,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.04,
-      bevelSegments: 2,
-    });
-    extrudeGeo.center();
+    const LOGO_POINTS = 6800;
+    const DOT_POINTS = 450;
+    const AMBIENT_POINTS = 750;
+    const TOTAL = LOGO_POINTS + DOT_POINTS + AMBIENT_POINTS;
 
-    // Volume sombre translucide (esthétique industrielle sombre)
-    const bodyMat = new THREE.MeshBasicMaterial({
-      color: 0x09090b,
+    const positions = new Float32Array(TOTAL * 3);
+    const phases = new Float32Array(TOTAL);
+    const sizes = new Float32Array(TOTAL);
+    const accents = new Float32Array(TOTAL);
+
+    let idx = 0;
+
+    // 1. Nuage hyper-dense sur les segments W-I-X
+    for (let i = 0; i < LOGO_POINTS; i++) {
+      const seg = segments[Math.floor(rand() * segments.length)];
+      const t = rand();
+      const x0 = seg[0] + (seg[2] - seg[0]) * t;
+      const y0 = seg[1] + (seg[3] - seg[1]) * t;
+      const r = seg[4];
+
+      // Distribution gaussienne approchée dans le volume 3D du trait
+      const angle = rand() * Math.PI * 2;
+      const rad = Math.sqrt(rand()) * r;
+      const x = x0 + Math.cos(angle) * rad;
+      const y = y0 + Math.sin(angle) * rad * 0.85;
+      const z = (rand() - 0.5) * 0.58;
+
+      positions[idx * 3] = x;
+      positions[idx * 3 + 1] = y;
+      positions[idx * 3 + 2] = z;
+      phases[idx] = rand() * Math.PI * 2;
+      sizes[idx] = 1.6 + rand() * 2.1;
+      accents[idx] = rand() < 0.05 ? 1.0 : 0.0;
+      idx++;
+    }
+
+    // 2. Point du "i" (accent subtil)
+    for (let i = 0; i < DOT_POINTS; i++) {
+      const u = rand();
+      const v = rand();
+      const theta = u * 2.0 * Math.PI;
+      const phi = Math.acos(2.0 * v - 1.0);
+      const rad = Math.cbrt(rand()) * 0.22;
+      positions[idx * 3] = 0.55 + rad * Math.sin(phi) * Math.cos(theta);
+      positions[idx * 3 + 1] = 1.02 + rad * Math.sin(phi) * Math.sin(theta);
+      positions[idx * 3 + 2] = rad * Math.cos(phi);
+      phases[idx] = rand() * Math.PI * 2;
+      sizes[idx] = 1.8 + rand() * 2.0;
+      accents[idx] = 1.0;
+      idx++;
+    }
+
+    // 3. Poussière orbitale très discrète autour du logo
+    for (let i = 0; i < AMBIENT_POINTS; i++) {
+      const angle = rand() * Math.PI * 2;
+      const rx = 3.2 + rand() * 1.1;
+      const ry = 1.45 + rand() * 0.65;
+      positions[idx * 3] = Math.cos(angle) * rx;
+      positions[idx * 3 + 1] = Math.sin(angle) * ry;
+      positions[idx * 3 + 2] = (rand() - 0.5) * 1.4;
+      phases[idx] = rand() * Math.PI * 2;
+      sizes[idx] = 1.1 + rand() * 1.3;
+      accents[idx] = rand() < 0.08 ? 1.0 : 0.0;
+      idx++;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+    geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute('aAccent', new THREE.BufferAttribute(accents, 1));
+
+    const getBaseColor = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      return isDark ? new THREE.Color(0xf4f3ee) : new THREE.Color(0x111111);
+    };
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uPixelRatio: { value: dpr },
+      uBaseColor: { value: getBaseColor() },
+      uAccentColor: { value: new THREE.Color(0xd95d39) },
+    };
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
       transparent: true,
-      opacity: 0.55,
-    });
-    const bodyMesh = new THREE.Mesh(extrudeGeo, bodyMat);
-    group.add(bodyMesh);
+      depthWrite: false,
+      vertexShader: `
+        uniform float uTime;
+        uniform float uPixelRatio;
+        attribute float aPhase;
+        attribute float aSize;
+        attribute float aAccent;
+        varying float vAccent;
+        varying float vAlpha;
 
-    // Arêtes fines (wireframe technique)
-    const edgesGeo = new THREE.EdgesGeometry(extrudeGeo, 20);
-    const edgesMat = new THREE.LineBasicMaterial({
-      color: 0xa1a1aa,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const edgesLine = new THREE.LineSegments(edgesGeo, edgesMat);
-    group.add(edgesLine);
+        void main() {
+          vec3 pos = position;
+          float wave = sin(uTime * 1.15 + pos.x * 0.9 + aPhase) * 0.055;
+          float drift = cos(uTime * 0.85 + pos.y * 1.1 + aPhase) * 0.04;
+          pos.z += wave;
+          pos.y += drift;
 
-    // Anneau orbital discret
-    const ringGeo = new THREE.RingGeometry(2.55, 2.57, 64);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x71717a,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.25,
-    });
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI * 0.36;
-    ringMesh.rotation.y = Math.PI * 0.1;
-    group.add(ringMesh);
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          gl_PointSize = aSize * uPixelRatio * (5.2 / -mvPosition.z);
 
-    // Points d'accent (#D95D39) discrets
-    const dotGeo = new THREE.SphereGeometry(0.065, 12, 12);
-    const dotMat = new THREE.MeshBasicMaterial({ color: 0xd95d39 });
-    const dot1 = new THREE.Mesh(dotGeo, dotMat);
-    dot1.position.set(1.86, 1.15, 0.22);
-    const dot2 = new THREE.Mesh(dotGeo, dotMat);
-    dot2.position.set(0, 0.36, 0.22);
-    group.add(dot1, dot2);
+          vAccent = aAccent;
+          vAlpha = smoothstep(-2.0, 1.2, pos.z) * 0.78 + 0.16;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uBaseColor;
+        uniform vec3 uAccentColor;
+        varying float vAccent;
+        varying float vAlpha;
+
+        void main() {
+          float dist = length(gl_PointCoord - vec2(0.5));
+          if (dist > 0.5) discard;
+          float alpha = smoothstep(0.5, 0.15, dist) * vAlpha;
+          vec3 color = mix(uBaseColor, uAccentColor, vAccent);
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    // Synchronisation thème clair/sombre
+    const themeObserver = new MutationObserver(() => {
+      uniforms.uBaseColor.value.copy(getBaseColor());
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
 
     let rafId = 0;
     let isVisible = true;
     let disposed = false;
-    let t = 0;
 
     const animate = () => {
       if (disposed || !isVisible) return;
       rafId = requestAnimationFrame(animate);
-      t += 0.008;
-      group.rotation.y = Math.sin(t * 0.7) * 0.32;
-      group.rotation.x = Math.cos(t * 0.45) * 0.08;
-      ringMesh.rotation.z = t * 0.18;
+      uniforms.uTime.value += 0.014;
+      const t = uniforms.uTime.value;
+      points.rotation.y = Math.sin(t * 0.35) * 0.28;
+      points.rotation.x = Math.cos(t * 0.25) * 0.08;
       renderer.render(scene, camera);
     };
 
@@ -186,8 +283,8 @@
 
     const onResize = () => {
       if (disposed) return;
-      const w = root.clientWidth || 320;
-      const h = root.clientHeight || 220;
+      const w = root.clientWidth || 420;
+      const h = root.clientHeight || 260;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -199,15 +296,10 @@
       disposed = true;
       cancelAnimationFrame(rafId);
       observer.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener('resize', onResize);
-      extrudeGeo.dispose();
-      bodyMat.dispose();
-      edgesGeo.dispose();
-      edgesMat.dispose();
-      ringGeo.dispose();
-      ringMat.dispose();
-      dotGeo.dispose();
-      dotMat.dispose();
+      geometry.dispose();
+      material.dispose();
       renderer.dispose();
       root.dataset.initialized = 'false';
     };
