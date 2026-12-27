@@ -8,7 +8,7 @@
 
 <div
   id="wix-emblem-3d-root"
-  class="pointer-events-none relative h-72 w-full select-none sm:h-80 lg:h-[30rem] lg:w-[128%]"
+  class="pointer-events-none relative h-72 w-full select-none sm:h-80 lg:h-[30rem]"
   aria-hidden="true"
 >
   <div id="wix-emblem-3d-mount" class="absolute inset-0 hidden"></div>
@@ -93,11 +93,11 @@
     let visibleHalfW = 4.5;
     let visibleHalfH = 2.5;
 
-    // Cadrage agrandi et légèrement déporté vers la droite (effet bleed éditorial)
+    // Cadrage complet : garantit que tout le logo W-I-X (y compris tout le X) reste visible sans rognage
     const updateCameraDistance = (w: number, h: number) => {
       const aspect = Math.max(w / Math.max(h, 1), 0.5);
-      const minZForWidth = 3.55 / (HALF_FOV_TAN * aspect);
-      const minZForHeight = 1.95 / HALF_FOV_TAN;
+      const minZForWidth = 4.55 / (HALF_FOV_TAN * aspect);
+      const minZForHeight = 2.2 / HALF_FOV_TAN;
       const z = Math.max(minZForWidth, minZForHeight);
       camera.aspect = aspect;
       camera.position.set(0, 0, z);
@@ -294,7 +294,7 @@
     });
 
     const points = new THREE.Points(geometry, material);
-    const OFFSET_X = 0.45;
+    const OFFSET_X = 0;
     points.position.x = OFFSET_X;
     scene.add(points);
 
@@ -324,6 +324,8 @@
 
     const onPointerDown = (e: PointerEvent) => {
       if (disposed || !isVisible) return;
+      // Ne pas redémarrer brutalement tant que l'explosion en cours n'est pas terminée
+      if (uniforms.uBurstProgress.value < 1.0) return;
       const rect = root.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
