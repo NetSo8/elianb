@@ -51,8 +51,9 @@ const softwareJsonLd = {
   extraJsonLd={softwareJsonLd}
 >
   <!-- HERO PRODUIT -->
-  <section class="overflow-x-clip pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28">
-    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+  <section class="relative overflow-x-clip pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28">
+    <WixEmblem3D />
+    <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <a
         href="/realisations"
         class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
@@ -61,25 +62,19 @@ const softwareJsonLd = {
         <span>Retour aux réalisations</span>
       </a>
 
-      <div class="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-7">
-          <h1 class="font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-            Connectez votre base de données à Wix, sans rien migrer.
-          </h1>
+      <div class="mt-8 max-w-3xl">
+        <h1 class="font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Connectez votre base de données à Wix, sans rien migrer.
+        </h1>
 
-          <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            <strong class="font-semibold text-ink">DataBridge</strong> relie directement votre base existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix. Vos fiches produits, catalogues ou données métier restent à jour automatiquement, sans copier-coller et sans double saisie.
-          </p>
+        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          <strong class="font-semibold text-ink">DataBridge</strong> relie directement votre base existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix. Vos fiches produits, catalogues ou données métier restent à jour automatiquement, sans copier-coller et sans double saisie.
+        </p>
 
-          <div class="mt-10 flex flex-wrap items-center gap-6">
-            <MagneticButton href="https://www.wix.com/app-market/elian-bourdil-databridge">
-              <span>Installer sur Wix App Market ↗</span>
-            </MagneticButton>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <WixEmblem3D />
+        <div class="mt-10 flex flex-wrap items-center gap-6">
+          <MagneticButton href="https://www.wix.com/app-market/elian-bourdil-databridge">
+            <span>Installer sur Wix App Market ↗</span>
+          </MagneticButton>
         </div>
       </div>
 
