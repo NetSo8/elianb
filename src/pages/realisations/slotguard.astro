@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Quels types de conflits SlotGuard empêche-t-il ?',
+    answer:
+      "Dès qu'une même ressource est partagée entre plusieurs prestations (une salle, un cabinet, un appareil, un véhicule ou un équipement), SlotGuard bloque automatiquement les créneaux déjà pris sur les autres services, en incluant vos temps de préparation et de nettoyage.",
+  },
+  {
+    question: 'Comment fonctionne la tarification dynamique ?',
+    answer:
+      "Vous définissez vos règles en quelques clics depuis votre tableau de bord Wix : majoration en heures pleines ou le week-end, tarif préférentiel en heures creuses ou dernière minute. Le prix se met à jour automatiquement au moment de la réservation.",
+  },
+  {
+    question: 'Puis-je tester SlotGuard sans risquer de bloquer mes réservations actuelles ?',
+    answer:
+      "Oui. SlotGuard intègre un mode observation (audit) qui détecte et enregistre les conflits potentiels dans un journal clair avant d'activer le blocage automatique. Vous vérifiez vos règles sereinement avant la mise en production.",
+  },
+  {
+    question: 'SlotGuard fonctionne-t-il directement avec mon calendrier Wix Bookings existant ?',
+    answer:
+      "Oui. L'application se branche nativement sur vos prestations Wix Bookings existantes, sans changer l'expérience de réservation de vos clients.",
+  },
+];
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SlotGuard',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web (Wix Bookings)',
+  url: 'https://slotguard.elianb.dev',
+  description:
+    'Application Wix Bookings pour empêcher les doubles réservations sur les ressources partagées et automatiser la tarification dynamique.',
+  author: {
+    '@type': 'Person',
+    name: 'Elian Bourdil',
+    url: 'https://elianb.dev',
+  },
+};
+---
+
+<Layout
+  title="SlotGuard — Zéro double réservation & tarifs automatiques sur Wix Bookings | ELIAN B."
+  description="Empêchez automatiquement les conflits de salles ou d'équipements sur Wix Bookings et optimisez vos tarifs selon les créneaux."
+  extraJsonLd={softwareJsonLd}
+>
+  <!-- HERO PRODUIT -->
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <a
+        href="/realisations"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Retour aux réalisations</span>
+      </a>
+
+      <div class="mt-8 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+          <span class="border border-line px-2.5 py-1 text-ink">APP WIX BOOKINGS · EN PRODUCTION</span>
+          <span>RESSOURCES PARTAGÉES &amp; TARIFICATION DYNAMIQUE</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Zéro double réservation et tarifs automatiques sur Wix Bookings.
+        </h1>
+
+        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          <strong class="font-semibold text-ink">SlotGuard</strong> protège votre agenda dès qu'une salle, une machine ou un équipement est partagé entre plusieurs prestations — avec temps de préparation inclus. Il ajuste aussi vos prix automatiquement selon la demande pour augmenter votre marge.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
+          <MagneticButton href="https://slotguard.elianb.dev">
+            <span>Accéder à SlotGuard ↗</span>
+          </MagneticButton>
+          <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Besoin d'une règle métier sur-mesure ?</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- BANDEAU PREUVES / GARANTIES -->
+      <dl class="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Agenda fiable</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Zéro conflit de ressource</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Salles, équipements et temps de battement avant/après sont vérifiés automatiquement.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Revenus optimisés</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Prix adaptés aux créneaux</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Majorez les heures pleines et remplissez vos créneaux creux sans rien modifier à la main.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Déploiement sans risque</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Mode observation inclus</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Testez vos règles et consultez le journal d'audit avant d'activer le blocage en direct.
+          </p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROBLÈME -> SOLUTION -->
+  <section class="border-t border-line bg-surface py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Pourquoi SlotGuard</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Ne perdez plus de clients à cause d'un créneau mal bloqué.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Sans SlotGuard</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink-secondary">
+            <li>• Deux clients réservent la même salle ou le même appareil sur deux prestations différentes.</li>
+            <li>• Vous devez appeler les clients en urgence pour déplacer des rendez-vous.</li>
+            <li>• Vos tarifs restent fixes même lorsque vos créneaux du week-end sont saturés.</li>
+          </ul>
+        </div>
+
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cta-text">Avec SlotGuard</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink">
+            <li>• Les créneaux indisponibles disparaissent automatiquement du calendrier client.</li>
+            <li>• Les temps de préparation et de remise en état sont protégés avant et après chaque séance.</li>
+            <li>• Vos règles de prix s'appliquent en direct avec simulateur intégré avant publication.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="border-t border-line py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Mise en route</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Configurez votre agenda en 3 étapes.
+        </h2>
+      </div>
+
+      <ol class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">01 · RESSOURCES</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Déclarez vos ressources</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Ajoutez vos salles, équipements ou postes avec leur capacité, leurs temps de battement et les prestations associées.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">02 · TARIFS</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Définissez vos règles de prix</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Créez vos majorations ou remises par horaire et vérifiez instantanément le prix final avec l'aperçu intégré.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">03 · PILOTAGE</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Laissez tourner en automatique</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Suivez chaque conflit évité dans le journal d'audit pendant que vos clients réservent sur un agenda toujours juste.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ OBJECTIONS -->
+  <div class="border-t border-line">
+    <FaqSection heading="Questions fréquentes" items={faqItems} />
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="relative overflow-hidden border-t border-line bg-surface py-28 sm:py-36">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Sécurisez votre agenda Wix Bookings dès aujourd'hui.
+      </h2>
+      <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+        Démarrez avec SlotGuard en quelques minutes, ou écrivez-moi si vous avez besoin d'une logique de réservation sur-mesure.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+        <MagneticButton href="https://slotguard.elianb.dev">
+          <span>Ouvrir SlotGuard ↗</span>
+        </MagneticButton>
+        <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Parler de votre projet</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

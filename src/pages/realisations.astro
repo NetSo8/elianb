@@ -5,33 +5,117 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 ---
 
 <Layout
-  title="Travaux techniques & Lab | ELIAN B."
-  description="Preuve par le code : dépôts open-source sur GitHub (NetSo8), notes du Lab, outils natifs (C#, C/C++) et benchmarks locaux d'Elian Bourdil."
+  title="Réalisations & Produits | ELIAN B."
+  description="Applications en production (DataBridge, SlotGuard pour Wix), outils métier sur-mesure et travaux techniques d'Elian Bourdil."
 >
   <section class="pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
-        <p class="text-sm font-medium text-ink-muted">Preuve par le code</p>
+        <p class="text-sm font-medium text-ink-muted">Produits en ligne &amp; réalisations</p>
         <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Travaux techniques &amp; Lab.
+          Des outils concrets, déjà en production.
         </h1>
-        <p class="mt-8 max-w-[54ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Code source, utilitaires natifs et notes techniques publiés sur GitHub et dans le Lab. Chaque fiche technique suit le même format : stack, contrainte résolue et mesures réelles (empreinte mémoire, temps d'exécution).
+        <p class="mt-8 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          Applications prêtes à l'emploi pour les entreprises sur Wix, outils métier sur-mesure et projets open-source. Chaque réalisation répond à un problème précis : gagner du temps, éviter les erreurs et garder le contrôle sur vos données.
         </p>
 
         <div class="mt-11 flex flex-wrap items-center gap-8">
-          <MagneticButton href="https://github.com/NetSo8">
-            <span>Consulter GitHub (NetSo8)</span>
+          <MagneticButton href="/contact">
+            <span>Discuter de votre projet</span>
           </MagneticButton>
+          <a href="https://github.com/NetSo8" target="_blank" rel="noopener noreferrer" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Voir le code sur GitHub</span>
+            <span class="kinetic-arrow" aria-hidden="true">↗</span>
+          </a>
           <a href="/lab" class="kinetic-link text-sm font-medium text-ink-secondary">
-            <span>Lire les notes du Lab</span>
+            <span>Notes du Lab</span>
             <span class="kinetic-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Gabarit de fiches techniques sobres (prêt pour métriques réelles) -->
+      <!-- Projets produits & fiches techniques -->
       <div class="mt-20 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>APP WIX · DONNÉES</span>
+              <span class="text-cta-text">EN PRODUCTION</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              <a href="/realisations/databridge" class="transition-colors hover:text-cta-text">
+                DataBridge — Vos données externes en direct sur Wix
+              </a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Connectez directement votre base de données existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix sans rien migrer. Vos contenus restent à jour en temps réel, sans double saisie ni export manuel, tout en gardant la maîtrise complète de vos données.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
+              <a href="/realisations/databridge" class="kinetic-link text-cta-text">
+                <span>Découvrir le produit</span>
+                <span class="kinetic-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://databridge.elianb.dev" target="_blank" rel="noopener noreferrer" class="text-ink-muted transition-colors hover:text-ink">
+                Ouvrir l'app ↗
+              </a>
+            </div>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Bénéfice</dt>
+              <dd class="mt-1 text-ink">Zéro migration</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Pour qui</dt>
+              <dd class="mt-1 text-ink">Sites Wix &amp; PME</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Mise en place</dt>
+              <dd class="mt-1 text-ink">Quelques min.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
+          <div>
+            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
+              <span>APP WIX · RÉSERVATIONS</span>
+              <span class="text-cta-text">EN PRODUCTION</span>
+            </div>
+            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
+              <a href="/realisations/slotguard" class="transition-colors hover:text-cta-text">
+                SlotGuard — Zéro double réservation &amp; tarifs automatiques
+              </a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Bloquez automatiquement les conflits d'agenda sur Wix Bookings lorsqu'une salle, un équipement ou un matériel est partagé entre plusieurs prestations (temps de préparation inclus). Ajustez aussi vos prix selon les créneaux (heures pleines, week-ends) pour maximiser vos revenus sans gestion manuelle.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
+              <a href="/realisations/slotguard" class="kinetic-link text-cta-text">
+                <span>Découvrir le produit</span>
+                <span class="kinetic-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://slotguard.elianb.dev" target="_blank" rel="noopener noreferrer" class="text-ink-muted transition-colors hover:text-ink">
+                Ouvrir l'app ↗
+              </a>
+            </div>
+          </div>
+          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
+            <div>
+              <dt class="text-ink-muted">Bénéfice</dt>
+              <dd class="mt-1 text-ink">Zéro conflit</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Pour qui</dt>
+              <dd class="mt-1 text-ink">Wix Bookings</dd>
+            </div>
+            <div>
+              <dt class="text-ink-muted">Sécurité</dt>
+              <dd class="mt-1 text-ink">Mode audit</dd>
+            </div>
+          </dl>
+        </article>
+
         <article class="flex flex-col justify-between bg-canvas p-8 sm:p-10">
           <div>
             <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
@@ -105,10 +189,10 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Un outil natif ou un moteur local-first à concevoir ?
+        Une application métier, une intégration Wix ou un outil sur-mesure à concevoir ?
       </h2>
-      <p class="mx-auto mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-secondary">
-        Écrivez-moi directement pour présenter votre contexte technique, vos contraintes de données et vos objectifs de performance.
+      <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+        Décrivez votre besoin en quelques lignes : je vous réponds directement avec une approche claire, réaliste et sans jargon inutile.
       </p>
       <div class="mt-10">
         <MagneticButton href="/contact">

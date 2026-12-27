@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Dois-je déplacer mes données chez Wix pour utiliser DataBridge ?',
+    answer:
+      "Non. Vos données restent dans votre propre base (PostgreSQL, Supabase, Neon ou AWS RDS). DataBridge crée simplement un pont sécurisé pour les afficher et les utiliser en direct sur votre site Wix, sans copie ni migration.",
+  },
+  {
+    question: 'Est-ce sécurisé pour des données clients ou métiers sensibles ?',
+    answer:
+      "Oui. Vos identifiants de connexion sont chiffrés de bout en bout, chaque échange est protégé par chiffrement réseau obligatoire et les requêtes sont strictement filtrées. En cas de désinstallation de l'application, toutes vos configurations sont supprimées automatiquement conformément au RGPD.",
+  },
+  {
+    question: 'Combien de temps faut-il pour connecter sa base ?',
+    answer:
+      "Quelques minutes suffisent. Depuis le tableau de bord DataBridge dans Wix, vous saisissez votre lien de connexion sécurisé, vous testez la liaison en un clic et vos tables apparaissent automatiquement comme collections Wix.",
+  },
+  {
+    question: 'Puis-je demander un accompagnement ou une intégration sur-mesure ?',
+    answer:
+      "Oui. Si vous avez une base complexe, des besoins d'écriture ou une logique métier spécifique à connecter à votre site Wix, vous pouvez me contacter directement pour une mise en place dédiée.",
+  },
+];
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DataBridge',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web (Wix)',
+  url: 'https://databridge.elianb.dev',
+  description:
+    'Application Wix permettant de connecter une base de données PostgreSQL, Supabase, Neon ou AWS RDS à Wix CMS en temps réel, sans migration.',
+  author: {
+    '@type': 'Person',
+    name: 'Elian Bourdil',
+    url: 'https://elianb.dev',
+  },
+};
+---
+
+<Layout
+  title="DataBridge — Connecter votre base de données à Wix sans migration | ELIAN B."
+  description="Affichez vos données PostgreSQL, Supabase, Neon ou AWS RDS en temps réel sur votre site Wix, sans export manuel ni double saisie."
+  extraJsonLd={softwareJsonLd}
+>
+  <!-- HERO PRODUIT -->
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <a
+        href="/realisations"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Retour aux réalisations</span>
+      </a>
+
+      <div class="mt-8 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+          <span class="border border-line px-2.5 py-1 text-ink">APP WIX · EN PRODUCTION</span>
+          <span>DONNÉES EXTERNES EN TEMPS RÉEL</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Connectez votre base de données à Wix, sans rien migrer.
+        </h1>
+
+        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          <strong class="font-semibold text-ink">DataBridge</strong> relie directement votre base existante (PostgreSQL, Supabase, Neon ou AWS) à votre site Wix. Vos fiches produits, catalogues ou données métier restent à jour automatiquement — zéro copier-coller, zéro double saisie.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
+          <MagneticButton href="https://databridge.elianb.dev">
+            <span>Accéder à DataBridge ↗</span>
+          </MagneticButton>
+          <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Demander une intégration sur-mesure</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- BANDEAU PREUVES / GARANTIES -->
+      <dl class="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Synchronisation</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Temps réel, zéro doublon</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Chaque modification dans votre base est immédiatement visible sur votre site Wix.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Propriété &amp; sécurité</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Vos données restent chez vous</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Connexions chiffrées, accès strictement contrôlé et suppression automatique RGPD.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Mise en place</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Prêt en quelques minutes</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Interface intégrée directement dans votre tableau de bord Wix, sans ligne de code.
+          </p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROBLÈME -> SOLUTION -->
+  <section class="border-t border-line bg-surface py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Pourquoi DataBridge</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Fini les exports CSV et les données désynchronisées.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Sans DataBridge</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink-secondary">
+            <li>• Vous devez maintenir vos données à deux endroits (votre outil métier et Wix).</li>
+            <li>• Les exports manuels prennent du temps et créent des erreurs de prix ou de stock.</li>
+            <li>• Vous perdez le contrôle sur l'hébergement et la structure de vos informations.</li>
+          </ul>
+        </div>
+
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cta-text">Avec DataBridge</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink">
+            <li>• Votre base de données reste votre unique source de vérité.</li>
+            <li>• Vos pages Wix affichent instantanément les bonnes informations à jour.</li>
+            <li>• Vous choisissez précisément quelles tables et colonnes exposer, en toute sécurité.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="border-t border-line py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Mise en route</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Opérationnel en 3 étapes simples.
+        </h2>
+      </div>
+
+      <ol class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">01 · CONNEXION</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Renseignez votre base</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Collez l'adresse sécurisée de votre base PostgreSQL, Supabase, Neon ou AWS RDS dans le tableau de bord DataBridge.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">02 · DÉTECTION</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Testez en un clic</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            DataBridge vérifie la liaison chiffrée et détecte automatiquement vos tables prêtes à être reliées à Wix.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">03 · DIFFUSION</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Utilisez vos données sur Wix</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Reliez vos collections externes à vos pages Wix : tout se met à jour automatiquement, sans maintenance quotidienne.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ OBJECTIONS -->
+  <div class="border-t border-line">
+    <FaqSection heading="Questions fréquentes" items={faqItems} />
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="relative overflow-hidden border-t border-line bg-surface py-28 sm:py-36">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Prêt à connecter vos données à Wix sans friction ?
+      </h2>
+      <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+        Démarrez avec DataBridge dès maintenant, ou contactez-moi si vous avez besoin d'une intégration sur-mesure pour votre entreprise.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+        <MagneticButton href="https://databridge.elianb.dev">
+          <span>Ouvrir DataBridge ↗</span>
+        </MagneticButton>
+        <a href="/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Parler de votre projet</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

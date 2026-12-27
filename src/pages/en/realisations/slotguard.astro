@@ -1,0 +1,209 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import MagneticButton from '../../../components/MagneticButton.astro';
+import FaqSection, { type FaqItem } from '../../../components/FaqSection.astro';
+import SystemSignalBackdrop from '../../../components/SystemSignalBackdrop.astro';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'What kinds of booking conflicts does SlotGuard prevent?',
+    answer:
+      'Whenever a resource is shared across multiple services—a room, treatment cabin, machine, vehicle, or specialist—SlotGuard automatically hides overlapping time slots across all linked services, including your prep and cleanup buffers.',
+  },
+  {
+    question: 'How does dynamic pricing work?',
+    answer:
+      'Set your pricing rules in a few clicks inside your Wix dashboard: peak-hour or weekend surcharges, off-peak discounts, or last-minute adjustments. Prices update automatically at checkout.',
+  },
+  {
+    question: 'Can I test SlotGuard without risking my live bookings?',
+    answer:
+      'Yes. SlotGuard includes an audit-only mode that detects and logs potential conflicts before you enable live blocking—so you can verify every rule with zero risk.',
+  },
+  {
+    question: 'Does SlotGuard work with my existing Wix Bookings setup?',
+    answer:
+      'Yes. It plugs directly into your existing Wix Bookings services without changing how your clients book on your site.',
+  },
+];
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SlotGuard',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web (Wix Bookings)',
+  url: 'https://slotguard.elianb.dev',
+  description:
+    'Wix Bookings app that prevents double-bookings on shared resources and automates dynamic pricing by time slot.',
+  author: {
+    '@type': 'Person',
+    name: 'Elian Bourdil',
+    url: 'https://elianb.dev',
+  },
+};
+---
+
+<Layout
+  title="SlotGuard — Zero double-bookings & smart pricing for Wix Bookings | ELIAN B."
+  description="Automatically prevent shared room or equipment conflicts in Wix Bookings and adjust prices by time slot to grow revenue."
+  extraJsonLd={softwareJsonLd}
+>
+  <!-- PRODUCT HERO -->
+  <section class="pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <a
+        href="/en/realisations"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to projects</span>
+      </a>
+
+      <div class="mt-8 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+          <span class="border border-line px-2.5 py-1 text-ink">WIX BOOKINGS APP · LIVE PRODUCT</span>
+          <span>SHARED RESOURCES &amp; DYNAMIC PRICING</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.75rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Zero double-bookings and automatic pricing for Wix Bookings.
+        </h1>
+
+        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
+          <strong class="font-semibold text-ink">SlotGuard</strong> protects your schedule whenever a room, machine, or piece of equipment is shared across multiple services—prep buffers included. It also adjusts prices automatically by time slot to grow your margin.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
+          <MagneticButton href="https://slotguard.elianb.dev">
+            <span>Open SlotGuard ↗</span>
+          </MagneticButton>
+          <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Need custom booking rules?</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PROOF / GUARANTEES -->
+      <dl class="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Reliable calendar</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Zero resource conflicts</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Rooms, equipment, and before/after prep buffers are checked automatically.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Higher revenue</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Smart slot-based pricing</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Charge more during peak hours and fill quiet slots without manual updates.
+          </p>
+        </div>
+        <div class="bg-canvas p-6 sm:p-8">
+          <dt class="font-mono text-xs uppercase tracking-wider text-ink-muted">Risk-free rollout</dt>
+          <dd class="mt-2 font-display text-xl font-bold text-ink">Audit mode built in</dd>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Test your rules and review the conflict log before turning on live blocking.
+          </p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROBLEM -> SOLUTION -->
+  <section class="border-t border-line bg-surface py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Why SlotGuard</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Stop losing clients to overlapping bookings.
+        </h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Without SlotGuard</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink-secondary">
+            <li>• Two clients book the same room or device under two different services.</li>
+            <li>• You spend time calling clients to reschedule avoidable overlaps.</li>
+            <li>• Your prices stay flat even when weekend or peak slots sell out fast.</li>
+          </ul>
+        </div>
+
+        <div class="bg-canvas p-8 sm:p-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-cta-text">With SlotGuard</p>
+          <ul class="mt-6 space-y-4 text-base leading-relaxed text-ink">
+            <li>• Unavailable time slots vanish automatically from the booking calendar.</li>
+            <li>• Prep and cleanup buffers are respected before and after every session.</li>
+            <li>• Dynamic pricing rules apply live, with a built-in price simulator.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="border-t border-line py-24 sm:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Onboarding</p>
+        <h2 class="mt-3 font-display text-[clamp(1.9rem,3.5vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Configure your schedule in 3 steps.
+        </h2>
+      </div>
+
+      <ol class="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">01 · RESOURCES</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Define shared resources</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Add your rooms, devices, or stations with capacity, prep buffers, and linked Wix Bookings services.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">02 · PRICING</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Set your pricing rules</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Create peak surcharges or off-peak discounts and preview the exact final price before going live.
+          </p>
+        </li>
+        <li class="bg-canvas p-8 sm:p-10">
+          <span class="font-mono text-xs text-ink-muted">03 · AUTOMATE</span>
+          <h3 class="mt-4 font-display text-xl font-bold text-ink">Let it run automatically</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+            Review every prevented conflict in the audit log while clients book on an always-accurate calendar.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="border-t border-line">
+    <FaqSection heading="Frequently asked questions" items={faqItems} />
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <section class="relative overflow-hidden border-t border-line bg-surface py-28 sm:py-36">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Protect your Wix Bookings calendar today.
+      </h2>
+      <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
+        Start with SlotGuard in minutes, or message me if you need custom booking logic tailored to your business.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+        <MagneticButton href="https://slotguard.elianb.dev">
+          <span>Open SlotGuard ↗</span>
+        </MagneticButton>
+        <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Discuss your project</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
