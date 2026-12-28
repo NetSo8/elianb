@@ -319,29 +319,32 @@
 
             if (localPull > 0.001) {
               float ease = localPull * localPull * (3.0 - 2.0 * localPull);
-              float seedA = fract(aPhase * 1.73);
-              float seedB = fract(aPhase * 3.17);
+
+              // Hashs totalement décorrélés (supprime 100 % l'effet fleur/étoile)
+              float seedA = fract(sin(aPhase * 127.1 + position.x * 311.7) * 43758.5453);
+              float seedB = fract(sin(aPhase * 269.5 + position.y * 183.3) * 43758.5453);
+              float randAngle = fract(sin(aPhase * 419.2 + position.z * 217.9) * 43758.5453) * 6.2831853;
 
               // Inertie douce au déplacement (aucun saut)
-              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.15 + seedA * 0.5);
+              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.12 + seedA * 0.45);
 
-              float ringRadius = 0.44 + pow(seedA, 1.35) * 1.15;
-              float orbitSpeed = 0.38 + 0.45 / (ringRadius + 0.4);
-              // Angle initial déterministe (aPhase) : zéro discontinuité atan() quand on bouge le trou noir
-              float spinAngle = aPhase + uOrbitTime * orbitSpeed;
+              // Disque d'accrétion continu autour d'un vrai cœur noir (r >= 0.56)
+              float ringRadius = 0.58 + pow(seedA, 1.65) * 1.45;
+              float orbitSpeed = 0.42 + 0.55 / (ringRadius + 0.3);
+              float spinAngle = randAngle + uOrbitTime * orbitSpeed;
 
               vec3 bhPos;
-              if (seedB > 0.25) {
-                // Disque d'accrétion pur et fluide (ellipse inclinée 3D autour du cœur noir)
-                float thickness = (seedB - 0.62) * 0.14 * ringRadius;
+              if (seedB > 0.28) {
+                // Disque d'accrétion principal (ellipse 3D inclinée, fluide et homogène)
+                float thickness = (seedB - 0.64) * 0.14 * ringRadius;
                 bhPos = vec3(
                   center.x + cos(spinAngle) * ringRadius,
                   center.y + sin(spinAngle) * ringRadius * 0.34 + thickness,
-                  sin(spinAngle) * ringRadius * 0.78 - 0.2
+                  sin(spinAngle) * ringRadius * 0.8 - 0.2
                 );
               } else {
-                // Anneau de photons circulaire pur (lentille gravitationnelle façon Gargantua, zéro déformation en fleur)
-                float haloR = 0.46 + seedA * 0.16;
+                // Anneau de photons circulaire pur autour du cœur noir (lentille gravitationnelle façon Gargantua)
+                float haloR = 0.54 + seedA * 0.12;
                 bhPos = vec3(
                   center.x + cos(spinAngle) * haloR,
                   center.y + sin(spinAngle) * haloR,
@@ -350,7 +353,7 @@
               }
 
               pos = mix(pos, bhPos, ease);
-              glow += ease * (0.28 + 0.22 * exp(-abs(ringRadius - 0.52) * 3.5));
+              glow += ease * (0.28 + 0.28 * exp(-abs(ringRadius - 0.6) * 4.0));
             }
           }
 
