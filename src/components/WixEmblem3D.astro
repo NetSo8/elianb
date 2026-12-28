@@ -331,24 +331,26 @@
               float spinAngle = aPhase + uOrbitTime * orbitSpeed;
 
               vec3 bhPos;
-              if (seedB > 0.34) {
-                float thickness = (seedB - 0.67) * 0.24 * (ringRadius * 0.8);
+              if (seedB > 0.25) {
+                // Disque d'accrétion pur et fluide (ellipse inclinée 3D autour du cœur noir)
+                float thickness = (seedB - 0.62) * 0.14 * ringRadius;
                 bhPos = vec3(
                   center.x + cos(spinAngle) * ringRadius,
-                  center.y + sin(spinAngle) * ringRadius * 0.44 + thickness,
-                  sin(spinAngle) * ringRadius * 0.7 - 0.25
+                  center.y + sin(spinAngle) * ringRadius * 0.34 + thickness,
+                  sin(spinAngle) * ringRadius * 0.78 - 0.2
                 );
               } else {
-                float haloR = 0.5 + seedA * 0.46;
+                // Anneau de photons circulaire pur (lentille gravitationnelle façon Gargantua, zéro déformation en fleur)
+                float haloR = 0.46 + seedA * 0.16;
                 bhPos = vec3(
-                  center.x + cos(spinAngle) * haloR * 0.92,
-                  center.y + sin(spinAngle) * haloR * 0.95,
-                  cos(spinAngle * 2.0) * 0.3 - 0.38
+                  center.x + cos(spinAngle) * haloR,
+                  center.y + sin(spinAngle) * haloR,
+                  -0.35
                 );
               }
 
               pos = mix(pos, bhPos, ease);
-              glow += ease * (0.24 + 0.18 * exp(-abs(ringRadius - 0.52) * 3.5));
+              glow += ease * (0.28 + 0.22 * exp(-abs(ringRadius - 0.52) * 3.5));
             }
           }
 
@@ -410,46 +412,18 @@
             glow += hoverGravity * 0.18;
           }
 
+          float lineFade = 1.0;
           if (uPull > 0.001) {
             float hDist = length(pos.xy - uClickAnchor);
             float horizon = uPull * 9.0;
             float localPull = smoothstep(horizon, max(0.0, horizon - 2.6), hDist);
-
-            if (localPull > 0.001) {
-              float ease = localPull * localPull * (3.0 - 2.0 * localPull);
-              float seedA = fract(aPhase * 1.73);
-              float seedB = fract(aPhase * 3.17);
-              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.15 + seedA * 0.5);
-
-              float ringRadius = 0.44 + pow(seedA, 1.35) * 1.15;
-              float orbitSpeed = 0.38 + 0.45 / (ringRadius + 0.4);
-              float spinAngle = aPhase + uOrbitTime * orbitSpeed;
-
-              vec3 bhPos;
-              if (seedB > 0.34) {
-                float thickness = (seedB - 0.67) * 0.24 * (ringRadius * 0.8);
-                bhPos = vec3(
-                  center.x + cos(spinAngle) * ringRadius,
-                  center.y + sin(spinAngle) * ringRadius * 0.44 + thickness,
-                  sin(spinAngle) * ringRadius * 0.7 - 0.25
-                );
-              } else {
-                float haloR = 0.5 + seedA * 0.46;
-                bhPos = vec3(
-                  center.x + cos(spinAngle) * haloR * 0.92,
-                  center.y + sin(spinAngle) * haloR * 0.95,
-                  cos(spinAngle * 2.0) * 0.3 - 0.38
-                );
-              }
-
-              pos = mix(pos, bhPos, ease);
-              glow += ease * 0.3;
-            }
+            // Les traits s'effacent doucement en entrant dans le trou noir pour laisser un disque d'accrétion pur en particules
+            lineFade = 1.0 - localPull;
           }
 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
           vAccent = clamp(aAccent * 0.25 + glow, 0.0, 1.0);
-          vAlpha = 0.18 + glow * 0.18;
+          vAlpha = (0.18 + glow * 0.15) * lineFade;
         }
       `,
       fragmentShader: `
