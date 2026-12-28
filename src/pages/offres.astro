@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MagneticButton from '../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
+
+interface OfferItem {
+  id: string;
+  category: string;
+  title: string;
+  tagline: string;
+  price: string;
+  priceNote: string;
+  delay: string;
+  forWho: string;
+  deliverables: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const offers: OfferItem[] = [
+  {
+    id: 'site-wix',
+    category: 'Site internet · Artisan & TPE',
+    title: 'Site Wix pour artisan / TPE',
+    tagline: 'Un site propre, rapide sur téléphone et simple à mettre à jour vous-même après livraison.',
+    price: 'Sur devis',
+    priceNote: 'Forfait fixe défini par écrit avant démarrage (hors abonnement d’hébergement Wix).',
+    delay: '2 à 3 semaines',
+    forWho:
+      'Artisans, commerçants, indépendants et petites entreprises (Perpignan, Rivesaltes, Pyrénées-Orientales ou à distance) qui veulent présenter clairement leur activité et recevoir des demandes de devis sans passer par une agence.',
+    deliverables: [
+      'Structure claire (accueil, prestations, réalisations, contact) adaptée à votre métier',
+      'Mise en page sobre sur Wix Studio, lisible sur mobile et ordinateur',
+      'Référencement local propre (titres, descriptions, rapidité de chargement)',
+      'Formulaire de contact simple ou accès direct par e-mail',
+      'Prise en main de 45 minutes pour modifier vos textes et photos en autonomie',
+    ],
+    ctaLabel: 'Demander un devis site Wix',
+    ctaHref: '/contact?sujet=wix',
+    secondaryLabel: 'Création de site à Perpignan & Rivesaltes',
+    secondaryHref: '/services/creation-site-internet-perpignan',
+  },
+  {
+    id: 'databridge',
+    category: 'Application Wix · Données',
+    title: 'DataBridge',
+    tagline: 'Vos données externes dans votre site Wix, sans développeur ni double saisie.',
+    price: 'Dès 7,84 €/mois en annuel, formule gratuite disponible',
+    priceNote:
+      'Tarifs Wix App Market (prix nets, TVA non applicable, art. 293 B du CGI) : Basic gratuit (jusqu’à 2 tables et 50 lignes/requête) · Pro 10,09 €/mois en mensuel ou 7,84 €/mois en annuel. Accompagnement d’installation possible sur devis.',
+    delay: 'Opérationnel en quelques minutes',
+    forWho:
+      'Petites entreprises qui gèrent déjà leurs données dans PostgreSQL, Supabase, Neon, AWS RDS, Azure ou Google Cloud SQL et veulent les afficher en direct sur leur site Wix ou Wix Studio.',
+    deliverables: [
+      'Formule Basic gratuite : jusqu’à 2 tables et 50 lignes/requête',
+      'Formule Pro (10,09 €/mois en mensuel · 7,84 €/mois en annuel) pour une utilisation complète en production',
+      'Vos données restent chez vous, aucune migration ni copie imposée',
+      'Suppression automatique des réglages en cas de désinstallation',
+    ],
+    ctaLabel: 'Installer sur Wix App Market ↗',
+    ctaHref: 'https://www.wix.com/app-market/elian-bourdil-databridge',
+    secondaryLabel: 'Voir la fiche dans Réalisations',
+    secondaryHref: '/realisations#databridge',
+  },
+  {
+    id: 'slotguard',
+    category: 'Application Wix · Réservations',
+    title: 'SlotGuard',
+    tagline: 'Zéro double réservation et tarifs automatiques sur Wix Bookings.',
+    price: 'Dès 13,41 €/mois en annuel, formule gratuite disponible',
+    priceNote:
+      'Tarifs Wix App Market (prix nets, TVA non applicable, art. 293 B du CGI) : Gratuit en mode Découverte (1 ressource ou 1 règle de prix, sans blocage, 30 évaluations/mois) · Starter 16,76 €/mois (13,41 € en annuel) · Pro 33,52 €/mois (26,82 € en annuel) · Scale 50,29 €/mois (40,23 € en annuel).',
+    delay: 'Opérationnel en quelques minutes',
+    forWho:
+      'Entreprises utilisant Wix Bookings avec des ressources partagées (salles, cabinets, appareils, véhicules) qui veulent éviter les conflits d’agenda et ajuster leurs prix selon les créneaux.',
+    deliverables: [
+      'Mode Découverte gratuit (1 ressource ou 1 règle de prix, sans blocage, 30 évaluations/mois)',
+      'Formules payantes Starter (dès 13,41 €/mois), Pro (dès 26,82 €/mois) et Scale (dès 40,23 €/mois en annuel)',
+      'Blocage automatique des conflits d’agenda sur ressources partagées (temps de préparation inclus)',
+      'Règles de tarifs dynamiques selon les créneaux (heures pleines, week-ends, heures creuses)',
+    ],
+    ctaLabel: 'Installer sur Wix App Market ↗',
+    ctaHref: 'https://www.wix.com/app-market/elian-b-slotguard',
+    secondaryLabel: 'Voir la fiche dans Réalisations',
+    secondaryHref: '/realisations#slotguard',
+  },
+  {
+    id: 'outil-metier',
+    category: 'Logiciel sur mesure · Entreprises',
+    title: 'Outil métier sur mesure',
+    tagline: 'Un logiciel rapide qui tourne sur vos machines, sans dépendre d’un service en ligne.',
+    price: 'Sur devis',
+    priceNote: 'Forfait fixé par écrit après cadrage de votre besoin. Aucun abonnement par utilisateur.',
+    delay: 'Selon périmètre (en général 3 à 6 semaines)',
+    forWho:
+      'Petites entreprises, ateliers et dirigeants qui perdent du temps dans des tableurs fragiles, des ressaisies multiples ou des logiciels lourds facturés au poste.',
+    deliverables: [
+      'Remplacement de tableurs critiques par un outil simple, rapide et fiable sur vos postes',
+      'Connexion et structuration de vos données sans abonnement cloud imposé',
+      'Vos données restent chez vous, avec sauvegardes claires et exports propres (PDF, tableur)',
+      'Livraison complète avec documentation d’utilisation',
+    ],
+    ctaLabel: 'Présenter votre outil métier',
+    ctaHref: '/contact?sujet=outil',
+    secondaryLabel: 'Développeur freelance Pyrénées-Orientales',
+    secondaryHref: '/services/developpeur-freelance-pyrenees-orientales',
+  },
+  {
+    id: 'maintenance',
+    category: 'Suivi & évolutions',
+    title: 'Maintenance',
+    tagline: 'Garder votre site Wix ou votre outil existant à jour, fiable et sans mauvaise surprise.',
+    price: 'Sur devis',
+    priceNote: 'Intervention ponctuelle ou suivi mensuel sans engagement.',
+    delay: 'Intervention sous 24 à 48h ouvrées',
+    forWho:
+      'Entreprises disposant déjà d’un site Wix ou d’un outil interne qui souhaitent un interlocuteur unique et réactif pour les ajustements, corrections ou évolutions.',
+    deliverables: [
+      'Mises à jour de contenu, ajout de pages ou d’options sur votre site Wix',
+      'Vérification des formulaires, connexions de données et performances',
+      'Corrections rapides et évolutions ciblées sur vos outils existants',
+      'Compte-rendu écrit après chaque intervention',
+    ],
+    ctaLabel: 'Demander un suivi ou une intervention',
+    ctaHref: '/contact?sujet=maintenance',
+  },
+];
+
+const offerCatalogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Offres ELIAN B. · Elian Bourdil',
+  itemListElement: offers.map((o) => ({
+    '@type': 'Offer',
+    name: o.title,
+    description: o.tagline,
+    url: `https://elianb.dev/offres#${o.id}`,
+    priceCurrency: 'EUR',
+  })),
+};
+---
+
+<Layout
+  title="Offres & tarifs · Sites Wix, DataBridge, SlotGuard & outils métier | ELIAN B."
+  description="Offres claires pour petites entreprises et artisans : site Wix Studio, DataBridge (dès 7,84 €/mois en annuel, formule gratuite), SlotGuard (dès 13,41 €/mois en annuel, formule gratuite), outil métier sur mesure et maintenance."
+  extraJsonLd={offerCatalogJsonLd}
+>
+  <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium text-ink-muted">Offres</p>
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Cinq offres claires pour les petites entreprises.
+        </h1>
+        <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+          Pour chaque offre : à qui elle s’adresse, ce qui est livré, le délai habituel et le tarif. Pas de jargon inutile, pas de frais cachés.
+        </p>
+      </div>
+
+      <nav aria-label="Accès rapide aux offres" class="mt-10 flex flex-wrap gap-3 border-t border-line pt-6">
+        {
+          offers.map((o) => (
+            <a
+              href={`#${o.id}`}
+              class="rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-cta hover:text-cta-text"
+            >
+              {o.title} · <span class="tabular-nums text-ink-secondary">{o.price}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <section class="border-t border-line pb-24 lg:pb-32">
+    <div class="mx-auto max-w-[90rem] divide-y divide-line px-6 sm:px-10 lg:px-16">
+      {
+        offers.map((offer) => (
+          <article id={offer.id} class="scroll-mt-24 py-16 lg:py-24">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+              <div class="lg:col-span-5">
+                <p class="text-xs font-medium text-ink-muted">{offer.category}</p>
+                <h2 class="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+                  {offer.title}
+                </h2>
+                <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+                  {offer.tagline}
+                </p>
+
+                <dl class="mt-8 grid grid-cols-2 gap-6 border-t border-b border-line py-6">
+                  <div>
+                    <dt class="text-xs font-medium text-ink-muted">Prix</dt>
+                    <dd class="mt-1 font-display text-2xl font-bold tabular-nums text-ink">
+                      {offer.price}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-medium text-ink-muted">Délai</dt>
+                    <dd class="mt-1 font-display text-lg font-bold text-ink">
+                      {offer.delay}
+                    </dd>
+                  </div>
+                </dl>
+                <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+                  {offer.priceNote}
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-6">
+                  <MagneticButton href={offer.ctaHref}>
+                    <span>{offer.ctaLabel}</span>
+                  </MagneticButton>
+                  {offer.secondaryHref && offer.secondaryLabel && (
+                    <a
+                      href={offer.secondaryHref}
+                      class="kinetic-link text-sm font-medium text-ink-secondary"
+                    >
+                      <span>{offer.secondaryLabel}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 lg:col-start-7">
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                    Pour qui
+                  </h3>
+                  <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+                    {offer.forWho}
+                  </p>
+                </div>
+
+                <div class="mt-10 border-t border-line pt-8">
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                    Ce qui est livré
+                  </h3>
+                  <ul class="mt-4 space-y-3.5 text-base leading-relaxed text-ink">
+                    {offer.deliverables.map((item) => (
+                      <li class="flex items-start gap-3">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cta" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 lg:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Vous voulez un chiffrage précis ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[50ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+        Décrivez votre besoin en quelques lignes. Je vous réponds par écrit sous 24h ouvrées avec une proposition claire. Tous les prix indiqués sont nets (TVA non applicable, art. 293 B du CGI).
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-6">
+        <MagneticButton href="/contact">
+          <span>Écrire un message</span>
+        </MagneticButton>
+        <a href="/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Voir les produits en production</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="/cgv" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Consulter les CGV</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

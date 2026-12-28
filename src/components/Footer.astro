@@ -22,49 +22,63 @@ const isEn = lang === 'en';
         <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-ink-secondary">
           {
             isEn
-              ? 'Elian Bourdil, independent systems-oriented software engineer. Native tools (C#, C/C++), deterministic local-first engines, applied cryptography and minimal high-performance web.'
-              : 'Elian Bourdil, ingénieur logiciel indépendant orienté systèmes. Logiciels natifs (C#, C/C++), moteurs déterministes local-first, cryptographie appliquée et web sobre haute performance.'
+              ? 'Elian Bourdil, independent IT & web specialist. Wix Studio websites for small businesses, DataBridge and SlotGuard Wix apps, custom business tools and maintenance.'
+              : 'Elian Bourdil, indépendant informatique à Perpignan et Rivesaltes. Sites Wix Studio pour TPE et artisans, applications DataBridge et SlotGuard, logiciels métier sur mesure et maintenance.'
           }
         </p>
         <p class="mt-6 text-xs text-ink-muted">
           {
             isEn
-              ? 'Based in Perpignan (France) · Remote across Europe'
-              : 'Basé à Perpignan · Missions à distance en Europe'
+              ? 'Perpignan & Rivesaltes (Pyrénées-Orientales) · Remote across Europe'
+              : 'Perpignan & Rivesaltes (Pyrénées-Orientales) · Missions à distance en Europe'
           }
         </p>
       </div>
 
-      <!-- Colonne Services -->
+      <!-- Colonne Offres & Services locaux -->
       <div class="md:col-span-4">
         <p class="text-xs font-medium tracking-[0.04em] text-ink-muted">
-          Services
+          {isEn ? 'Offers & Services' : 'Offres & Services'}
         </p>
         <ul class="mt-5 space-y-3 text-sm">
           <li>
             <a
-              href={localizePath('/services/developpement-csharp-dotnet', lang)}
+              href={localizePath('/offres', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              {isEn ? 'Native software & custom tools' : 'Logiciels natifs & outils métier sur-mesure'}
+              {isEn ? 'Packaged offers & pricing' : 'Offres packagées & tarifs'}
             </a>
           </li>
           <li>
             <a
-              href={localizePath('/services/moteurs-deterministes-local-first', lang)}
+              href={localizePath('/realisations', lang)}
               class="text-ink-secondary transition-colors hover:text-cta-text"
             >
-              {isEn ? 'Deterministic engines & local privacy' : 'Moteurs déterministes & confidentialité locale'}
+              {isEn ? 'Products · DataBridge & SlotGuard' : 'Réalisations · DataBridge & SlotGuard'}
             </a>
           </li>
-          <li>
-            <a
-              href={localizePath('/services/creation-maintenance-site-web', lang)}
-              class="text-ink-secondary transition-colors hover:text-cta-text"
-            >
-              {isEn ? 'Minimal, high-performance web' : 'Web sobre & haute performance'}
-            </a>
-          </li>
+          {
+            !isEn && (
+              <>
+                <li>
+                  <a
+                    href="/services/creation-site-internet-perpignan"
+                    class="text-ink-secondary transition-colors hover:text-cta-text"
+                  >
+                    Création de site internet Perpignan &amp; Rivesaltes
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/developpeur-freelance-pyrenees-orientales"
+                    class="text-ink-secondary transition-colors hover:text-cta-text"
+                  >
+                    Informaticien &amp; développeur freelance Pyrénées-Orientales
+                  </a>
+                </li>
+              </>
+            )
+          }
         </ul>
       </div>
 
@@ -77,11 +91,6 @@ const isEn = lang === 'en';
           <li>
             <a href={localizePath('/', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
               {isEn ? 'Home' : 'Accueil'}
-            </a>
-          </li>
-          <li>
-            <a href={localizePath('/realisations', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
-              {isEn ? 'Technical work' : 'Travaux techniques'}
             </a>
           </li>
           <li>
@@ -138,6 +147,16 @@ const isEn = lang === 'en';
         <a href={localizePath('/mentions-legales', lang)} class="text-ink-secondary transition-colors hover:text-cta-text">
           {isEn ? 'Legal Notice & Privacy' : 'Mentions légales & Confidentialité'}
         </a>
+        {
+          !isEn && (
+            <>
+              <span>·</span>
+              <a href="/cgv" class="text-ink-secondary transition-colors hover:text-cta-text">
+                CGV
+              </a>
+            </>
+          )
+        }
       </div>
       <span>
         {isEn ? 'Zero ad trackers · 100% owned code' : 'Zéro cookie publicitaire · Code 100 % propriétaire'}

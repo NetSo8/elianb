@@ -1,0 +1,238 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+
+interface OfferItem {
+  id: string;
+  category: string;
+  title: string;
+  tagline: string;
+  price: string;
+  priceNote: string;
+  delay: string;
+  forWho: string;
+  deliverables: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const offers: OfferItem[] = [
+  {
+    id: 'site-wix',
+    category: 'Website · Small businesses',
+    title: 'Wix website for small businesses',
+    tagline: 'A clean, fast, mobile-ready site you can easily update yourself after delivery.',
+    price: 'On quote',
+    priceNote: 'Fixed quote agreed in writing before starting (excluding Wix hosting plan).',
+    delay: '2 to 3 weeks',
+    forWho:
+      'Small businesses, tradespeople and independent professionals who want a clear website to present their services and receive inquiries without agency overhead.',
+    deliverables: [
+      'Clear page structure tailored to your activity',
+      'Clean layout on Wix Studio, readable on mobile and desktop',
+      'Clean SEO basics (unique titles, descriptions, fast loading)',
+      'Simple contact flow with zero friction',
+      '45-minute handover so you can edit text and photos independently',
+    ],
+    ctaLabel: 'Request a Wix website quote',
+    ctaHref: '/en/contact',
+  },
+  {
+    id: 'databridge',
+    category: 'Wix App · Data',
+    title: 'DataBridge',
+    tagline: 'Your external data inside your Wix site, with no developer and no duplicate entry.',
+    price: 'From €7.84/mo billed annually, free plan available',
+    priceNote:
+      'Wix App Market pricing (net prices, VAT not applicable): Free Basic plan (up to 2 tables and 50 rows/query) · Pro €10.09/mo billed monthly or €7.84/mo billed annually.',
+    delay: 'Live in minutes',
+    forWho:
+      'Small businesses that already store their data in PostgreSQL, Supabase, Neon, AWS RDS, Azure or Google Cloud SQL and want to display it live on Wix or Wix Studio.',
+    deliverables: [
+      'Free Basic plan: up to 2 tables and 50 rows/query',
+      'Pro plan (€10.09/mo monthly · €7.84/mo annually) for full production use',
+      'Your data stays where it is — no migration or forced copy',
+      'Automatic configuration cleanup upon uninstall',
+    ],
+    ctaLabel: 'Install on Wix App Market ↗',
+    ctaHref: 'https://www.wix.com/app-market/elian-bourdil-databridge',
+    secondaryLabel: 'View product details',
+    secondaryHref: '/en/realisations#databridge',
+  },
+  {
+    id: 'slotguard',
+    category: 'Wix App · Bookings',
+    title: 'SlotGuard',
+    tagline: 'Zero double-bookings and automatic pricing on Wix Bookings.',
+    price: 'From €13.41/mo billed annually, free plan available',
+    priceNote:
+      'Wix App Market pricing (net prices, VAT not applicable): Free Discovery mode (1 resource or 1 pricing rule, no blocking, 30 evaluations/month) · Starter €16.76/mo (€13.41 annually) · Pro €33.52/mo (€26.82 annually) · Scale €50.29/mo (€40.23 annually).',
+    delay: 'Live in minutes',
+    forWho:
+      'Businesses using Wix Bookings with shared resources (rooms, studios, equipment, vehicles) that want to prevent scheduling conflicts and automate time-slot pricing.',
+    deliverables: [
+      'Free Discovery mode (1 resource or 1 pricing rule, no blocking, 30 evaluations/month)',
+      'Paid tiers: Starter (from €13.41/mo), Pro (from €26.82/mo), Scale (from €40.23/mo annually)',
+      'Automatic conflict blocking on shared resources (prep buffers included)',
+      'Dynamic pricing rules by time slot (peak hours, weekends, off-peak)',
+    ],
+    ctaLabel: 'Install on Wix App Market ↗',
+    ctaHref: 'https://www.wix.com/app-market/elian-b-slotguard',
+    secondaryLabel: 'View product details',
+    secondaryHref: '/en/realisations#slotguard',
+  },
+  {
+    id: 'outil-metier',
+    category: 'Custom software · Businesses',
+    title: 'Custom business tool',
+    tagline: 'Fast software that runs on your own machines, without relying on an online service.',
+    price: 'On quote',
+    priceNote: 'Fixed quote agreed in writing after scoping. Zero per-seat subscription.',
+    delay: 'Depends on scope (typically 3 to 6 weeks)',
+    forWho:
+      'Small businesses and teams losing time to fragile spreadsheets, repeated data entry or heavy per-seat software.',
+    deliverables: [
+      'Replace critical spreadsheets with a fast, reliable tool running on your machines',
+      'Connect and structure your data with no mandatory cloud subscription',
+      'Your data stays with you, with clear backups and clean exports',
+      'Full delivery with usage documentation',
+    ],
+    ctaLabel: 'Describe your business tool',
+    ctaHref: '/en/contact',
+  },
+  {
+    id: 'maintenance',
+    category: 'Support & updates',
+    title: 'Maintenance',
+    tagline: 'Keep your Wix website or existing tool reliable and up to date.',
+    price: 'On quote',
+    priceNote: 'One-off intervention or monthly follow-up with no lock-in.',
+    delay: '24 to 48 business hours',
+    forWho:
+      'Businesses that already have a Wix site or internal tool and want a single, responsive contact for updates, fixes or targeted improvements.',
+    deliverables: [
+      'Content updates, new pages or options on your Wix site',
+      'Verification of forms, data connections and performance',
+      'Fast fixes and targeted improvements on existing tools',
+      'Clear written summary after every intervention',
+    ],
+    ctaLabel: 'Request maintenance',
+    ctaHref: '/en/contact',
+  },
+];
+---
+
+<Layout
+  title="Offers & Pricing · Wix Websites, DataBridge, SlotGuard & Custom Tools | ELIAN B."
+  description="Clear offers for small businesses: Wix Studio websites, DataBridge (from €7.84/mo annually, free plan), SlotGuard (from €13.41/mo annually, free plan), custom business tools and maintenance."
+>
+  <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium text-ink-muted">Offers</p>
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Five clear offers for small businesses.
+        </h1>
+        <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+          For each offer: who it is for, what is delivered, typical timeline and exact pricing. No jargon, no hidden fees.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line pb-24 lg:pb-32">
+    <div class="mx-auto max-w-[90rem] divide-y divide-line px-6 sm:px-10 lg:px-16">
+      {
+        offers.map((offer) => (
+          <article id={offer.id} class="scroll-mt-24 py-16 lg:py-24">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+              <div class="lg:col-span-5">
+                <p class="text-xs font-medium text-ink-muted">{offer.category}</p>
+                <h2 class="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+                  {offer.title}
+                </h2>
+                <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+                  {offer.tagline}
+                </p>
+
+                <dl class="mt-8 grid grid-cols-2 gap-6 border-t border-b border-line py-6">
+                  <div>
+                    <dt class="text-xs font-medium text-ink-muted">Price</dt>
+                    <dd class="mt-1 font-display text-lg font-bold tabular-nums text-ink">
+                      {offer.price}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs font-medium text-ink-muted">Timeline</dt>
+                    <dd class="mt-1 font-display text-lg font-bold text-ink">
+                      {offer.delay}
+                    </dd>
+                  </div>
+                </dl>
+                <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+                  {offer.priceNote}
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-6">
+                  <MagneticButton href={offer.ctaHref}>
+                    <span>{offer.ctaLabel}</span>
+                  </MagneticButton>
+                  {offer.secondaryHref && offer.secondaryLabel && (
+                    <a href={offer.secondaryHref} class="kinetic-link text-sm font-medium text-ink-secondary">
+                      <span>{offer.secondaryLabel}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 lg:col-start-7">
+                <div>
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                    Who it is for
+                  </h3>
+                  <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+                    {offer.forWho}
+                  </p>
+                </div>
+
+                <div class="mt-10 border-t border-line pt-8">
+                  <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+                    What is delivered
+                  </h3>
+                  <ul class="mt-4 space-y-3.5 text-base leading-relaxed text-ink">
+                    {offer.deliverables.map((item) => (
+                      <li class="flex items-start gap-3">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cta" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 lg:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Need a clear quote?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[50ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+        Describe your needs in a few lines. Written reply within 24 business hours.
+      </p>
+      <div class="mt-9">
+        <MagneticButton href="/en/contact">
+          <span>Write a message</span>
+        </MagneticButton>
+      </div>
+    </div>
+  </section>
+</Layout>

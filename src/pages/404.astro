@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MagneticButton from '../components/MagneticButton.astro';
+---
+
+<Layout
+  title="Page introuvable (404) | ELIAN B."
+  description="La page demandée n'existe pas ou a été déplacée sur elianb.dev."
+  noindex={true}
+>
+  <section class="flex min-h-[calc(80svh-4rem)] items-center py-24 sm:py-32">
+    <div class="mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-2xl">
+        <p class="text-sm font-medium tabular-nums text-ink-muted">Erreur 404</p>
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.25rem)] font-black leading-[1.06] tracking-[-0.035em] text-ink">
+          Cette page n’existe pas ou a été déplacée.
+        </h1>
+        <p class="mt-6 text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Vous pouvez revenir à l’accueil ou consulter directement les offres, les réalisations ou la page contact.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-7">
+          <MagneticButton href="/">
+            <span>Retour à l’accueil</span>
+          </MagneticButton>
+          <a href="/offres" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Voir les offres</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/realisations" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Voir les réalisations</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

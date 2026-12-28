@@ -4,15 +4,17 @@ import MagneticButton from '../components/MagneticButton.astro';
 import ContactGlobe3D from '../components/ContactGlobe3D.astro';
 
 const topics = [
-  { id: 'natif', label: 'Logiciel natif & outil métier' },
-  { id: 'moteurs', label: 'Moteur déterministe & local-first' },
-  { id: 'web', label: 'Web sobre & haute performance' },
+  { id: 'wix', label: 'Site Wix pour artisan / TPE' },
+  { id: 'databridge', label: 'DataBridge (base de données → Wix)' },
+  { id: 'slotguard', label: 'SlotGuard (Wix Bookings)' },
+  { id: 'outil', label: 'Outil métier sur mesure' },
+  { id: 'maintenance', label: 'Maintenance' },
 ];
 ---
 
 <Layout
   title="Contact · Échange direct par écrit | ELIAN B."
-  description="Contactez Elian Bourdil par email (contact@elianb.dev) pour un logiciel natif (C#, C/C++), un moteur déterministe local-first ou un projet web sobre. Basé à Perpignan, missions à distance en Europe."
+  description="Contactez Elian Bourdil par email (contact@elianb.dev) pour un site Wix, DataBridge, SlotGuard, un outil métier sur mesure ou une maintenance. Basé à Perpignan et Rivesaltes, réponse sous 24h ouvrées."
 >
   <section class="relative min-h-[calc(100svh-4rem)] overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
     <ContactGlobe3D />
@@ -41,7 +43,9 @@ const topics = [
               topics.map((t, idx) => (
                 <button
                   type="button"
+                  data-topic-id={t.id}
                   data-topic={t.label}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
                     'topic-btn cursor-pointer border-b-2 pb-1.5 text-sm font-bold transition-colors duration-200',
                     idx === 0
@@ -62,10 +66,14 @@ const topics = [
           <div class="mt-10">
             <MagneticButton
               id="contact-booking-link"
-              href="mailto:contact@elianb.dev?subject=Contact%20%3A%20Logiciel%20natif%20%26%20outil%20m%C3%A9tier"
+              href="mailto:contact@elianb.dev?subject=Contact%20%3A%20Site%20Wix%20pour%20artisan%20%2F%20TPE"
             >
               <span>Écrire un message</span>
             </MagneticButton>
+            <p class="mt-4 max-w-[48ch] text-xs leading-relaxed text-ink-muted">
+              Vos coordonnées servent uniquement à répondre à votre demande et sont conservées 3 ans maximum après notre dernier échange.{' '}
+              <a href="/mentions-legales" class="underline hover:text-cta-text">Politique de confidentialité</a>.
+            </p>
           </div>
         </div>
 
@@ -115,20 +123,30 @@ const topics = [
   const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.topic-btn'));
   const bookingLink = document.getElementById('contact-booking-link') as HTMLAnchorElement | null;
 
-  topicBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      topicBtns.forEach((b) => {
-        b.classList.remove('border-cta', 'text-ink');
-        b.classList.add('border-transparent', 'text-ink-muted');
-      });
-      btn.classList.remove('border-transparent', 'text-ink-muted');
-      btn.classList.add('border-cta', 'text-ink');
-      const topic = btn.dataset.topic || 'Projet logiciel';
-      if (bookingLink) {
-        bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Contact : ${topic}`)}`;
-      }
+  const selectTopicBtn = (btn: HTMLButtonElement) => {
+    topicBtns.forEach((b) => {
+      b.classList.remove('border-cta', 'text-ink');
+      b.classList.add('border-transparent', 'text-ink-muted');
+      b.setAttribute('aria-pressed', 'false');
     });
+    btn.classList.remove('border-transparent', 'text-ink-muted');
+    btn.classList.add('border-cta', 'text-ink');
+    btn.setAttribute('aria-pressed', 'true');
+    const topic = btn.dataset.topic || 'Projet logiciel';
+    if (bookingLink) {
+      bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Contact : ${topic}`)}`;
+    }
+  };
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectTopicBtn(btn));
   });
+
+  const requestedTopic = new URLSearchParams(window.location.search).get('sujet');
+  if (requestedTopic) {
+    const match = topicBtns.find((b) => b.dataset.topicId === requestedTopic);
+    if (match) selectTopicBtn(match);
+  }
 
   const copyBtn = document.getElementById('contact-copy-email');
   const copyHint = document.getElementById('contact-copy-hint');

@@ -4,15 +4,17 @@ import MagneticButton from '../../components/MagneticButton.astro';
 import ContactGlobe3D from '../../components/ContactGlobe3D.astro';
 
 const topics = [
-  { id: 'natif', label: 'Native software & custom tool' },
-  { id: 'moteurs', label: 'Deterministic engine & local-first' },
-  { id: 'web', label: 'Minimal, high-performance web' },
+  { id: 'wix', label: 'Wix website for small businesses' },
+  { id: 'databridge', label: 'DataBridge (database → Wix)' },
+  { id: 'slotguard', label: 'SlotGuard (Wix Bookings)' },
+  { id: 'outil', label: 'Custom business tool' },
+  { id: 'maintenance', label: 'Maintenance' },
 ];
 ---
 
 <Layout
   title="Contact · Direct written exchange | ELIAN B."
-  description="Contact Elian Bourdil by email (contact@elianb.dev) for native software (C#, C/C++), deterministic local-first engines or minimal high-performance web. Based in Perpignan (France), remote across Europe."
+  description="Contact Elian Bourdil by email (contact@elianb.dev) for a Wix website, DataBridge, SlotGuard, a custom business tool or maintenance. Based in Perpignan & Rivesaltes, reply within 24 business hours."
 >
   <section class="relative min-h-[calc(100svh-4rem)] overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
     <ContactGlobe3D />
@@ -39,7 +41,9 @@ const topics = [
               topics.map((t, idx) => (
                 <button
                   type="button"
+                  data-topic-id={t.id}
                   data-topic={t.label}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
                   class:list={[
                     'topic-btn cursor-pointer border-b-2 pb-1.5 text-sm font-bold transition-colors duration-200',
                     idx === 0
@@ -60,10 +64,14 @@ const topics = [
           <div class="mt-10">
             <MagneticButton
               id="contact-booking-link"
-              href="mailto:contact@elianb.dev?subject=Contact%3A%20Native%20software%20%26%20custom%20tool"
+              href="mailto:contact@elianb.dev?subject=Contact%3A%20Wix%20website%20for%20small%20businesses"
             >
               <span>Write a message</span>
             </MagneticButton>
+            <p class="mt-4 max-w-[48ch] text-xs leading-relaxed text-ink-muted">
+              Your details are used solely to reply to your inquiry and retained for at most 3 years after our last exchange.{' '}
+              <a href="/en/mentions-legales" class="underline hover:text-cta-text">Privacy policy</a>.
+            </p>
           </div>
         </div>
 
@@ -117,10 +125,12 @@ const topics = [
       topicBtns.forEach((b) => {
         b.classList.remove('border-cta', 'text-ink');
         b.classList.add('border-transparent', 'text-ink-muted');
+        b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.remove('border-transparent', 'text-ink-muted');
       btn.classList.add('border-cta', 'text-ink');
-      const topic = btn.dataset.topic || 'Software project';
+      btn.setAttribute('aria-pressed', 'true');
+      const topic = btn.dataset.topic || 'Project inquiry';
       if (bookingLink) {
         bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Contact: ${topic}`)}`;
       }

@@ -57,8 +57,8 @@ const personSchema = {
 ---
 
 <Layout
-  title="À propos · Elian Bourdil, ingénieur logiciel systèmes & local-first"
-  description="Elian Bourdil, ingénieur logiciel indépendant orienté systèmes : logiciels natifs (C#, C/C++), moteurs déterministes local-first et performance matérielle. Basé à Perpignan, missions à distance en Europe."
+  title="À propos · Elian Bourdil, indépendant informatique à Perpignan"
+  description="Elian Bourdil, indépendant informatique basé à Perpignan et Rivesaltes : sites Wix Studio, applications Wix (DataBridge, SlotGuard) et outils métier sur mesure pour petites entreprises."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -78,25 +78,18 @@ const personSchema = {
           </p>
         </div>
 
-        <!-- Portrait pro (public/images/elian-bourdil.webp avec fallback discret) -->
+        <!-- Visuel éditorial (remplace l'ancien portrait manquant) -->
         <div class="lg:col-span-5 lg:col-start-8 lg:mt-10">
-          <div class="curtain-reveal relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-surface p-8 text-center">
+          <div class="curtain-reveal relative aspect-[4/5] w-full overflow-hidden bg-surface">
             <img
-              src="/images/elian-bourdil.webp"
-              alt="Elian Bourdil, ingénieur logiciel indépendant orienté systèmes et local-first"
-              width="800"
-              height="1000"
+              src="/images/studio-native.jpg"
+              alt="Macro brutaliste d'ailettes en aluminium brossé et blocs de silicium"
+              width="1376"
+              height="768"
               loading="eager"
               decoding="async"
-              onerror="this.classList.add('hidden')"
-              class="absolute inset-0 z-10 h-full w-full object-cover"
+              class="h-full w-full object-cover"
             />
-            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" class="h-20 w-20 text-line">
-              <circle cx="60" cy="44" r="20" stroke="currentColor" stroke-width="1.5" />
-              <path d="M24 102C24 82 40 70 60 70C80 70 96 82 96 102" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <p class="mt-5 font-display text-lg font-bold text-ink">Elian Bourdil</p>
-            <p class="mt-1 text-xs text-ink-muted">Perpignan · France · Europe</p>
           </div>
         </div>
       </div>

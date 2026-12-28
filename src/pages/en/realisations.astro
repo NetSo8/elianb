@@ -6,126 +6,165 @@ import WixEmblem3D from '../../components/WixEmblem3D.astro';
 ---
 
 <Layout
-  title="Projects & Wix Apps | ELIAN B."
-  description="Live Wix production apps (DataBridge and SlotGuard) built by Elian Bourdil to connect external data and protect bookings."
+  title="Products · DataBridge & SlotGuard for Wix | ELIAN B."
+  description="Live Wix apps built by Elian Bourdil: DataBridge (from €7.84/mo annually, free plan available) and SlotGuard (from €13.41/mo annually, free plan available) on the Wix App Market."
 >
-  <section class="relative overflow-x-clip pt-24 pb-24 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-36">
+  <section class="relative overflow-x-clip pt-24 pb-20 sm:pt-32 sm:pb-24 lg:pt-36">
     <WixEmblem3D />
     <div class="relative z-10 mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-3xl">
         <p class="text-sm font-medium text-ink-muted">Live Wix applications</p>
-        <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          Practical tools, already live in production.
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.6rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
+          Two Wix applications already live in production.
         </h1>
-        <p class="mt-8 max-w-[54ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Ready-to-use applications for businesses on Wix and Wix Studio. Every product solves a concrete problem: saving time, eliminating costly errors, and keeping full ownership of your operations.
+        <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+          Each product solves a concrete problem for small businesses on Wix and Wix Studio: connecting an existing database without duplicate entry, and preventing double-bookings while automating time-slot pricing.
         </p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-6">
-          <MagneticButton href="/en/contact">
-            <span>Discuss your project</span>
-          </MagneticButton>
-        </div>
-      </div>
-
-      <!-- Live Wix products -->
-      <div class="mt-16 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2">
-        <article class="group flex flex-col justify-between bg-canvas p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
-          <div>
-            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
-              <span>WIX APP · DATA</span>
-              <span class="font-semibold text-ink">LIVE PRODUCT</span>
-            </div>
-            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              <a href="/en/realisations/databridge" class="transition-colors hover:text-cta-text">
-                DataBridge: live external data inside Wix
-              </a>
-            </h2>
-            <p class="mt-3 text-base leading-relaxed text-ink-secondary">
-              Connect your existing database (PostgreSQL, Supabase, Neon, or AWS) directly to your Wix site without migrating anything. Your pages stay up to date in real time, with no manual exports, no duplicate data, and full control over your business records.
-            </p>
-            <div class="mt-6 flex flex-wrap items-center gap-6 text-base font-medium">
-              <a href="/en/realisations/databridge" class="kinetic-link font-semibold text-ink">
-                <span>Explore the product</span>
-                <span class="kinetic-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="https://www.wix.com/app-market/elian-bourdil-databridge" target="_blank" rel="noopener noreferrer" class="text-ink-muted transition-colors hover:text-ink">
-                Wix App Market ↗
-              </a>
-            </div>
-          </div>
-          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
-            <div>
-              <dt class="text-ink-muted">Outcome</dt>
-              <dd class="mt-1 text-ink">Zero migration</dd>
-            </div>
-            <div>
-              <dt class="text-ink-muted">Built for</dt>
-              <dd class="mt-1 text-ink">Wix &amp; Wix Studio</dd>
-            </div>
-            <div>
-              <dt class="text-ink-muted">Setup</dt>
-              <dd class="mt-1 text-ink">Minutes</dd>
-            </div>
-          </dl>
-        </article>
-
-        <article class="group flex flex-col justify-between bg-canvas p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
-          <div>
-            <div class="flex items-center justify-between gap-4 font-mono text-xs text-ink-muted">
-              <span>WIX APP · BOOKINGS</span>
-              <span class="font-semibold text-ink">LIVE PRODUCT</span>
-            </div>
-            <h2 class="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-ink">
-              <a href="/en/realisations/slotguard" class="transition-colors hover:text-cta-text">
-                SlotGuard: zero double-bookings and smart pricing
-              </a>
-            </h2>
-            <p class="mt-3 text-base leading-relaxed text-ink-secondary">
-              Automatically prevent scheduling conflicts in Wix Bookings whenever a room, piece of equipment, or specialist is shared across services, with prep buffers included. Dynamically adjust rates by time slot (peak hours, weekends) to grow revenue without manual work.
-            </p>
-            <div class="mt-6 flex flex-wrap items-center gap-6 text-base font-medium">
-              <a href="/en/realisations/slotguard" class="kinetic-link font-semibold text-ink">
-                <span>Explore the product</span>
-                <span class="kinetic-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="https://www.wix.com/app-market/elian-b-slotguard" target="_blank" rel="noopener noreferrer" class="text-ink-muted transition-colors hover:text-ink">
-                Wix App Market ↗
-              </a>
-            </div>
-          </div>
-          <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-5 font-mono text-xs">
-            <div>
-              <dt class="text-ink-muted">Outcome</dt>
-              <dd class="mt-1 text-ink">Zero conflicts</dd>
-            </div>
-            <div>
-              <dt class="text-ink-muted">Built for</dt>
-              <dd class="mt-1 text-ink">Wix Bookings</dd>
-            </div>
-            <div>
-              <dt class="text-ink-muted">Safety</dt>
-              <dd class="mt-1 text-ink">Audit mode</dd>
-            </div>
-          </dl>
-        </article>
       </div>
     </div>
   </section>
 
-  <section class="relative overflow-hidden border-t border-line bg-surface py-28 sm:py-36">
+  <section class="border-t border-line pb-24 lg:pb-32">
+    <div class="mx-auto max-w-[90rem] divide-y divide-line px-6 sm:px-10 lg:px-16">
+      <!-- DATABRIDGE -->
+      <article id="databridge" class="scroll-mt-24 py-16 lg:py-24">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-medium text-ink-muted">Wix App · Data</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              DataBridge
+            </h2>
+            <p class="mt-4 text-lg leading-relaxed text-ink">
+              Connects your existing external database directly to your Wix or Wix Studio site, live, with zero migration and no duplicate entry.
+            </p>
+
+            <dl class="mt-8 grid grid-cols-1 gap-6 border-t border-b border-line py-6 sm:grid-cols-2">
+              <div>
+                <dt class="text-xs font-medium text-ink-muted">Pricing (net, VAT not applicable)</dt>
+                <dd class="mt-1 font-display text-lg font-bold tabular-nums text-ink">
+                  From €7.84/mo billed annually, free plan available
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-medium text-ink-muted">Audience</dt>
+                <dd class="mt-1 text-sm font-medium text-ink">Small businesses on Wix / Wix Studio</dd>
+              </div>
+            </dl>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink-secondary">
+              <li>• <strong class="text-ink">Free Basic:</strong> up to 2 tables and 50 rows/query</li>
+              <li>• <strong class="text-ink">Pro:</strong> €10.09/mo billed monthly · €7.84/mo billed annually</li>
+            </ul>
+
+            <div class="mt-8 flex flex-wrap items-center gap-6">
+              <MagneticButton href="https://www.wix.com/app-market/elian-bourdil-databridge">
+                <span>Install on Wix App Market ↗</span>
+              </MagneticButton>
+              <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+                <span>Ask a question</span>
+                <span class="kinetic-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Product sheet
+            </h3>
+            <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+              Works with PostgreSQL, Supabase, Neon, AWS RDS, Azure and Google Cloud SQL. Your data stays hosted with you: DataBridge links it to your Wix pages in minutes, with no code.
+            </p>
+            <ol class="mt-8 space-y-4 border-t border-line pt-6 text-sm leading-relaxed text-ink-secondary">
+              <li><strong class="text-ink">1. Connect:</strong> paste your secure database connection string in the DataBridge dashboard on Wix.</li>
+              <li><strong class="text-ink">2. Verify:</strong> test the link in one click and choose which tables to expose.</li>
+              <li><strong class="text-ink">3. Go live:</strong> your Wix pages automatically reflect up-to-date prices, stock or listings.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLOTGUARD -->
+      <article id="slotguard" class="scroll-mt-24 py-16 lg:py-24">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-medium text-ink-muted">Wix App · Bookings</p>
+            <h2 class="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              SlotGuard
+            </h2>
+            <p class="mt-4 text-lg leading-relaxed text-ink">
+              Zero double-bookings and automatic time-slot pricing on Wix Bookings for shared resources.
+            </p>
+
+            <dl class="mt-8 grid grid-cols-1 gap-6 border-t border-b border-line py-6 sm:grid-cols-2">
+              <div>
+                <dt class="text-xs font-medium text-ink-muted">Pricing (net, VAT not applicable)</dt>
+                <dd class="mt-1 font-display text-lg font-bold tabular-nums text-ink">
+                  From €13.41/mo billed annually, free plan available
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-medium text-ink-muted">Audience</dt>
+                <dd class="mt-1 text-sm font-medium text-ink">Wix Bookings businesses</dd>
+              </div>
+            </dl>
+            <ul class="mt-4 space-y-1.5 text-xs text-ink-secondary">
+              <li>• <strong class="text-ink">Free Discovery mode:</strong> 1 resource or 1 pricing rule, no blocking, 30 evaluations/month</li>
+              <li>• <strong class="text-ink">Starter:</strong> €16.76/mo (€13.41 annually)</li>
+              <li>• <strong class="text-ink">Pro:</strong> €33.52/mo (€26.82 annually)</li>
+              <li>• <strong class="text-ink">Scale:</strong> €50.29/mo (€40.23 annually)</li>
+            </ul>
+
+            <div class="mt-8 flex flex-wrap items-center gap-6">
+              <MagneticButton href="https://www.wix.com/app-market/elian-b-slotguard">
+                <span>Install on Wix App Market ↗</span>
+              </MagneticButton>
+              <a href="/en/contact" class="kinetic-link text-sm font-medium text-ink-secondary">
+                <span>Ask a question</span>
+                <span class="kinetic-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              Product sheet
+            </h3>
+            <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+              Whenever a room, studio or piece of equipment is shared across services, SlotGuard automatically blocks conflicting slots (prep buffers included) and applies your dynamic pricing rules by time slot.
+            </p>
+            <ol class="mt-8 space-y-4 border-t border-line pt-6 text-sm leading-relaxed text-ink-secondary">
+              <li><strong class="text-ink">1. Resources:</strong> define shared rooms or equipment and their prep buffers.</li>
+              <li><strong class="text-ink">2. Pricing:</strong> set peak-hour markups or off-peak discounts.</li>
+              <li><strong class="text-ink">3. Control:</strong> verify rules in observation mode before enabling live blocking.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <section class="py-12">
+        <p class="max-w-[62ch] text-sm leading-relaxed text-ink-muted">
+          DataBridge and SlotGuard were recently published on the Wix App Market (developer: Elian b) and do not have public reviews yet. Both apps include a free plan to test directly on your site.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 lg:py-32">
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
-      <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Need a custom business app or tailored tool?
+      <h2 class="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Need a Wix site or a custom business tool?
       </h2>
-      <p class="mx-auto mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-secondary">
-        Share your goal in a few lines. I'll reply directly with a clear, practical approach and zero unnecessary jargon.
+      <p class="mx-auto mt-5 max-w-[50ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+        View the offers or write to me directly. Written reply within 24 business hours.
       </p>
-      <div class="mt-10">
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-6">
         <MagneticButton href="/en/contact">
           <span>Write a message</span>
         </MagneticButton>
+        <a href="/en/offres" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>View offers</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>

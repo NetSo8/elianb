@@ -1,0 +1,183 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+import FaqSection, { type FaqItem } from '../../components/FaqSection.astro';
+import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Quels types de besoins informatiques traitez-vous pour les entreprises du 66 ?',
+    answer:
+      "Je conçois des outils métier sur mesure (remplacement de tableurs Excel devenus fragiles, gestion interne, connexion de données), des sites Wix Studio avec ou sans DataBridge et SlotGuard, et j'assure la maintenance de vos outils existants. Je ne fais pas de dépannage matériel grand public.",
+  },
+  {
+    question: 'Comment sont établis vos tarifs ?',
+    answer:
+      "Les créations de sites, les outils métier sur mesure et la maintenance sont proposés sur devis, avec un prix fixe et un délai annoncés par écrit avant de démarrer. Les applications Wix DataBridge (dès 7,84 €/mois en annuel, formule gratuite disponible) et SlotGuard (dès 13,41 €/mois en annuel, formule gratuite disponible) ont leurs tarifs publics directement sur le Wix App Market.",
+  },
+  {
+    question: 'Mes données restent-elles sous mon contrôle ?',
+    answer:
+      "Oui. Les outils conçus sur mesure tournent sur vos machines sans abonnement cloud imposé, et vos données restent chez vous avec des sauvegardes claires.",
+  },
+  {
+    question: 'Intervenez-vous uniquement dans les Pyrénées-Orientales ?',
+    answer:
+      "Je suis basé près de Perpignan et Rivesaltes, ce qui permet des échanges sur place dans les Pyrénées-Orientales (66) lorsque c'est utile. Je travaille également à distance avec des entreprises partout en France et en Europe.",
+  },
+];
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Informaticien et développeur freelance dans les Pyrénées-Orientales',
+  serviceType: 'Outils métier sur mesure, sites Wix et connexion de données',
+  provider: {
+    '@type': 'LocalBusiness',
+    '@id': 'https://elianb.dev/#business',
+    name: 'ELIAN B. · Elian Bourdil',
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Pyrénées-Orientales' },
+    { '@type': 'City', name: 'Perpignan' },
+    { '@type': 'City', name: 'Rivesaltes' },
+    { '@type': 'Place', name: 'Europe' },
+  ],
+};
+---
+
+<Layout
+  title="Informaticien & développeur freelance Pyrénées-Orientales | ELIAN B."
+  description="Informaticien et développeur freelance dans les Pyrénées-Orientales (Perpignan, Rivesaltes, 66) : outils métier sur mesure, remplacement de tableurs fragiles, connexion de données et maintenance."
+  extraJsonLd={serviceJsonLd}
+>
+  <!-- HERO -->
+  <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium text-ink-muted">
+          Pyrénées-Orientales (66) · Indépendant informatique
+        </p>
+        <h1 class="mt-4 font-display text-[clamp(2.4rem,5vw,4.3rem)] font-black leading-[1.06] tracking-[-0.035em] text-ink">
+          Informaticien et développeur freelance pour outils métier et sites durables.
+        </h1>
+        <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
+          Basé à Perpignan et Rivesaltes, j’accompagne les TPE et PME des Pyrénées-Orientales (et à distance en Europe) pour remplacer les tableurs fragiles, relier leurs données à leur site et livrer des logiciels rapides qui tournent sur leurs machines.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-7">
+          <MagneticButton href="/contact?sujet=outil">
+            <span>Décrire votre besoin (réponse sous 24h)</span>
+          </MagneticButton>
+          <a href="/offres" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>Voir toutes les offres</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVENTIONS CONCRÈTES -->
+  <section class="border-t border-line bg-surface py-20 lg:py-28">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="max-w-3xl">
+        <p class="text-sm font-medium text-ink-muted">Interventions types</p>
+        <h2 class="mt-3 font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+          Trois situations où un indépendant local fait gagner du temps.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+        <article class="flex flex-col justify-between bg-canvas p-8">
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink">Remplacer un tableur devenu fragile</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Quand un fichier Excel gère vos devis, plannings ou stocks et qu’une mauvaise manipulation bloque l’équipe, un logiciel rapide qui tourne sur vos machines élimine les erreurs et les abonnements par poste.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-line pt-4 text-xs font-medium text-ink-muted">
+            Sur devis · Délai défini avant démarrage
+          </p>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8">
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink">Relier vos données à votre site Wix</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Synchronisation directe entre votre base de données et votre site Wix avec <a href="/realisations#databridge" class="font-medium text-cta-text underline underline-offset-4">DataBridge</a>, ou automatisation de vos réservations avec <a href="/realisations#slotguard" class="font-medium text-cta-text underline underline-offset-4">SlotGuard</a>.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-line pt-4 text-xs font-medium tabular-nums text-ink-muted">
+            DataBridge dès 7,84 €/mois · SlotGuard dès 13,41 €/mois
+          </p>
+        </article>
+
+        <article class="flex flex-col justify-between bg-canvas p-8">
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink">Maintenir et fiabiliser vos outils</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+              Évolutions ponctuelles, sauvegardes propres et suivi de votre site Wix ou de votre logiciel interne, avec un interlocuteur unique qui répond par écrit sous 24h ouvrées.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-line pt-4 text-xs font-medium text-ink-muted">
+            Sur devis · Intervention rapide
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUITS EN PRODUCTION -->
+  <section class="border-t border-line py-20 lg:py-24">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <p class="text-sm font-medium text-ink-muted">Produits en production</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-ink sm:text-3xl">
+            Consultez DataBridge et SlotGuard dans les Réalisations.
+          </h2>
+          <p class="mt-3 text-base text-ink-secondary">
+            Deux applications déjà utilisées en production sur Wix et Wix Studio, conçues et maintenues directement.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="/realisations" class="kinetic-link text-sm font-bold text-ink">
+            <span>Voir les Réalisations</span>
+            <span class="kinetic-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/a-propos" class="kinetic-link text-sm font-medium text-ink-secondary">
+            <span>À propos d’Elian Bourdil →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="border-t border-line">
+    <FaqSection heading="Questions fréquentes" items={faqItems} />
+  </div>
+
+  <!-- CTA FINAL -->
+  <section class="relative overflow-hidden border-t border-line bg-surface py-24 lg:py-32">
+    <SystemSignalBackdrop />
+    <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
+      <h2 class="font-display text-[clamp(1.9rem,3.5vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Un projet technique ou un outil interne à fiabiliser ?
+      </h2>
+      <p class="mx-auto mt-5 max-w-[50ch] text-base leading-relaxed text-ink-secondary sm:text-lg">
+        Écrivez quelques lignes sur votre contexte actuel. Je vous réponds par écrit sous 24h ouvrées avec un premier avis clair.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-6">
+        <MagneticButton href="/contact?sujet=natif">
+          <span>Écrire un message</span>
+        </MagneticButton>
+        <a href="/services/creation-site-internet-perpignan" class="kinetic-link text-sm font-medium text-ink-secondary">
+          <span>Création de site internet Perpignan &amp; Rivesaltes</span>
+          <span class="kinetic-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

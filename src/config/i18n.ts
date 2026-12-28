@@ -16,10 +16,16 @@ export function localizePath(path: string, lang: Lang): string {
   return clean === '/' ? '/en' : `/en${clean}`;
 }
 
+const frOnlyPaths = new Set([
+  '/services/creation-site-internet-perpignan',
+  '/services/developpeur-freelance-pyrenees-orientales',
+  '/cgv',
+]);
+
 export function getAlternatePaths(pathname: string): { fr: string; en: string } {
   const clean = stripLangPrefix(pathname).replace(/\/$/, '') || '/';
   return {
     fr: clean,
-    en: clean === '/' ? '/en' : `/en${clean}`,
+    en: clean === '/' || frOnlyPaths.has(clean) ? '/en' : `/en${clean}`,
   };
 }

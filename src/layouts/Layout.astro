@@ -34,19 +34,25 @@ const frUrl = new URL(altPaths.fr, siteUrl).toString();
 const enUrl = new URL(altPaths.en, siteUrl).toString();
 const absoluteOgImage = new URL(ogImage, siteUrl).toString();
 
-const showBusinessSchema = cleanPath === '/' || cleanPath === '/contact';
+const showBusinessSchema =
+  cleanPath === '/' ||
+  cleanPath === '/contact' ||
+  cleanPath === '/offres' ||
+  cleanPath === '/services/creation-site-internet-perpignan' ||
+  cleanPath === '/services/developpeur-freelance-pyrenees-orientales';
 
 const professionalServiceSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
   '@id': `${SITE_URL}/#business`,
   name: 'ELIAN B. · Elian Bourdil',
   description:
     lang === 'en'
-      ? 'Elian Bourdil, independent systems-oriented software engineer: native software (C#, C/C++), deterministic local-first engines, applied cryptography and minimal high-performance web. Based in Perpignan (France), remote across Europe.'
-      : 'Elian Bourdil, ingénieur logiciel indépendant orienté systèmes : logiciels natifs (C#, C/C++), moteurs déterministes local-first, cryptographie appliquée et web sobre haute performance. Basé à Perpignan, missions à distance en Europe.',
+      ? 'Elian Bourdil, independent IT specialist in Perpignan & Rivesaltes: Wix Studio websites for small businesses, DataBridge and SlotGuard Wix apps, custom business software and maintenance. Remote across Europe.'
+      : 'Elian Bourdil, indépendant informatique à Perpignan et Rivesaltes (Pyrénées-Orientales) : sites Wix Studio pour petites entreprises et artisans, applications Wix DataBridge (dès 7,84 €/mois en annuel, formule gratuite disponible) et SlotGuard (dès 13,41 €/mois en annuel, formule gratuite disponible), logiciels métier sur mesure et maintenance.',
   url: `${SITE_URL}/`,
   email: 'contact@elianb.dev',
+  priceRange: '€€',
   logo: new URL('/favicon-192x192.png', siteUrl).toString(),
   image: absoluteOgImage,
   founder: {
@@ -54,8 +60,8 @@ const professionalServiceSchema = {
     name: 'Elian Bourdil',
     jobTitle:
       lang === 'en'
-        ? 'Independent Systems & Local-First Software Engineer'
-        : 'Ingénieur logiciel indépendant · Systèmes, natif & local-first',
+        ? 'Independent IT & Web Developer · Websites, Wix Apps & Custom Business Tools'
+        : 'Indépendant informatique · Sites Wix, applications Wix & outils métier sur mesure',
   },
   address: {
     '@type': 'PostalAddress',
@@ -66,15 +72,16 @@ const professionalServiceSchema = {
   },
   areaServed: [
     { '@type': 'City', name: 'Perpignan' },
+    { '@type': 'City', name: 'Rivesaltes' },
+    { '@type': 'AdministrativeArea', name: 'Pyrénées-Orientales' },
     { '@type': 'Country', name: 'France' },
     { '@type': 'Place', name: 'Europe' },
   ],
   knowsAbout: [
-    'Logiciels natifs et outils métier sur-mesure (C#, C/C++)',
-    'Moteurs déterministes et architectures local-first',
-    'Traitement de fichiers volumineux hors-ligne et garde-fous de données',
-    'Cryptographie appliquée et zéro télémétrie',
-    'Performance matérielle et web sobre 100 % propriétaire',
+    'Création de sites internet Wix Studio pour TPE et artisans',
+    'DataBridge : connexion de base de données externe (SQL, Supabase, PostgreSQL) vers Wix',
+    'SlotGuard : zéro double réservation et tarifs dynamiques sur Wix Bookings',
+    'Logiciels métier sur mesure, remplacement de tableurs et maintenance',
   ],
   sameAs: [
     'https://github.com/NetSo8',
@@ -83,7 +90,11 @@ const professionalServiceSchema = {
 };
 
 const breadcrumbLabels: Record<string, string> = {
+  offres: lang === 'en' ? 'Offers & Pricing' : 'Offres & Tarifs',
+  databridge: 'Databridge',
   services: 'Services',
+  'creation-site-internet-perpignan': 'Création de site internet Perpignan & Rivesaltes',
+  'developpeur-freelance-pyrenees-orientales': 'Développeur freelance Pyrénées-Orientales',
   'developpement-csharp-dotnet':
     lang === 'en' ? 'Native software & custom tools' : 'Logiciels natifs & outils métier',
   'moteurs-deterministes-local-first':

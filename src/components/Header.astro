@@ -32,21 +32,15 @@ const serviceLinks = isEn
   : [
       {
         code: '01',
-        label: 'Logiciels natifs & outils métier sur-mesure',
-        short: 'Applications locales rapides (C#, C/C++), zéro abonnement par utilisateur',
-        href: '/services/developpement-csharp-dotnet',
+        label: 'Création de site internet Perpignan & Rivesaltes',
+        short: 'Sites Wix Studio pour TPE et artisans, livrés clé en main',
+        href: '/services/creation-site-internet-perpignan',
       },
       {
         code: '02',
-        label: 'Moteurs déterministes & confidentialité locale',
-        short: 'Traitement hors-ligne, garde-fous de données, cryptographie appliquée, zéro télémétrie',
-        href: '/services/moteurs-deterministes-local-first',
-      },
-      {
-        code: '03',
-        label: 'Web sobre & haute performance',
-        short: 'Code propre, minimaliste et 100 % propriétaire, sans CMS ni traceur',
-        href: '/services/creation-maintenance-site-web',
+        label: 'Informaticien & développeur freelance Pyrénées-Orientales',
+        short: 'Logiciels métier sur mesure, remplacement de tableurs et connexion de données',
+        href: '/services/developpeur-freelance-pyrenees-orientales',
       },
     ];
 
@@ -54,6 +48,8 @@ const t = isEn
   ? {
       navLabel: 'Main navigation',
       mobileNavLabel: 'Mobile navigation',
+      offers: 'Offers',
+      databridge: 'Databridge',
       services: 'Services',
       lab: 'Lab',
       projects: 'Work',
@@ -69,6 +65,8 @@ const t = isEn
   : {
       navLabel: 'Navigation principale',
       mobileNavLabel: 'Navigation mobile',
+      offers: 'Offres',
+      databridge: 'Databridge',
       services: 'Services',
       lab: 'Lab',
       projects: 'Travaux',
@@ -103,7 +101,27 @@ const isActive = (href: string) => {
 
     <!-- Navigation desktop -->
     <div id="desktop-nav-container" class="hidden items-center gap-7 md:flex">
-      <nav aria-label={t.navLabel} class="flex items-center gap-8">
+      <nav aria-label={t.navLabel} class="flex items-center gap-7">
+        <a
+          href={localizePath('/offres', lang)}
+          class:list={[
+            'text-sm font-medium transition-colors',
+            isActive(localizePath('/offres', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+          ]}
+        >
+          {t.offers}
+        </a>
+
+        <a
+          href={localizePath('/realisations', lang)}
+          class:list={[
+            'text-sm font-normal transition-colors',
+            isActive(localizePath('/realisations', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+          ]}
+        >
+          {isEn ? 'Products' : 'Réalisations'}
+        </a>
+
         <!-- Menu déroulant Services avec aria-expanded et fermeture Escape -->
         <div id="desktop-services-menu" class="group relative" data-open="false">
           <button
@@ -172,26 +190,6 @@ const isActive = (href: string) => {
           ]}
         >
           {t.lab}
-        </a>
-
-        <a
-          href={localizePath('/realisations', lang)}
-          class:list={[
-            'text-sm font-normal transition-colors',
-            isActive(localizePath('/realisations', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
-          ]}
-        >
-          {t.projects}
-        </a>
-
-        <a
-          href={localizePath('/a-propos', lang)}
-          class:list={[
-            'text-sm font-normal transition-colors',
-            isActive(localizePath('/a-propos', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
-          ]}
-        >
-          {t.about}
         </a>
 
         <a
@@ -411,15 +409,15 @@ const isActive = (href: string) => {
 
             <div class="mt-5 grid grid-cols-3 gap-2">
               <a
-                href={localizePath('/lab', lang)}
+                href={localizePath('/offres', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive(localizePath('/lab', lang))
+                  isActive(localizePath('/offres', lang))
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                {t.lab}
+                {t.offers}
               </a>
               <a
                 href={localizePath('/realisations', lang)}
@@ -430,18 +428,18 @@ const isActive = (href: string) => {
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                {t.projects}
+                {isEn ? 'Products' : 'Réalisations'}
               </a>
               <a
-                href={localizePath('/a-propos', lang)}
+                href={localizePath('/lab', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive(localizePath('/a-propos', lang))
+                  isActive(localizePath('/lab', lang))
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                {t.about}
+                {t.lab}
               </a>
             </div>
 
