@@ -266,6 +266,7 @@
       uAccentColor: { value: initialColors.accent },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uHover: { value: 0 },
+      uClickAnchor: { value: new THREE.Vector2(0, 0) },
       uHoldOrigin: { value: new THREE.Vector2(0, 0) },
       uHoldTrail: { value: new THREE.Vector2(0, 0) },
       uPull: { value: 0.0 },
@@ -281,6 +282,7 @@
         uniform float uPixelRatio;
         uniform vec2 uMouse;
         uniform float uHover;
+        uniform vec2 uClickAnchor;
         uniform vec2 uHoldOrigin;
         uniform vec2 uHoldTrail;
         uniform float uPull;
@@ -309,29 +311,24 @@
             glow += hoverGravity * 0.18;
           }
 
-          // 2. Trou noir supermassif stellaire (lent, fluide, zéro saut d'angle, inertie lourde)
+          // 2. Trou noir supermassif stellaire (zéro bug au déplacement : distance ancrée au clic + angle stable)
           if (uPull > 0.001) {
-            vec2 hDelta = pos.xy - uHoldOrigin;
-            float hDist = length(hDelta);
-
-            // Horizon qui s'étend très doucement (~10 secondes)
+            float hDist = length(pos.xy - uClickAnchor);
             float horizon = uPull * 9.0;
-            float localPull = smoothstep(horizon, max(0.0, horizon - 2.8), hDist);
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.6), hDist);
 
             if (localPull > 0.001) {
               float ease = localPull * localPull * (3.0 - 2.0 * localPull);
               float seedA = fract(aPhase * 1.73);
               float seedB = fract(aPhase * 3.17);
 
-              // Inertie lourde : les particules externes suivent le centre avec un léger retard organique
-              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.18 + seedA * 0.55);
+              // Inertie douce au déplacement (aucun saut)
+              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.15 + seedA * 0.5);
 
-              // Rayon cible autour du cœur noir
               float ringRadius = 0.44 + pow(seedA, 1.35) * 1.15;
-              float angle0 = atan(hDelta.y, hDelta.x);
-              // Rotation stellaire douce qui démarre à 0 (zéro accélération brutale)
-              float orbitSpeed = 0.32 + 0.42 / (ringRadius + 0.4);
-              float spinAngle = angle0 + uOrbitTime * orbitSpeed;
+              float orbitSpeed = 0.38 + 0.45 / (ringRadius + 0.4);
+              // Angle initial déterministe (aPhase) : zéro discontinuité atan() quand on bouge le trou noir
+              float spinAngle = aPhase + uOrbitTime * orbitSpeed;
 
               vec3 bhPos;
               if (seedB > 0.34) {
@@ -387,6 +384,7 @@
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uHover;
+        uniform vec2 uClickAnchor;
         uniform vec2 uHoldOrigin;
         uniform vec2 uHoldTrail;
         uniform float uPull;
@@ -413,21 +411,19 @@
           }
 
           if (uPull > 0.001) {
-            vec2 hDelta = pos.xy - uHoldOrigin;
-            float hDist = length(hDelta);
+            float hDist = length(pos.xy - uClickAnchor);
             float horizon = uPull * 9.0;
-            float localPull = smoothstep(horizon, max(0.0, horizon - 2.8), hDist);
+            float localPull = smoothstep(horizon, max(0.0, horizon - 2.6), hDist);
 
             if (localPull > 0.001) {
               float ease = localPull * localPull * (3.0 - 2.0 * localPull);
               float seedA = fract(aPhase * 1.73);
               float seedB = fract(aPhase * 3.17);
-              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.18 + seedA * 0.55);
+              vec2 center = mix(uHoldOrigin, uHoldTrail, 0.15 + seedA * 0.5);
 
               float ringRadius = 0.44 + pow(seedA, 1.35) * 1.15;
-              float angle0 = atan(hDelta.y, hDelta.x);
-              float orbitSpeed = 0.32 + 0.42 / (ringRadius + 0.4);
-              float spinAngle = angle0 + uOrbitTime * orbitSpeed;
+              float orbitSpeed = 0.38 + 0.45 / (ringRadius + 0.4);
+              float spinAngle = aPhase + uOrbitTime * orbitSpeed;
 
               vec3 bhPos;
               if (seedB > 0.34) {
@@ -533,6 +529,7 @@
         targetHoldX = local.x;
         targetHoldY = local.y;
         if (uniforms.uPull.value < 0.01) {
+          uniforms.uClickAnchor.value.set(local.x, local.y);
           uniforms.uHoldOrigin.value.set(local.x, local.y);
           uniforms.uHoldTrail.value.set(local.x, local.y);
           uniforms.uOrbitTime.value = 0.0;
@@ -583,12 +580,12 @@
       uniforms.uHoldTrail.value.y += (uniforms.uHoldOrigin.value.y - uniforms.uHoldTrail.value.y) * 0.022;
 
       if (isHolding) {
-        // Aspiration lente et stellaire (~10 secondes pour tout avaler)
-        uniforms.uPull.value = Math.min(1.0, uniforms.uPull.value + 0.00165);
-        uniforms.uOrbitTime.value += 0.012;
+        // Aspiration progressive (~5 secondes pour tout avaler)
+        uniforms.uPull.value = Math.min(1.0, uniforms.uPull.value + 0.0032);
+        uniforms.uOrbitTime.value += 0.014;
       } else if (uniforms.uPull.value > 0.0005) {
-        // Relâchement lent et majestueux : tout revient doucement en place
-        uniforms.uPull.value *= 0.975;
+        // Relâchement lent et fluide : tout revient doucement en place
+        uniforms.uPull.value *= 0.968;
         uniforms.uOrbitTime.value += 0.006 * uniforms.uPull.value;
       } else {
         uniforms.uPull.value = 0.0;
