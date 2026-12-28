@@ -107,9 +107,9 @@
       visibleHalfH = z * HALF_FOV_TAN;
       visibleHalfW = visibleHalfH * aspect;
 
-      // Compact et bien calé sur la droite à hauteur du titre hero
+      // Compact et bien calé sur la droite, centré verticalement dans le hero
       logoOffsetX = Math.max(1.2, visibleHalfW - 3.0);
-      logoOffsetY = 0.85;
+      logoOffsetY = 0.0;
       group.position.set(logoOffsetX, logoOffsetY, 0);
     };
 
