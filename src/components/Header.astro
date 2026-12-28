@@ -51,7 +51,7 @@ const t = isEn
       offers: 'Offers',
       databridge: 'Databridge',
       services: 'Services',
-      lab: 'Lab',
+      blog: 'Blog',
       projects: 'Work',
       about: 'About',
       contact: 'Contact',
@@ -68,7 +68,7 @@ const t = isEn
       offers: 'Offres',
       databridge: 'Databridge',
       services: 'Services',
-      lab: 'Lab',
+      blog: 'Blog',
       projects: 'Travaux',
       about: 'À propos',
       contact: 'Contact',
@@ -183,13 +183,13 @@ const isActive = (href: string) => {
         </div>
 
         <a
-          href={localizePath('/lab', lang)}
+          href={localizePath('/blog', lang)}
           class:list={[
             'text-sm font-normal transition-colors',
-            isActive(localizePath('/lab', lang)) ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
+            cleanPath === '/blog' || cleanPath.startsWith('/blog/') ? 'text-ink' : 'text-ink-muted hover:text-cta-text',
           ]}
         >
-          {t.lab}
+          {t.blog}
         </a>
 
         <a
@@ -431,15 +431,15 @@ const isActive = (href: string) => {
                 {isEn ? 'Products' : 'Réalisations'}
               </a>
               <a
-                href={localizePath('/lab', lang)}
+                href={localizePath('/blog', lang)}
                 class:list={[
                   'flex min-h-11 items-center justify-center rounded-md border px-3 py-2.5 text-sm font-medium transition-colors',
-                  isActive(localizePath('/lab', lang))
+                  cleanPath === '/blog' || cleanPath.startsWith('/blog/')
                     ? 'border-cta bg-surface text-cta-text'
                     : 'border-line bg-surface/60 text-ink hover:border-ink-muted hover:text-cta-text',
                 ]}
               >
-                {t.lab}
+                {t.blog}
               </a>
             </div>
 

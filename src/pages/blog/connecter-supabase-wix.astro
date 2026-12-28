@@ -1,0 +1,186 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MagneticButton from '../../components/MagneticButton.astro';
+
+const pageTitle = 'Connecter Supabase à Wix sans migrer vos données : le guide direct';
+const pageDescription =
+  'Votre base Supabase ou PostgreSQL reste où elle est. DataBridge la connecte à votre site Wix Studio : affichage CMS, synchronisation et formulaires, sans migration ni double saisie.';
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Connecter Supabase (ou PostgreSQL) à Wix sans migrer vos données',
+  description: pageDescription,
+  inLanguage: 'fr-FR',
+  datePublished: '2026-12-28',
+  dateModified: '2026-12-28',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://elianb.dev/blog/connecter-supabase-wix',
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Elian Bourdil',
+    url: 'https://elianb.dev',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ELIAN B.',
+    url: 'https://elianb.dev',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://elianb.dev/favicon-192x192.png',
+    },
+  },
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/blog-databridge-connection.jpg"
+  ogType="article"
+  extraJsonLd={articleJsonLd}
+>
+  <article class="pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <!-- En-tête éditorial -->
+      <header class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-ink-muted">
+          <span>Blog</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-28" class="tabular-nums">28 décembre 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>Par Elian Bourdil</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Connecter Supabase (ou PostgreSQL) à Wix sans migrer vos données
+        </h1>
+      </header>
+
+      <!-- Visuel d'ouverture -->
+      <figure class="mt-12 max-w-4xl overflow-hidden border border-line bg-surface sm:mt-14">
+        <img
+          src="/images/blog-databridge-connection.jpg"
+          alt="Illustration minimaliste d'une connexion directe entre une base PostgreSQL et un site Wix Studio"
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </figure>
+
+      <!-- Corps de l'article : grille éditoriale asymétrique -->
+      <div class="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-20">
+        <!-- Bloc 1 : Le problème + La connexion directe en deux colonnes décalées -->
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <section class="space-y-4 lg:col-span-6">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              Le problème
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              Vous avez une base de données PostgreSQL, souvent sur Supabase ou Neon, qui contient vos produits, vos clients ou votre catalogue. Et vous avez un site Wix Studio qui ne peut pas la voir. Les solutions habituelles sont mauvaises : migrer toutes vos données dans le CMS de Wix et maintenir deux copies, exporter des CSV à la main, ou écrire des scripts de synchronisation fragiles qui cassent au premier changement de schéma.
+            </p>
+          </section>
+
+          <section class="space-y-4 border-t border-line pt-10 lg:col-span-5 lg:col-start-8 lg:mt-16 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              La connexion directe
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              DataBridge connecte votre base externe directement à votre site. Vos données restent dans votre base, qui reste la source de vérité. Le site lit les tables que vous choisissez, les affiche dans le CMS, et les formulaires de votre site écrivent dans votre base. Pas de migration, pas de double saisie, pas de script à maintenir.
+            </p>
+          </section>
+        </div>
+
+        <!-- Bloc 2 : Ce que vous pouvez faire + seconde image à droite -->
+        <div class="mt-20 grid grid-cols-1 items-center gap-10 border-t border-line pt-16 md:grid-cols-12 md:gap-12 lg:mt-28 lg:pt-20">
+          <section class="space-y-4 md:col-span-5">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              Ce que vous pouvez faire
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              Afficher le contenu de vos tables sur vos pages, comme s'il venait du CMS. Synchroniser les changements dans les deux sens selon vos règles. Recevoir les soumissions de formulaires Wix directement dans vos tables. Travailler avec PostgreSQL, Supabase, Neon, AWS RDS, Azure ou Google Cloud SQL.
+            </p>
+          </section>
+
+          <figure class="overflow-hidden border border-line bg-surface md:col-span-7 md:-mt-6">
+            <img
+              src="/images/blog-databridge-sync.jpg"
+              alt="Illustration minimaliste de la synchronisation bidirectionnelle entre base externe et Wix CMS"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
+        </div>
+
+        <!-- Bloc 3 : Commencer gratuitement & Les limites en duo éditorial -->
+        <div class="mt-20 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2 lg:mt-28">
+          <section class="space-y-4 bg-canvas p-8 sm:p-10 lg:p-12">
+            <h2 class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              Commencer gratuitement
+            </h2>
+            <p class="text-base leading-[1.7] text-ink-secondary sm:text-lg">
+              La formule gratuite couvre 2 tables et 50 lignes par requête. C'est assez pour vérifier que la connexion fonctionne avec vos vraies données, sur votre vrai site, avant de payer quoi que ce soit. La formule Pro débloque le reste quand vous passez en production.
+            </p>
+          </section>
+
+          <section class="space-y-4 bg-surface p-8 sm:p-10 lg:p-12">
+            <h2 class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              Les limites, honnêtement
+            </h2>
+            <p class="text-base leading-[1.7] text-ink-secondary sm:text-lg">
+              DataBridge parle PostgreSQL. Si votre base est MySQL ou SQL Server, ce n'est pas le bon outil. Et si vos données vivent déjà dans le CMS de Wix sans raison d'en sortir, vous n'avez pas besoin de DataBridge. L'outil sert quand la base externe existe déjà et doit rester la référence.
+            </p>
+          </section>
+        </div>
+
+        <!-- Bloc 4 : Conclusion décalée + CTA -->
+        <div class="mt-20 grid grid-cols-1 gap-12 border-t border-line pt-14 lg:mt-24 lg:grid-cols-12 lg:items-end lg:pt-16">
+          <section class="space-y-4 lg:col-span-7">
+            <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
+              Conclusion
+            </h2>
+            <p class="max-w-[54ch] text-lg leading-[1.7] text-ink-secondary sm:text-xl">
+              Si votre site et votre base ne se parlent pas, vous n'avez pas un problème de migration. Vous avez un problème de connexion. DataBridge le règle sans déplacer vos données.
+            </p>
+          </section>
+
+          <div class="flex flex-wrap items-center lg:col-span-5 lg:justify-end">
+            <MagneticButton href="https://www.wix.com/app-market/elian-bourdil-databridge">
+              <span>Installer DataBridge sur Wix App Market</span>
+            </MagneticButton>
+          </div>
+        </div>
+
+        <!-- Liens internes -->
+        <aside class="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:mt-20">
+          <a
+            href="/realisations/databridge"
+            class="group bg-canvas p-6 transition-colors hover:bg-surface sm:p-8"
+          >
+            <span class="text-xs font-medium text-ink-muted">Réalisations</span>
+            <span class="mt-2 block font-display text-lg font-bold text-ink transition-colors group-hover:text-cta-text">
+              Découvrir la fiche DataBridge →
+            </span>
+          </a>
+
+          <a
+            href="/offres"
+            class="group bg-canvas p-6 transition-colors hover:bg-surface sm:p-8"
+          >
+            <span class="text-xs font-medium text-ink-muted">Accompagnement</span>
+            <span class="mt-2 block font-display text-lg font-bold text-ink transition-colors group-hover:text-cta-text">
+              Voir la page Offres →
+            </span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Layout>

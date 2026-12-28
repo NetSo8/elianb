@@ -22,8 +22,21 @@ const frOnlyPaths = new Set([
   '/cgv',
 ]);
 
+const customAlternatePairs: Array<{ fr: string; en: string }> = [
+  {
+    fr: '/blog/connecter-supabase-wix',
+    en: '/en/blog/connect-supabase-to-wix',
+  },
+];
+
 export function getAlternatePaths(pathname: string): { fr: string; en: string } {
-  const clean = stripLangPrefix(pathname).replace(/\/$/, '') || '/';
+  const normalized = pathname.replace(/\/$/, '') || '/';
+  const customMatch = customAlternatePairs.find(
+    (pair) => pair.fr === normalized || pair.en === normalized
+  );
+  if (customMatch) return customMatch;
+
+  const clean = stripLangPrefix(normalized).replace(/\/$/, '') || '/';
   return {
     fr: clean,
     en: clean === '/' || frOnlyPaths.has(clean) ? '/en' : `/en${clean}`,

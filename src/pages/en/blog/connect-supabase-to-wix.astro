@@ -1,0 +1,186 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import MagneticButton from '../../../components/MagneticButton.astro';
+
+const pageTitle = 'Connect Supabase to Wix without migrating your data: the direct guide';
+const pageDescription =
+  'Your Supabase or PostgreSQL database stays where it is. DataBridge connects it to your Wix Studio site: CMS display, sync, and forms, with no migration or double entry.';
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Connect Supabase (or PostgreSQL) to Wix without migrating your data',
+  description: pageDescription,
+  inLanguage: 'en-US',
+  datePublished: '2026-12-28',
+  dateModified: '2026-12-28',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://elianb.dev/en/blog/connect-supabase-to-wix',
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Elian Bourdil',
+    url: 'https://elianb.dev',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ELIAN B.',
+    url: 'https://elianb.dev',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://elianb.dev/favicon-192x192.png',
+    },
+  },
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/blog-databridge-connection.jpg"
+  ogType="article"
+  extraJsonLd={articleJsonLd}
+>
+  <article class="pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40">
+    <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
+      <!-- Editorial header -->
+      <header class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-ink-muted">
+          <span>Blog</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="2026-12-28" class="tabular-nums">December 28, 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>By Elian Bourdil</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
+          Connect Supabase (or PostgreSQL) to Wix without migrating your data
+        </h1>
+      </header>
+
+      <!-- Opening visual -->
+      <figure class="mt-12 max-w-4xl overflow-hidden border border-line bg-surface sm:mt-14">
+        <img
+          src="/images/blog-databridge-connection.jpg"
+          alt="Minimalist illustration of a direct connection between a PostgreSQL database and a Wix Studio site"
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </figure>
+
+      <!-- Article body: asymmetric editorial grid -->
+      <div class="mt-16 border-t border-line pt-14 sm:mt-20 sm:pt-20">
+        <!-- Block 1: The problem + The direct connection in offset columns -->
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <section class="space-y-4 lg:col-span-6">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              The problem
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              You have a PostgreSQL database, often on Supabase or Neon, holding your products, customers, or catalog. And you have a Wix Studio site that cannot see it. The usual workarounds are bad: migrating all your data into the Wix CMS and maintaining two copies, exporting CSV files by hand, or writing fragile sync scripts that break at the first schema change.
+            </p>
+          </section>
+
+          <section class="space-y-4 border-t border-line pt-10 lg:col-span-5 lg:col-start-8 lg:mt-16 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              The direct connection
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              DataBridge connects your external database directly to your site. Your data stays in your database, which remains the source of truth. The site reads the tables you choose, displays them in the CMS, and your site forms write back into your database. No migration, no double entry, no scripts to maintain.
+            </p>
+          </section>
+        </div>
+
+        <!-- Block 2: What you can do + second visual to the right -->
+        <div class="mt-20 grid grid-cols-1 items-center gap-10 border-t border-line pt-16 md:grid-cols-12 md:gap-12 lg:mt-28 lg:pt-20">
+          <section class="space-y-4 md:col-span-5">
+            <h2 class="font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              What you can do
+            </h2>
+            <p class="text-lg leading-[1.7] text-ink-secondary">
+              Display the contents of your tables on your pages as if they came from the CMS. Sync changes both ways according to your rules. Send Wix form submissions straight into your tables. Work with PostgreSQL, Supabase, Neon, AWS RDS, Azure, or Google Cloud SQL.
+            </p>
+          </section>
+
+          <figure class="overflow-hidden border border-line bg-surface md:col-span-7 md:-mt-6">
+            <img
+              src="/images/blog-databridge-sync.jpg"
+              alt="Minimalist illustration of two-way synchronization between an external database and Wix CMS"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/9] w-full object-cover"
+            />
+          </figure>
+        </div>
+
+        <!-- Block 3: Start for free & The limits side by side -->
+        <div class="mt-20 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2 lg:mt-28">
+          <section class="space-y-4 bg-canvas p-8 sm:p-10 lg:p-12">
+            <h2 class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              Start for free
+            </h2>
+            <p class="text-base leading-[1.7] text-ink-secondary sm:text-lg">
+              The free plan covers 2 tables and 50 rows per query. That is enough to verify that the connection works with your real data, on your real site, before paying anything. The Pro plan unlocks the rest when you move to production.
+            </p>
+          </section>
+
+          <section class="space-y-4 bg-surface p-8 sm:p-10 lg:p-12">
+            <h2 class="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+              The limits, honestly
+            </h2>
+            <p class="text-base leading-[1.7] text-ink-secondary sm:text-lg">
+              DataBridge speaks PostgreSQL. If your database is MySQL or SQL Server, this is not the right tool. And if your data already lives in the Wix CMS with no reason to leave it, you do not need DataBridge. The tool is for when the external database already exists and must remain the reference.
+            </p>
+          </section>
+        </div>
+
+        <!-- Block 4: Conclusion + CTA -->
+        <div class="mt-20 grid grid-cols-1 gap-12 border-t border-line pt-14 lg:mt-24 lg:grid-cols-12 lg:items-end lg:pt-16">
+          <section class="space-y-4 lg:col-span-7">
+            <h2 class="font-display text-[clamp(1.6rem,2.8vw,2.35rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
+              Conclusion
+            </h2>
+            <p class="max-w-[54ch] text-lg leading-[1.7] text-ink-secondary sm:text-xl">
+              If your site and your database do not talk to each other, you do not have a migration problem. You have a connection problem. DataBridge solves it without moving your data.
+            </p>
+          </section>
+
+          <div class="flex flex-wrap items-center lg:col-span-5 lg:justify-end">
+            <MagneticButton href="https://www.wix.com/app-market/elian-bourdil-databridge">
+              <span>Install DataBridge on Wix App Market</span>
+            </MagneticButton>
+          </div>
+        </div>
+
+        <!-- Internal links -->
+        <aside class="mt-16 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:mt-20">
+          <a
+            href="/en/realisations/databridge"
+            class="group bg-canvas p-6 transition-colors hover:bg-surface sm:p-8"
+          >
+            <span class="text-xs font-medium text-ink-muted">Products</span>
+            <span class="mt-2 block font-display text-lg font-bold text-ink transition-colors group-hover:text-cta-text">
+              View the DataBridge product page →
+            </span>
+          </a>
+
+          <a
+            href="/en/offres"
+            class="group bg-canvas p-6 transition-colors hover:bg-surface sm:p-8"
+          >
+            <span class="text-xs font-medium text-ink-muted">Services</span>
+            <span class="mt-2 block font-display text-lg font-bold text-ink transition-colors group-hover:text-cta-text">
+              Explore the Offers page →
+            </span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Layout>
