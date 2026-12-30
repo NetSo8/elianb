@@ -9,13 +9,13 @@ const topics = [
   { id: 'databridge', label: 'DataBridge (base de données → Wix)' },
   { id: 'slotguard', label: 'SlotGuard (Wix Bookings)' },
   { id: 'outil', label: 'Outil métier sur mesure' },
-  { id: 'evolutions', label: 'Maintenance de sites & évolutions' },
+  { id: 'evolutions', label: 'Évolutions ciblées' },
 ];
 ---
 
 <Layout
-  title="Contact · Sites Wix, programmation réseau, sécurité & maintenance | ELIAN B."
-  description="Contactez Elian Bourdil par email (contact@elianb.dev) pour un site Wix, la maintenance de site, la programmation réseau et web réseau, la sécurité réseau, DataBridge, SlotGuard ou un outil métier sur mesure. Basé à Rivesaltes et Perpignan, réponse sous 24h ouvrées."
+  title="Contact · Sites Wix, programmation réseau, sécurité & outils métier | ELIAN B."
+  description="Contactez Elian Bourdil par email (elianb.pro@gmail.com) pour un site Wix, des évolutions ciblées, la programmation réseau et web réseau, la sécurité réseau, DataBridge, SlotGuard ou un outil métier sur mesure. Basé à Rivesaltes et Perpignan, réponse sous 24h ouvrées."
 >
   <section class="relative min-h-[calc(100svh-4rem)] overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36 lg:pt-40 lg:pb-44">
     <ContactGlobe3D />
@@ -67,7 +67,7 @@ const topics = [
           <div class="mt-10">
             <MagneticButton
               id="contact-booking-link"
-              href="mailto:contact@elianb.dev?subject=Contact%20%3A%20Site%20Wix%20pour%20artisan%20%2F%20TPE"
+              href="mailto:elianb.pro@gmail.com?subject=Contact%20%3A%20Site%20Wix%20pour%20artisan%20%2F%20TPE"
             >
               <span>Écrire un message</span>
             </MagneticButton>
@@ -88,11 +88,11 @@ const topics = [
             <button
               type="button"
               id="contact-copy-email"
-              data-email="contact@elianb.dev"
+              data-email="elianb.pro@gmail.com"
               class="group inline-flex cursor-pointer flex-wrap items-baseline gap-x-4 gap-y-1 text-left"
             >
               <span class="font-display text-2xl font-bold tracking-[-0.03em] text-ink underline decoration-line underline-offset-8 transition-colors duration-200 group-hover:text-cta-text group-hover:decoration-cta-text sm:text-3xl">
-                contact@elianb.dev
+                elianb.pro@gmail.com
               </span>
               <span id="contact-copy-hint" class="text-xs font-medium text-ink-muted transition-colors group-hover:text-cta-text">
                 Copier
@@ -135,7 +135,7 @@ const topics = [
     btn.setAttribute('aria-pressed', 'true');
     const topic = btn.dataset.topic || 'Projet logiciel';
     if (bookingLink) {
-      bookingLink.href = `mailto:contact@elianb.dev?subject=${encodeURIComponent(`Contact : ${topic}`)}`;
+      bookingLink.href = `mailto:elianb.pro@gmail.com?subject=${encodeURIComponent(`Contact : ${topic}`)}`;
     }
   };
 
@@ -153,7 +153,7 @@ const topics = [
   const copyHint = document.getElementById('contact-copy-hint');
   if (copyBtn && copyHint) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
+      const email = copyBtn.getAttribute('data-email') ?? 'elianb.pro@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         copyHint.textContent = 'Copié ✓';

@@ -12,21 +12,15 @@ const serviceLinks = isEn
   ? [
       {
         code: '01',
-        label: 'Native software & custom tools',
-        short: 'Fast local applications (C#, C/C++), zero per-seat subscription',
-        href: localizePath('/services/developpement-csharp-dotnet', lang),
+        label: 'Website creation Perpignan & Rivesaltes',
+        short: 'Wix Studio websites for small businesses and tradespeople, delivered turnkey',
+        href: '/services/creation-site-internet-perpignan',
       },
       {
         code: '02',
-        label: 'Rust network development & Lab',
-        short: 'Protocols, network security, measured performance, physical networking',
-        href: localizePath('/services/moteurs-deterministes-local-first', lang),
-      },
-      {
-        code: '03',
-        label: 'Minimal, high-performance web',
-        short: 'Clean, lightweight and 100% owned code, with no CMS or trackers',
-        href: localizePath('/services/creation-maintenance-site-web', lang),
+        label: 'IT specialist & freelance developer Pyrénées-Orientales',
+        short: 'Network & web-network programming, network security and custom business tools',
+        href: '/services/developpeur-freelance-pyrenees-orientales',
       },
     ]
   : [
@@ -39,7 +33,7 @@ const serviceLinks = isEn
       {
         code: '02',
         label: 'Informaticien & développeur freelance Pyrénées-Orientales',
-        short: 'Programmation réseau & web réseau, sécurité réseau, outils métier et maintenance de sites',
+        short: 'Programmation réseau & web réseau, sécurité réseau et outils métier',
         href: '/services/developpeur-freelance-pyrenees-orientales',
       },
     ];
@@ -56,7 +50,7 @@ const t = isEn
       about: 'About',
       contact: 'Contact',
       mobileCta: 'Write a message',
-      mobileNote: 'contact@elianb.dev · Reply within 24 business hours',
+      mobileNote: 'elianb.pro@gmail.com · Reply within 24 business hours',
       themeLabel: 'Toggle light and dark theme',
       themeTitle: 'Switch theme',
       menuOpen: 'Open navigation menu',
@@ -73,7 +67,7 @@ const t = isEn
       about: 'À propos',
       contact: 'Contact',
       mobileCta: 'Écrire un message',
-      mobileNote: 'contact@elianb.dev · Réponse sous 24h ouvrées',
+      mobileNote: 'elianb.pro@gmail.com · Réponse sous 24h ouvrées',
       themeLabel: 'Basculer entre le thème clair et le thème sombre',
       themeTitle: 'Changer de thème',
       menuOpen: 'Ouvrir le menu de navigation',
@@ -275,7 +269,7 @@ const isActive = (href: string) => {
       </button>
     </div>
 
-    <!-- Navigation mobile (discrète, cibles tactiles >= 44px) -->
+    <!-- Navigation mobile (discrète, cibles tactiles d'au moins 44px) -->
     <div id="mobile-nav-container" class="flex items-center gap-1.5 md:hidden" aria-hidden="true">
       <div
         role="group"

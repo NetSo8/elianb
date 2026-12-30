@@ -65,19 +65,12 @@ const offers = [
     price: 'On quote',
     href: '/en/offres#outil-metier',
   },
-  {
-    title: 'Website maintenance & improvements',
-    summary: 'Website maintenance, technical follow-up, network link reliability and targeted improvements on your existing sites or tools.',
-    delay: '24 to 48 business hours',
-    price: 'On quote',
-    href: '/en/offres#evolutions-ciblees',
-  },
 ];
 ---
 
 <Layout
-  title="Wix Websites, Network Programming, Security & Maintenance | Elian Bourdil"
-  description="Independent IT specialist in Rivesaltes & Perpignan: Wix Studio websites & website maintenance, network & web-network programming, network security, local network diagnostics, DataBridge (from €7.84/mo), SlotGuard (from €13.41/mo) and custom business tools."
+  title="Wix Websites, Network Programming, Security & Custom Tools | Elian Bourdil"
+  description="Independent IT specialist in Rivesaltes & Perpignan: Wix Studio websites & targeted updates, network & web-network programming, network security, local network diagnostics, DataBridge (from €7.84/mo), SlotGuard (from €13.41/mo) and custom business tools."
   ogImage="/images/lab-silicon.webp"
 >
   <section class="relative flex min-h-[calc(90svh-4rem)] w-full items-end overflow-hidden pb-16 pt-24 sm:pb-24 lg:pb-28">
@@ -98,7 +91,7 @@ const offers = [
         </h1>
 
         <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          For small businesses and tradespeople: turnkey Wix Studio websites and website maintenance, network and web-network programming, network security, secure data connections, live Wix apps (DataBridge and SlotGuard) and custom business tools, by an independent specialist who replies quickly in writing.
+          For small businesses and tradespeople: turnkey Wix Studio websites and targeted updates, network and web-network programming, network security, secure data connections, live Wix apps (DataBridge and SlotGuard) and custom business tools, by an independent specialist who replies quickly in writing.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-7">
@@ -293,10 +286,10 @@ const offers = [
           <button
             type="button"
             id="home-copy-email"
-            data-email="contact@elianb.dev"
+            data-email="elianb.pro@gmail.com"
             class="cursor-pointer py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
           >
-            <span id="home-copy-label">contact@elianb.dev</span>
+            <span id="home-copy-label">elianb.pro@gmail.com</span>
           </button>
         </div>
       </div>
@@ -309,7 +302,7 @@ const offers = [
   const copyLabel = document.getElementById('home-copy-label');
   if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
+      const email = copyBtn.getAttribute('data-email') ?? 'elianb.pro@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         copyLabel.textContent = 'Email copied ✓';

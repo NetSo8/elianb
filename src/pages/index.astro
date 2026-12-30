@@ -65,19 +65,12 @@ const offers = [
     price: 'Sur devis',
     href: '/offres#outil-metier',
   },
-  {
-    title: 'Maintenance de sites & évolutions',
-    summary: 'Maintenance de sites web, suivi technique, fiabilisation des liaisons réseau et évolutions ciblées sur vos sites ou outils existants.',
-    delay: 'Sous 24 à 48h ouvrées',
-    price: 'Sur devis',
-    href: '/offres#evolutions-ciblees',
-  },
 ];
 ---
 
 <Layout
-  title="Sites Wix, programmation réseau, sécurité & maintenance à Perpignan et Rivesaltes | Elian Bourdil"
-  description="Indépendant informatique à Rivesaltes et Perpignan : création et maintenance de sites Wix, programmation réseau et web réseau, sécurité réseau, diagnostic réseau local TPE, DataBridge (dès 7,84 €/mois), SlotGuard (dès 13,41 €/mois) et outils métier sur mesure."
+  title="Sites Wix, programmation réseau, sécurité & outils métier à Perpignan et Rivesaltes | Elian Bourdil"
+  description="Indépendant informatique à Rivesaltes et Perpignan : création de sites Wix et évolutions ciblées, programmation réseau et web réseau, sécurité réseau, diagnostic réseau local TPE, DataBridge (dès 7,84 €/mois), SlotGuard (dès 13,41 €/mois) et outils métier sur mesure."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO : UNE SEULE PROMESSE CENTRALE -->
@@ -100,7 +93,7 @@ const offers = [
         </h1>
 
         <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Pour les artisans, TPE et PME : sites Wix clé en main et maintenance de sites, programmation réseau et web réseau, sécurité réseau, connexion sécurisée de vos données, applications Wix en production (DataBridge et SlotGuard) et outils métier sur mesure, par un indépendant local qui répond vite et par écrit.
+          Pour les artisans, TPE et PME : sites Wix clé en main et évolutions ciblées, programmation réseau et web réseau, sécurité réseau, connexion sécurisée de vos données, applications Wix en production (DataBridge et SlotGuard) et outils métier sur mesure, par un indépendant local qui répond vite et par écrit.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-7">
@@ -306,10 +299,10 @@ const offers = [
           <button
             type="button"
             id="home-copy-email"
-            data-email="contact@elianb.dev"
+            data-email="elianb.pro@gmail.com"
             class="cursor-pointer py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
           >
-            <span id="home-copy-label">contact@elianb.dev</span>
+            <span id="home-copy-label">elianb.pro@gmail.com</span>
           </button>
         </div>
       </div>
@@ -322,7 +315,7 @@ const offers = [
   const copyLabel = document.getElementById('home-copy-label');
   if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') ?? 'contact@elianb.dev';
+      const email = copyBtn.getAttribute('data-email') ?? 'elianb.pro@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         copyLabel.textContent = 'Email copié ✓';
