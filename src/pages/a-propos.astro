@@ -5,35 +5,35 @@ import { SITE_URL } from '../config/site';
 
 const principles = [
   {
-    title: 'Performance matérielle & sobriété',
-    body: "Un logiciel bien conçu respecte la machine : outils natifs en C# ou C/C++, interfaces légères et architectures sans surcouche inutile, mesurés sur matériel réel.",
+    title: 'Développement réseau en Rust & protocoles',
+    body: "Travail de fond sur les protocoles réseau, la concurrence, les proxys, le cache et la fiabilité des échanges, avec Rust comme langage principal pour le code réseau et système.",
   },
   {
-    title: 'Confidentialité locale & cryptographie appliquée',
-    body: "Vos données, fichiers et traitements restent en local par défaut, sans télémétrie ni dépendance cloud superflue. Lorsque la confidentialité l'exige, le chiffrement et les garde-fous sont intégrés dès l'architecture.",
+    title: 'Sécurité réseau & performance mesurée',
+    body: "Chiffrement des accès, filtrage strict des flux et optimisation des temps de réponse. Chaque choix technique est vérifié par des mesures réelles de latence, de débit et de charge.",
   },
   {
-    title: 'Déterminisme & code documenté',
-    body: "Chaque moteur, pipeline ou application est conçu pour être reproductible, lisible et maintenable dans la durée. Le code source et sa documentation sont livrés intégralement.",
+    title: 'Réseau physique, radio & LoRa à terme',
+    body: "Au-delà du logiciel : diagnostic et structuration de réseaux locaux pour TPE, expérimentation sur le réseau physique, les liaisons radio et, à terme, le déploiement de capteurs et liens LoRa.",
   },
   {
     title: 'Travail en direct, sans intermédiaire',
-    body: "Vous échangez du cadrage technique jusqu'à la livraison avec l'ingénieur qui conçoit, écrit et teste le code.",
+    body: "Vous échangez du cadrage technique jusqu'à la livraison avec l'indépendant qui conçoit, écrit, mesure et déploie la solution.",
   },
 ];
 
 const shifts = [
   {
-    before: 'Des workflows cloud lents, facturés par utilisateur et dépendants de services tiers.',
-    after: 'Un logiciel natif rapide (C#, C/C++), exécuté en local et 100 % propriétaire.',
+    before: 'Des données éparpillées entre base métier et site web, avec ressaisies manuelles et lenteurs.',
+    after: 'Une connexion directe, chiffrée et mesurée, avec cache adapté et zéro double saisie.',
   },
   {
-    before: 'Des traitements de fichiers volumineux fragiles, opaques ou exposés hors de votre réseau.',
-    after: 'Un moteur déterministe hors-ligne, chiffré si nécessaire, avec zéro télémétrie.',
+    before: 'Des outils lents, opaques ou dépendants d’abonnements cloud coûteux.',
+    after: 'Des logiciels sobres et rapides (Rust, C#, C/C++) dont les performances sont mesurées sur matériel réel.',
   },
   {
-    before: 'Des sites encombrés de dépendances lourdes, de traceurs ou de CMS difficiles à maintenir.',
-    after: 'Un web sobre, minimaliste, rapide au chargement et livré avec son code source.',
+    before: 'Des réseaux locaux ou des accès distants configurés par défaut, sans visibilité.',
+    after: 'Des accès sécurisés, un diagnostic clair et une base technique documentée dans la durée.',
   },
 ];
 
@@ -42,7 +42,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Ingénieur logiciel indépendant · Systèmes, natif & local-first',
+  jobTitle: 'Indépendant informatique · Sites Wix, outils métier, développement réseau & connectivité',
   url: `${SITE_URL}/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -57,8 +57,8 @@ const personSchema = {
 ---
 
 <Layout
-  title="À propos · Elian Bourdil, indépendant informatique à Perpignan"
-  description="Elian Bourdil, indépendant informatique basé à Perpignan et Rivesaltes : sites Wix Studio, applications Wix (DataBridge, SlotGuard) et outils métier sur mesure pour petites entreprises."
+  title="À propos · Elian Bourdil, indépendant informatique à Rivesaltes et Perpignan"
+  description="Elian Bourdil, indépendant informatique à Rivesaltes et Perpignan : sites Wix et outils métier pour artisans et TPE, spécialisation développement réseau en Rust, protocoles, sécurité réseau et performance mesurée."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -68,13 +68,13 @@ const personSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
           <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Rigueur technique et travail en direct.
+            Rigueur technique et mesures réelles.
           </h1>
           <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Ingénieur logiciel indépendant orienté systèmes, outils natifs et confidentialité locale. Basé à Perpignan · Missions à distance en Europe.
+            Je m'appelle <strong class="font-bold text-ink">Elian Bourdil</strong>. Indépendant informatique basé à Rivesaltes et Perpignan · Missions en local dans les Pyrénées-Orientales et à distance en Europe.
           </p>
           <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
-            J'accompagne des clients tech B2B et des équipes R&amp;D sur la conception de logiciels natifs rapides (C#, C/C++), de moteurs déterministes hors-ligne et d'architectures local-first avec cryptographie appliquée.
+            Côté clients, je réalise des sites Wix, des applications (DataBridge, SlotGuard) et des outils métier pour artisans et TPE, avec un accent fort sur la connectivité, le cache, la performance et la sécurité des accès. Côté R&amp;D et Lab, mon travail porte sur le développement réseau en Rust, les protocoles, la sécurité réseau, la performance mesurée, ainsi que le réseau physique, la radio et LoRa à terme.
           </p>
         </div>
 

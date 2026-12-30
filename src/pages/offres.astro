@@ -44,19 +44,19 @@ const offers: OfferItem[] = [
   },
   {
     id: 'databridge',
-    category: 'Application Wix · Données',
+    category: 'Application Wix · Brique de connexion',
     title: 'DataBridge',
-    tagline: 'Vos données externes dans votre site Wix, sans développeur ni double saisie.',
+    tagline: 'Une brique de connexion directe : vos données restent dans votre base et s’affichent en direct dans Wix, en connexion sécurisée, sans migration ni double saisie.',
     price: 'Dès 7,84 €/mois en annuel, formule gratuite disponible',
     priceNote:
       'Tarifs Wix App Market (facturés par Wix selon ses conditions) : Basic gratuit (jusqu’à 2 tables et 50 lignes/requête) · Pro 10,09 €/mois en mensuel ou 7,84 €/mois en annuel. Accompagnement direct sur devis (prix nets, TVA non applicable, art. 293 B du CGI).',
     delay: 'Opérationnel en quelques minutes',
     forWho:
-      'Petites entreprises qui gèrent déjà leurs données dans PostgreSQL, Supabase, Neon, AWS RDS, Azure ou Google Cloud SQL et veulent les afficher en direct sur leur site Wix ou Wix Studio.',
+      'Petites entreprises qui gèrent déjà leurs données dans PostgreSQL, Supabase, Neon, AWS RDS, Azure ou Google Cloud SQL et veulent les afficher en direct sur leur site Wix ou Wix Studio, sans déplacer leur base.',
     deliverables: [
       'Formule Basic gratuite : jusqu’à 2 tables et 50 lignes/requête',
       'Formule Pro (10,09 €/mois en mensuel · 7,84 €/mois en annuel) pour une utilisation complète en production',
-      'Vos données restent chez vous, aucune migration ni copie imposée',
+      'Connexion sécurisée : vos données restent dans votre base, sans migration ni double saisie',
       'Suppression automatique des réglages en cas de désinstallation',
     ],
     ctaLabel: 'Installer sur Wix App Market ↗',
@@ -87,6 +87,25 @@ const offers: OfferItem[] = [
     secondaryHref: '/realisations#slotguard',
   },
   {
+    id: 'connectivite-performance',
+    category: 'Réseau, programmation & sécurité',
+    title: 'Réseau, programmation réseau & sécurité',
+    tagline: 'Programmation réseau et web réseau, sécurisation des accès et des flux, connexion de données, performance et diagnostic réseau local.',
+    price: 'Sur devis selon périmètre',
+    priceNote: 'Forfait fixé par écrit après cadrage (prix net, TVA non applicable, art. 293 B du CGI).',
+    delay: 'Selon périmètre',
+    forWho:
+      'TPE, artisans et PME qui ont besoin de programmation réseau ou web réseau, de connecter une base de données ou un outil externe à leur site, d’optimiser le cache et les temps de chargement, de sécuriser leurs accès ou de diagnostiquer leur réseau local.',
+    deliverables: [
+      'Programmation réseau et web réseau (APIs, passerelles, proxys, liaisons entre outils et bases de données)',
+      'Sécurité réseau et sécurisation des accès et des données',
+      'Optimisation du cache et des temps de chargement',
+      'Diagnostic et structuration de réseau local pour TPE',
+    ],
+    ctaLabel: 'Parler de votre besoin réseau',
+    ctaHref: '/contact?sujet=connectivite',
+  },
+  {
     id: 'outil-metier',
     category: 'Logiciel sur mesure · Entreprises',
     title: 'Outil métier sur mesure',
@@ -108,23 +127,23 @@ const offers: OfferItem[] = [
     secondaryHref: '/services/developpeur-freelance-pyrenees-orientales',
   },
   {
-    id: 'maintenance',
-    category: 'Dépannage & évolutions',
-    title: 'Intervention',
-    tagline: 'Une intervention technique ponctuelle en cas de blocage, widget cassé ou évolution ciblée.',
+    id: 'evolutions-ciblees',
+    category: 'Maintenance de sites & évolutions',
+    title: 'Maintenance de sites & évolutions',
+    tagline: 'Maintenance technique de vos sites web, suivi de fiabilité et évolutions ciblées sur vos outils et liaisons réseau.',
     price: 'Sur devis',
-    priceNote: 'Intervention ponctuelle facturée au réel, sans abonnement ni engagement.',
-    delay: 'Intervention sous 24 à 48h ouvrées',
+    priceNote: 'Intervention ponctuelle ou suivi sur devis, sans abonnement imposé (prix net, TVA non applicable, art. 293 B du CGI).',
+    delay: 'Sous 24 à 48h ouvrées',
     forWho:
-      'Entreprises qui ont déjà un site Wix ou un outil métier et cherchent un interlocuteur technique fiable en cas de pépin (widget cassé, connexion de données, bug) ou pour une évolution ciblée — hors gestion de contenu (ajout d’images, rédaction d’articles de blog).',
+      'Entreprises qui disposent déjà d’un site web (Wix ou autre) ou d’un outil métier et souhaitent assurer la maintenance technique, fiabiliser leurs liaisons réseau ou faire évoluer une brique précise.',
     deliverables: [
-      'Résolution de blocages techniques (widget cassé, formulaire, connexion de données)',
-      'Corrections rapides et évolutions ciblées sur votre site ou vos outils existants',
-      'Vérification des performances et des liaisons techniques',
+      'Maintenance technique de sites web et mises à jour de fiabilité',
+      'Surveillance et fiabilisation des formulaires, widgets et connexions réseau / données',
+      'Évolutions ciblées et vérifications de performance',
       'Compte-rendu écrit après chaque intervention',
     ],
-    ctaLabel: 'Demander une intervention',
-    ctaHref: '/contact?sujet=maintenance',
+    ctaLabel: 'Demander une maintenance ou évolution',
+    ctaHref: '/contact?sujet=evolutions',
   },
 ];
 
@@ -143,8 +162,8 @@ const offerCatalogJsonLd = {
 ---
 
 <Layout
-  title="Offres & tarifs · Sites Wix, DataBridge, SlotGuard & outils métier | ELIAN B."
-  description="Offres claires pour petites entreprises et artisans : site Wix Studio, DataBridge (dès 7,84 €/mois en annuel, formule gratuite), SlotGuard (dès 13,41 €/mois en annuel, formule gratuite), outil métier sur mesure et maintenance."
+  title="Offres & tarifs · Sites Wix, programmation réseau, sécurité & maintenance | ELIAN B."
+  description="Offres claires pour TPE et PME : création et maintenance de sites Wix Studio, programmation réseau et web réseau, sécurité réseau, diagnostic réseau local, DataBridge (dès 7,84 €/mois), SlotGuard (dès 13,41 €/mois) et outils métier sur mesure."
   extraJsonLd={offerCatalogJsonLd}
 >
   <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
@@ -152,7 +171,7 @@ const offerCatalogJsonLd = {
       <div class="max-w-3xl">
         <p class="text-sm font-medium text-ink-muted">Offres</p>
         <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Cinq offres claires pour les petites entreprises.
+          Six offres claires pour les petites entreprises.
         </h1>
         <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
           Pour chaque offre : à qui elle s’adresse, ce qui est livré, le délai habituel et le tarif. Pas de jargon inutile, pas de frais cachés.

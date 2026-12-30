@@ -42,19 +42,19 @@ const offers: OfferItem[] = [
   },
   {
     id: 'databridge',
-    category: 'Wix App · Data',
+    category: 'Wix App · Connection layer',
     title: 'DataBridge',
-    tagline: 'Your external data inside your Wix site, with no developer and no duplicate entry.',
+    tagline: 'A direct connection layer: your data stays in your database and displays live in Wix over a secure connection, with no migration and no duplicate entry.',
     price: 'From €7.84/mo billed annually, free plan available',
     priceNote:
       'Wix App Market pricing (billed by Wix under its own terms): Free Basic plan (up to 2 tables and 50 rows/query) · Pro €10.09/mo billed monthly or €7.84/mo billed annually. Direct services are billed net, VAT not applicable (art. 293 B CGI).',
     delay: 'Live in minutes',
     forWho:
-      'Small businesses that already store their data in PostgreSQL, Supabase, Neon, AWS RDS, Azure or Google Cloud SQL and want to display it live on Wix or Wix Studio.',
+      'Small businesses that already store their data in PostgreSQL, Supabase, Neon, AWS RDS, Azure or Google Cloud SQL and want to display it live on Wix or Wix Studio without moving their database.',
     deliverables: [
       'Free Basic plan: up to 2 tables and 50 rows/query',
       'Pro plan (€10.09/mo monthly · €7.84/mo annually) for full production use',
-      'Your data stays where it is, with no migration or forced copy',
+      'Secure connection: your data stays in your database, with no migration or duplicate entry',
       'Automatic configuration cleanup upon uninstall',
     ],
     ctaLabel: 'Install on Wix App Market ↗',
@@ -85,6 +85,25 @@ const offers: OfferItem[] = [
     secondaryHref: '/en/realisations#slotguard',
   },
   {
+    id: 'connectivite-performance',
+    category: 'Networking, programming & security',
+    title: 'Networking, network programming & security',
+    tagline: 'Network and web-network programming, access and traffic security, data connections, performance and local network diagnostics.',
+    price: 'On quote by scope',
+    priceNote: 'Fixed quote agreed in writing after scoping (net price, VAT not applicable, art. 293 B CGI).',
+    delay: 'Depends on scope',
+    forWho:
+      'Small businesses and teams needing network or web-network programming, external database or tool connections, caching and load-time optimization, access security hardening or local network diagnostics.',
+    deliverables: [
+      'Network and web-network programming (APIs, gateways, proxies, links between tools and databases)',
+      'Network security and access/data hardening',
+      'Caching and load-time optimization',
+      'Local network diagnostics and structuring for small businesses',
+    ],
+    ctaLabel: 'Discuss your network needs',
+    ctaHref: '/en/contact?sujet=connectivite',
+  },
+  {
     id: 'outil-metier',
     category: 'Custom software · Businesses',
     title: 'Custom business tool',
@@ -104,37 +123,37 @@ const offers: OfferItem[] = [
     ctaHref: '/en/contact',
   },
   {
-    id: 'maintenance',
-    category: 'Troubleshooting & fixes',
-    title: 'Technical intervention',
-    tagline: 'One-off technical intervention for a broken widget, bug fix or targeted improvement.',
+    id: 'evolutions-ciblees',
+    category: 'Website maintenance & improvements',
+    title: 'Website maintenance & improvements',
+    tagline: 'Technical website maintenance, reliability follow-up and targeted improvements on your tools and network links.',
     price: 'On quote',
-    priceNote: 'One-off intervention with no subscription and no lock-in.',
+    priceNote: 'One-off work or scoped follow-up with no forced subscription (net price, VAT not applicable, art. 293 B CGI).',
     delay: '24 to 48 business hours',
     forWho:
-      'Businesses that already have a Wix site or internal tool and want a reliable technical contact when something breaks (broken widget, data connection, bug) or for a targeted improvement — excluding content management (uploading images, managing a blog).',
+      'Businesses that already have a website (Wix or other) or internal tool and want reliable technical maintenance, hardened network links or targeted upgrades.',
     deliverables: [
-      'Fixing technical issues (broken widget, form, data connection)',
-      'Fast fixes and targeted improvements on your existing site or tools',
-      'Performance and technical integration checks',
-      'Clear written summary after every intervention',
+      'Technical website maintenance and reliability updates',
+      'Monitoring and hardening of forms, widgets and network / data connections',
+      'Targeted improvements and performance checks',
+      'Clear written summary after every delivery',
     ],
-    ctaLabel: 'Request an intervention',
-    ctaHref: '/en/contact?sujet=maintenance',
+    ctaLabel: 'Request maintenance or an upgrade',
+    ctaHref: '/en/contact?sujet=evolutions',
   },
 ];
 ---
 
 <Layout
-  title="Offers & Pricing · Wix Websites, DataBridge, SlotGuard & Custom Tools | ELIAN B."
-  description="Clear offers for small businesses: Wix Studio websites, DataBridge (from €7.84/mo annually, free plan), SlotGuard (from €13.41/mo annually, free plan), custom business tools and maintenance."
+  title="Offers & Pricing · Wix Websites, Network Programming, Security & Maintenance | ELIAN B."
+  description="Clear offers for small businesses: Wix Studio websites & maintenance, network and web-network programming, network security, local network diagnostics, DataBridge (from €7.84/mo), SlotGuard (from €13.41/mo) and custom business tools."
 >
   <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36">
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-3xl">
         <p class="text-sm font-medium text-ink-muted">Offers</p>
         <h1 class="mt-4 font-display text-[clamp(2.5rem,5.2vw,4.5rem)] font-black leading-[1.05] tracking-[-0.035em] text-ink">
-          Five clear offers for small businesses.
+          Six clear offers for small businesses.
         </h1>
         <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-secondary">
           For each offer: who it is for, what is delivered, typical timeline and exact pricing. No jargon, no hidden fees.

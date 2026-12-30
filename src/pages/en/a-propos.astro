@@ -5,35 +5,35 @@ import { SITE_URL } from '../../config/site';
 
 const principles = [
   {
-    title: 'Hardware performance & simplicity',
-    body: 'Well-engineered software respects the machine: native tools in C# or C/C++, lightweight interfaces and lean architectures measured on real hardware.',
+    title: 'Network development in Rust & protocols',
+    body: 'Core focus on network protocols, concurrency, proxies, caching and reliable data exchange, using Rust as the primary language for network and systems code.',
   },
   {
-    title: 'Local privacy & applied cryptography',
-    body: 'Your data, files and processing stay local by default, with zero telemetry or unnecessary cloud dependency. When confidentiality requires it, encryption and data guardrails are built into the architecture.',
+    title: 'Network security & measured performance',
+    body: 'Encrypted access, strict traffic filtering and latency optimization. Every technical choice is verified with real measurements of latency, throughput and load.',
   },
   {
-    title: 'Determinism & documented code',
-    body: 'Every engine, pipeline or application is built to be reproducible, readable and maintainable over time. Source code and documentation are handed over in full.',
+    title: 'Physical networking, radio & LoRa ahead',
+    body: 'Beyond software: local office network diagnostics for small businesses, physical networking experiments, radio links and, over time, LoRa sensors and links.',
   },
   {
     title: 'Direct collaboration, zero middlemen',
-    body: 'From technical scoping to final delivery, you work directly with the engineer designing, writing and testing the code.',
+    body: 'From technical scoping to final delivery, you work directly with the independent specialist who designs, writes, measures and deploys the solution.',
   },
 ];
 
 const shifts = [
   {
-    before: 'Slow cloud workflows billed per seat and tied to third-party services.',
-    after: 'A fast native application (C#, C/C++), running locally and 100% owned by you.',
+    before: 'Data scattered between your business database and website, with manual re-entry and slow pages.',
+    after: 'A direct, encrypted, measured connection with proper caching and zero duplicate entry.',
   },
   {
-    before: 'Fragile, opaque large-file processing exposed outside your network.',
-    after: 'A deterministic offline engine, encrypted where needed, with zero telemetry.',
+    before: 'Slow, opaque tools tied to costly per-seat cloud subscriptions.',
+    after: 'Lean, fast software (Rust, C#, C/C++) profiled and measured on real hardware.',
   },
   {
-    before: 'Websites weighed down by heavy dependencies, trackers or fragile CMS stacks.',
-    after: 'A minimal, fast-loading web codebase delivered with full source ownership.',
+    before: 'Local networks and remote access left on default settings with no visibility.',
+    after: 'Hardened access, clear diagnostics and a documented technical foundation.',
   },
 ];
 
@@ -42,7 +42,7 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE_URL}/en/a-propos#person`,
   name: 'Elian Bourdil',
-  jobTitle: 'Independent Systems & Local-First Software Engineer',
+  jobTitle: 'Independent IT Specialist · Websites, Business Tools, Network Development & Connectivity',
   url: `${SITE_URL}/en/a-propos`,
   email: 'contact@elianb.dev',
   address: {
@@ -57,8 +57,8 @@ const personSchema = {
 ---
 
 <Layout
-  title="About · Elian Bourdil, independent IT & web specialist"
-  description="Elian Bourdil, independent IT specialist based in Perpignan and Rivesaltes (France): Wix Studio websites, DataBridge and SlotGuard Wix apps, and custom business tools."
+  title="About · Elian Bourdil, independent IT specialist in Rivesaltes & Perpignan"
+  description="Elian Bourdil, independent IT specialist based in Rivesaltes and Perpignan (France): Wix Studio websites, business tools, and specialization in Rust network development, protocols, network security and measured performance."
   extraJsonLd={personSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -67,13 +67,13 @@ const personSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-6">
           <h1 class="font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Technical rigor and direct collaboration.
+            Technical rigor and real measurements.
           </h1>
           <p class="mt-8 max-w-[48ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-            My name is <strong class="font-bold text-ink">Elian Bourdil</strong>. Independent systems-oriented software engineer focused on native tools and local-first privacy. Based in Perpignan (France) · Remote across Europe.
+            My name is <strong class="font-bold text-ink">Elian Bourdil</strong>. Independent IT specialist based in Rivesaltes and Perpignan (France) · Local work in Pyrénées-Orientales and remote across Europe.
           </p>
           <p class="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-secondary">
-            I work with B2B tech teams and R&amp;D groups to build fast native software (C#, C/C++), deterministic offline engines and local-first architectures with applied cryptography.
+            For clients, I build Wix websites, live apps (DataBridge, SlotGuard) and custom business tools for small businesses, with a strong focus on connectivity, caching, performance and access security. On the Lab and R&amp;D side, my work focuses on network development in Rust, protocols, network security, measured performance, as well as physical networking, radio and LoRa over time.
           </p>
         </div>
 

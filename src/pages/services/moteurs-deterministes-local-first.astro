@@ -7,66 +7,66 @@ import { SITE_URL } from '../../config/site';
 
 const capabilities = [
   {
-    title: 'Traitement de fichiers volumineux hors-ligne',
+    title: 'Développement réseau en Rust & protocoles',
     description:
-      "Conception de moteurs locaux en streaming capables d'ingérer, transformer, contrôler et exporter des volumes importants (CSV, JSON, XML, binaires, PDF) sans saturation mémoire ni envoi vers un cloud tiers.",
+      "Implémentation de services réseau, proxys, passerelles et outils protocolaires en Rust : gestion fine de la concurrence, des connexions et de la résilience sous charge.",
   },
   {
-    title: 'Garde-fous de données & validation déterministe',
+    title: 'Sécurité réseau & contrôle des accès',
     description:
-      "Règles strictes de schéma, contrôles d'intégrité, journalisation reproductible et comportement identique d'une exécution à l'autre pour fiabiliser vos pipelines sensibles.",
+      "Chiffrement des échanges (TLS), cloisonnement des flux, authentification stricte et validation rigoureuse des entrées pour protéger vos accès et vos données.",
   },
   {
-    title: 'Cryptographie appliquée & confidentialité locale',
+    title: 'Performance mesurée & optimisation du cache',
     description:
-      "Chiffrement au repos et en transit, gestion rigoureuse des clés, vérification d'intégrité et architectures local-first conçues pour que vos données restent sous votre contrôle exclusif.",
+      "Mesures réelles de latence, débit, empreinte mémoire et taux de cache sur matériel représentatif. Pas d'estimation théorique : chaque optimisation est chiffrée avant et après.",
   },
   {
-    title: 'Zéro télémétrie & exécution air-gapped',
+    title: 'Réseau physique, radio & LoRa à terme',
     description:
-      "Logiciels fonctionnant sans connexion réseau requise, sans collecte d'usage et sans dépendance externe : auditables, autonomes et adaptés aux environnements R&D ou réglementés.",
+      "Travail de laboratoire sur les infrastructures réseau physiques, le diagnostic local, les liaisons radio et, à terme, l'expérimentation LoRa pour la remontée de données terrain.",
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: 'Qu’entendez-vous par moteur déterministe ?',
+    question: 'Pourquoi Rust pour le développement réseau ?',
     answer:
-      "Un traitement dont le résultat est strictement reproductible à entrées identiques, sans effet de bord caché ni dépendance à des services distants imprévisibles. Chaque étape est testable et vérifiable.",
+      "Rust offre des performances prévisibles sans ramasse-miettes, une gestion stricte de la mémoire et de la concurrence, ce qui réduit fortement les bugs critiques sur les services réseau exposés.",
   },
   {
-    question: 'Ces moteurs peuvent-ils fonctionner entièrement hors-ligne ?',
+    question: 'Comment sont vérifiées les performances ?',
     answer:
-      "Oui. L'architecture est pensée local-first dès le départ : aucune connexion Internet n'est requise en exécution, ce qui convient aux environnements isolés ou soumis à des contraintes de confidentialité strictes.",
+      "Par des mesures réelles sur matériel et trafic représentatifs : latence (p50, p95, p99), débit, empreinte mémoire et comportement en cas de perte de paquets ou de saturation.",
   },
   {
-    question: 'Comment sont mesurées les performances ?',
+    question: 'Travaillez-vous aussi sur le réseau physique et la radio ?',
     answer:
-      "Sur matériel réel et jeux de données représentatifs : empreinte mémoire, débit de traitement et temps d'exécution sont profilés avant la livraison.",
+      "Oui, de manière progressive et mesurée : diagnostic de réseau local pour TPE aujourd'hui, et travaux de laboratoire sur le réseau physique, la radio et LoRa à terme.",
   },
   {
-    question: 'Intervenez-vous pour des équipes R&D ou B2B en remote ?',
+    question: 'Intervenez-vous en local et à distance ?',
     answer:
-      "Oui. Basé à Perpignan, j'interviens à distance en Europe avec des échanges écrits clairs, un dépôt Git propre et des livrables documentés.",
+      "Basé à Rivesaltes et Perpignan (Pyrénées-Orientales), j'interviens sur place pour les TPE locales et à distance en Europe avec des échanges écrits clairs et des livrables documentés.",
   },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Moteurs déterministes & confidentialité locale',
-  serviceType: 'Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et architectures local-first',
+  name: 'Développement réseau en Rust, protocoles & sécurité réseau',
+  serviceType: 'Développement réseau en Rust, protocoles, sécurité réseau, performance mesurée, réseau physique, radio et LoRa',
   provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: ['Perpignan', 'France', 'Europe'],
+  areaServed: ['Rivesaltes', 'Perpignan', 'France', 'Europe'],
   url: `${SITE_URL}/services/moteurs-deterministes-local-first`,
   description:
-    "Conception de moteurs déterministes et architectures local-first : traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie.",
+    "Lab & R&D réseau : développement réseau en Rust, protocoles, sécurité réseau, performance mesurée, réseau physique, radio et LoRa à terme.",
 };
 ---
 
 <Layout
-  title="Moteurs déterministes & confidentialité locale | ELIAN B."
-  description="Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie. Basé à Perpignan, missions à distance en Europe."
+  title="Lab · Développement réseau en Rust, protocoles & sécurité réseau | ELIAN B."
+  description="Travaux réseau et Lab d'Elian Bourdil : développement réseau en Rust, protocoles, sécurité réseau, performance mesurée, réseau physique, radio et LoRa à terme."
   extraJsonLd={serviceSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -74,14 +74,14 @@ const serviceSchema = {
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-sm font-medium text-ink-muted">Local-first · Déterminisme &amp; cryptographie</p>
+          <p class="text-sm font-medium text-ink-muted">Lab · Rust, protocoles &amp; sécurité réseau</p>
           <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Moteurs déterministes &amp; confidentialité locale.
+            Développement réseau en Rust &amp; performance mesurée.
           </h1>
         </div>
         <div class="lg:col-span-5">
           <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
-            Traitement de fichiers volumineux hors-ligne, garde-fous de données, cryptographie appliquée et zéro télémétrie, conçus pour les environnements exigeants.
+            Protocoles, sécurité réseau, mesures réelles de latence et de débit, réseau physique, radio et LoRa à terme. Approche sobre, sans marketing.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <MagneticButton href="/contact">
@@ -101,10 +101,10 @@ const serviceSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Des traitements reproductibles, hors-ligne par défaut.
+            Du code réseau mesuré sur matériel réel.
           </h2>
           <p class="mt-5 text-base leading-relaxed text-ink-secondary">
-            Vos données restent sur votre infrastructure, traitées par un code auditable à l'empreinte mémoire maîtrisée.
+            Chaque brique est testée en conditions réelles avant d'être intégrée dans une architecture client.
           </p>
         </div>
 
@@ -126,16 +126,16 @@ const serviceSchema = {
     </div>
   </section>
 
-  <FaqSection items={faqs} heading="Questions fréquentes sur les moteurs local-first" />
+  <FaqSection items={faqs} heading="Questions fréquentes sur le Lab & le réseau" />
 
   <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Un pipeline hors-ligne ou un moteur local à fiabiliser ?
+        Un besoin en connectivité, performance ou sécurité des accès ?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Écrivez-moi directement pour présenter vos contraintes de volume, de confidentialité et de performance.
+        Écrivez-moi directement pour présenter vos contraintes techniques et vos objectifs mesurables.
       </p>
       <div class="mt-9">
         <MagneticButton href="/contact">

@@ -7,11 +7,11 @@ import SystemSignalBackdrop from '../components/SystemSignalBackdrop.astro';
 const products = [
   {
     id: 'databridge',
-    category: 'Application Wix · Données',
+    category: 'Application Wix · Brique de connexion',
     name: 'DataBridge',
     price: 'Dès 7,84 €/mois en annuel, formule gratuite disponible',
     summary:
-      'Connecte votre base de données existante (PostgreSQL, Supabase, Neon, AWS RDS, Azure, Google Cloud SQL) à votre site Wix ou Wix Studio, en direct, sans migration ni double saisie.',
+      'Brique de connexion directe entre votre base de données (PostgreSQL, Supabase, Neon, AWS RDS, Azure, Google Cloud SQL) et votre site Wix : vos données restent dans votre base, affichées en direct dans Wix via une connexion sécurisée, sans migration ni double saisie.',
     audience: 'Petites entreprises et équipes sur Wix / Wix Studio',
     detailHref: '/realisations#databridge',
     marketHref: 'https://www.wix.com/app-market/elian-bourdil-databridge',
@@ -39,7 +39,7 @@ const offers = [
   },
   {
     title: 'DataBridge',
-    summary: 'Vos données externes affichées en direct dans votre site Wix, sans développeur ni double saisie.',
+    summary: 'Brique de connexion sécurisée : vos données restent dans votre base et s’affichent en direct dans Wix, sans migration ni double saisie.',
     delay: 'Opérationnel en quelques minutes',
     price: 'Dès 7,84 €/mois en annuel, formule gratuite disponible',
     href: '/offres#databridge',
@@ -52,6 +52,13 @@ const offers = [
     href: '/offres#slotguard',
   },
   {
+    title: 'Réseau, programmation réseau & sécurité',
+    summary: 'Programmation réseau et web réseau, connexion de bases de données et d’outils externes, sécurité réseau et des accès, optimisation du cache et des temps de chargement, diagnostic de réseau local pour TPE.',
+    delay: 'Selon périmètre',
+    price: 'Sur devis selon périmètre',
+    href: '/offres#connectivite-performance',
+  },
+  {
     title: 'Outil métier sur mesure',
     summary: 'Un logiciel rapide qui tourne sur vos machines, pour remplacer un tableur fragile ou relier vos données, sans abonnement cloud imposé.',
     delay: 'Selon périmètre',
@@ -59,18 +66,18 @@ const offers = [
     href: '/offres#outil-metier',
   },
   {
-    title: 'Intervention',
-    summary: 'Dépannage technique ponctuel (widget cassé, bug, connexion de données) et évolutions ciblées, hors gestion de contenu.',
-    delay: 'Intervention sous 24 à 48h ouvrées',
+    title: 'Maintenance de sites & évolutions',
+    summary: 'Maintenance de sites web, suivi technique, fiabilisation des liaisons réseau et évolutions ciblées sur vos sites ou outils existants.',
+    delay: 'Sous 24 à 48h ouvrées',
     price: 'Sur devis',
-    href: '/offres#maintenance',
+    href: '/offres#evolutions-ciblees',
   },
 ];
 ---
 
 <Layout
-  title="Sites Wix, DataBridge, SlotGuard & outils métier | Elian Bourdil"
-  description="Des outils et des sites propres, rapides et durables pour les petites entreprises : sites Wix Studio à Perpignan et Rivesaltes, DataBridge (dès 7,84 €/mois), SlotGuard (dès 13,41 €/mois), logiciels métier sur mesure et maintenance."
+  title="Sites Wix, programmation réseau, sécurité & maintenance à Perpignan et Rivesaltes | Elian Bourdil"
+  description="Indépendant informatique à Rivesaltes et Perpignan : création et maintenance de sites Wix, programmation réseau et web réseau, sécurité réseau, diagnostic réseau local TPE, DataBridge (dès 7,84 €/mois), SlotGuard (dès 13,41 €/mois) et outils métier sur mesure."
   ogImage="/images/lab-silicon.webp"
 >
   <!-- 1. HERO : UNE SEULE PROMESSE CENTRALE -->
@@ -85,15 +92,15 @@ const offers = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
         <p class="mb-5 text-sm font-medium text-ink-muted">
-          Elian Bourdil · Indépendant informatique · Perpignan, Rivesaltes &amp; à distance
+          Elian Bourdil · Indépendant informatique · Rivesaltes, Perpignan &amp; à distance
         </p>
         <h1 class="font-display text-[clamp(2.6rem,5.4vw,4.9rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Des sites et des outils propres,{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">rapides et durables.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Sites web, outils métier,{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">programmation réseau et sécurité.</span></span>
         </h1>
 
         <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          Pour les petites entreprises et les artisans : sites Wix clé en main, applications Wix en production (DataBridge et SlotGuard), logiciels métier sur mesure et maintenance, par un indépendant local qui répond vite et par écrit.
+          Pour les artisans, TPE et PME : sites Wix clé en main et maintenance de sites, programmation réseau et web réseau, sécurité réseau, connexion sécurisée de vos données, applications Wix en production (DataBridge et SlotGuard) et outils métier sur mesure, par un indépendant local qui répond vite et par écrit.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-7">

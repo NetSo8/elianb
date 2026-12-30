@@ -7,66 +7,66 @@ import { SITE_URL } from '../../../config/site';
 
 const capabilities = [
   {
-    title: 'Offline large-file processing',
+    title: 'Network development in Rust & protocols',
     description:
-      'Streaming local engines built to ingest, transform, validate and export large datasets (CSV, JSON, XML, binaries, PDF) without memory blowups or third-party cloud uploads.',
+      'Implementation of network services, proxies, gateways and protocol tools in Rust: tight control over concurrency, connections and resilience under load.',
   },
   {
-    title: 'Data guardrails & deterministic validation',
+    title: 'Network security & access control',
     description:
-      'Strict schema checks, integrity verification, reproducible logs and identical outputs across runs to harden sensitive pipelines.',
+      'Encrypted transport (TLS), traffic isolation, strict authentication and rigorous input validation to protect access and data.',
   },
   {
-    title: 'Applied cryptography & local privacy',
+    title: 'Measured performance & caching',
     description:
-      'Encryption at rest and in transit, disciplined key handling, integrity checks and local-first architectures so your data stays strictly under your control.',
+      'Real measurements of latency, throughput, memory footprint and cache hit rates on representative hardware. No guesswork: every optimization is measured before and after.',
   },
   {
-    title: 'Zero telemetry & air-gapped execution',
+    title: 'Physical networking, radio & LoRa ahead',
     description:
-      'Software that runs with no required network connection, no usage tracking and no external dependencies: auditable, self-contained and suited for R&D or regulated environments.',
+      'Lab work on physical network infrastructure, local diagnostics, radio links and, over time, LoRa experimentation for field data collection.',
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: 'What do you mean by a deterministic engine?',
+    question: 'Why Rust for network development?',
     answer:
-      'A processing pipeline that produces strictly reproducible outputs for identical inputs, with no hidden side effects or unpredictable remote dependencies. Every stage is testable and verifiable.',
-  },
-  {
-    question: 'Can these engines run completely offline?',
-    answer:
-      'Yes. The architecture is local-first from day one: no internet connection is required at runtime, making it suitable for isolated environments or strict confidentiality requirements.',
+      'Rust delivers predictable performance without garbage collection pauses, with strict memory and concurrency safety that sharply reduces critical bugs in exposed network services.',
   },
   {
     question: 'How is performance verified?',
     answer:
-      'On real hardware and representative datasets: memory footprint, throughput and execution time are profiled before handover.',
+      'Through real measurements on representative hardware and traffic: latency (p50, p95, p99), throughput, memory footprint and behavior under packet loss or load.',
   },
   {
-    question: 'Do you work remotely with B2B and R&D teams across Europe?',
+    question: 'Do you also work on physical networking and radio?',
     answer:
-      'Yes. Based in Perpignan (France), I work remotely across Europe with clear written communication, clean Git repositories and documented deliverables.',
+      'Yes, step by step and grounded in measurement: local office network diagnostics for small businesses today, and lab work on physical networking, radio and LoRa over time.',
+  },
+  {
+    question: 'Do you work locally and remotely?',
+    answer:
+      'Based in Rivesaltes and Perpignan (France), I work on-site for local small businesses and remotely across Europe with clear written communication and documented deliverables.',
   },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Deterministic engines & local privacy',
-  serviceType: 'Offline large-file processing, data guardrails, applied cryptography and local-first architectures',
+  name: 'Rust network development, protocols & network security',
+  serviceType: 'Rust network development, protocols, network security, measured performance, physical networking, radio and LoRa',
   provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: ['Perpignan', 'France', 'Europe'],
+  areaServed: ['Rivesaltes', 'Perpignan', 'France', 'Europe'],
   url: `${SITE_URL}/en/services/moteurs-deterministes-local-first`,
   description:
-    'Deterministic engines and local-first architectures: offline large-file processing, data guardrails, applied cryptography and zero telemetry.',
+    'Network Lab & R&D: Rust network development, protocols, network security, measured performance, physical networking, radio and LoRa over time.',
 };
 ---
 
 <Layout
-  title="Deterministic engines & local privacy | ELIAN B."
-  description="Offline large-file processing, data guardrails, applied cryptography and zero telemetry. Based in Perpignan (France), remote across Europe."
+  title="Lab · Rust network development, protocols & network security | ELIAN B."
+  description="Elian Bourdil's Lab & network work: Rust network development, protocols, network security, measured performance, physical networking, radio and LoRa over time."
   extraJsonLd={serviceSchema}
   ogImage="/images/lab-silicon.webp"
 >
@@ -74,14 +74,14 @@ const serviceSchema = {
     <div class="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="text-sm font-medium text-ink-muted">Local-first · Determinism &amp; cryptography</p>
+          <p class="text-sm font-medium text-ink-muted">Lab · Rust, protocols &amp; network security</p>
           <h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5.25rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-            Deterministic engines &amp; local privacy.
+            Rust network development &amp; measured performance.
           </h1>
         </div>
         <div class="lg:col-span-5">
           <p class="max-w-[46ch] text-lg leading-relaxed text-ink-secondary">
-            Offline large-file processing, data guardrails, applied cryptography and zero telemetry, engineered for demanding technical environments.
+            Protocols, network security, real latency and throughput measurements, physical networking, radio and LoRa over time. Sober approach, no marketing.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <MagneticButton href="/en/contact">
@@ -101,10 +101,10 @@ const serviceSchema = {
       <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-4">
           <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-            Reproducible processing, offline by default.
+            Network code measured on real hardware.
           </h2>
           <p class="mt-5 text-base leading-relaxed text-ink-secondary">
-            Your data stays on your infrastructure, processed by auditable code with a controlled memory footprint.
+            Every building block is tested under real-world conditions before being integrated into a client architecture.
           </p>
         </div>
 
@@ -126,16 +126,16 @@ const serviceSchema = {
     </div>
   </section>
 
-  <FaqSection items={faqs} heading="Frequently asked questions on local-first engines" />
+  <FaqSection items={faqs} heading="Frequently asked questions on the Lab & networking" />
 
   <section class="relative overflow-hidden border-t border-line bg-surface py-24 sm:py-32">
     <SystemSignalBackdrop />
     <div class="relative z-10 mx-auto max-w-3xl px-6 text-center sm:px-10">
       <h2 class="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        Need to build or harden an offline engine?
+        Need help with connectivity, performance or access security?
       </h2>
       <p class="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-ink-secondary">
-        Write to me directly with your data volume, privacy and performance constraints.
+        Write to me directly with your technical constraints and measurable goals.
       </p>
       <div class="mt-9">
         <MagneticButton href="/en/contact">

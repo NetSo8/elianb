@@ -7,11 +7,11 @@ import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
 const products = [
   {
     id: 'databridge',
-    category: 'Wix App · Data',
+    category: 'Wix App · Connection layer',
     name: 'DataBridge',
     price: 'From €7.84/mo billed annually, free plan available',
     summary:
-      'Connects your existing database (PostgreSQL, Supabase, Neon, AWS RDS, Azure, Google Cloud SQL) directly to your Wix or Wix Studio site, live, with zero migration and no duplicate entry.',
+      'A direct connection layer between your database (PostgreSQL, Supabase, Neon, AWS RDS, Azure, Google Cloud SQL) and your Wix site: your data stays in your database, displayed live in Wix over a secure connection, with zero migration and no duplicate entry.',
     audience: 'Small businesses and teams on Wix / Wix Studio',
     detailHref: '/en/realisations#databridge',
     marketHref: 'https://www.wix.com/app-market/elian-bourdil-databridge',
@@ -39,7 +39,7 @@ const offers = [
   },
   {
     title: 'DataBridge',
-    summary: 'Your external data displayed live on your Wix site, with no developer and no duplicate entry.',
+    summary: 'Secure connection layer: your data stays in your database and displays live in Wix, with no migration and no duplicate entry.',
     delay: 'Live in minutes',
     price: 'From €7.84/mo billed annually, free plan available',
     href: '/en/offres#databridge',
@@ -52,6 +52,13 @@ const offers = [
     href: '/en/offres#slotguard',
   },
   {
+    title: 'Networking, network programming & security',
+    summary: 'Network and web-network programming, connecting external databases and tools, network and access security, caching and load-time optimization, and local network diagnostics for small businesses.',
+    delay: 'Depends on scope',
+    price: 'On quote by scope',
+    href: '/en/offres#connectivite-performance',
+  },
+  {
     title: 'Custom business tool',
     summary: 'Fast software that runs on your own machines to replace fragile spreadsheets or connect your data, with no mandatory cloud subscription.',
     delay: 'Depends on scope',
@@ -59,18 +66,18 @@ const offers = [
     href: '/en/offres#outil-metier',
   },
   {
-    title: 'Technical intervention',
-    summary: 'One-off technical troubleshooting (broken widget, bug, data connection) and targeted improvements, excluding content management.',
+    title: 'Website maintenance & improvements',
+    summary: 'Website maintenance, technical follow-up, network link reliability and targeted improvements on your existing sites or tools.',
     delay: '24 to 48 business hours',
     price: 'On quote',
-    href: '/en/offres#maintenance',
+    href: '/en/offres#evolutions-ciblees',
   },
 ];
 ---
 
 <Layout
-  title="Wix Websites, DataBridge, SlotGuard & Business Tools | Elian Bourdil"
-  description="Clean, fast, lasting websites and tools for small businesses: Wix Studio websites, DataBridge (from €7.84/mo), SlotGuard (from €13.41/mo), custom business tools and maintenance."
+  title="Wix Websites, Network Programming, Security & Maintenance | Elian Bourdil"
+  description="Independent IT specialist in Rivesaltes & Perpignan: Wix Studio websites & website maintenance, network & web-network programming, network security, local network diagnostics, DataBridge (from €7.84/mo), SlotGuard (from €13.41/mo) and custom business tools."
   ogImage="/images/lab-silicon.webp"
 >
   <section class="relative flex min-h-[calc(90svh-4rem)] w-full items-end overflow-hidden pb-16 pt-24 sm:pb-24 lg:pb-28">
@@ -83,15 +90,15 @@ const offers = [
     <div class="relative z-10 mx-auto w-full max-w-[90rem] px-6 sm:px-10 lg:px-16">
       <div class="max-w-4xl">
         <p class="mb-5 text-sm font-medium text-ink-muted">
-          Elian Bourdil · Independent IT Specialist · Perpignan, France &amp; Remote across Europe
+          Elian Bourdil · Independent IT Specialist · Rivesaltes, Perpignan &amp; Remote across Europe
         </p>
         <h1 class="font-display text-[clamp(2.6rem,5.4vw,4.9rem)] font-black leading-[1.04] tracking-[-0.035em] text-ink">
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Clean, fast and{' '}</span></span>
-          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">lasting websites and tools.</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 0ms">Websites, business tools,{' '}</span></span>
+          <span class="clip-line"><span class="clip-line-inner" style="--clip-delay: 110ms">network programming &amp; security.</span></span>
         </h1>
 
         <p class="mt-7 max-w-[56ch] text-lg leading-relaxed text-ink-secondary sm:text-xl">
-          For small businesses: turnkey Wix Studio websites, live Wix apps (DataBridge and SlotGuard), custom business software and maintenance, by an independent specialist who replies quickly in writing.
+          For small businesses and tradespeople: turnkey Wix Studio websites and website maintenance, network and web-network programming, network security, secure data connections, live Wix apps (DataBridge and SlotGuard) and custom business tools, by an independent specialist who replies quickly in writing.
         </p>
 
         <div class="mt-10 flex flex-wrap items-center gap-7">
