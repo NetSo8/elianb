@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { WHATSAPP_URL } from '../../config/site';
 import MagneticButton from '../../components/MagneticButton.astro';
 import ContactGlobe3D from '../../components/ContactGlobe3D.astro';
 
@@ -63,12 +64,22 @@ const topics = [
           </p>
 
           <div class="mt-10">
-            <MagneticButton
-              id="contact-booking-link"
-              href="mailto:elianb.pro@gmail.com?subject=Contact%3A%20Wix%20website%20for%20small%20businesses"
-            >
-              <span>Write a message</span>
-            </MagneticButton>
+            <div class="flex flex-wrap items-center gap-6">
+              <MagneticButton
+                id="contact-booking-link"
+                href="mailto:elianb.pro@gmail.com?subject=Contact%3A%20Wix%20website%20for%20small%20businesses"
+              >
+                <span>Write a message</span>
+              </MagneticButton>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
+              >
+                Message on WhatsApp
+              </a>
+            </div>
             <p class="mt-4 max-w-[48ch] text-xs leading-relaxed text-ink-muted">
               Your details are used solely to reply to your inquiry and retained for at most 3 years after our last exchange.{' '}
               <a href="/en/mentions-legales" class="underline hover:text-cta-text">Privacy policy</a>.

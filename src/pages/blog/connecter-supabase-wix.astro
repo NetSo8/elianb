@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { WHATSAPP_URL } from '../../config/site';
 import MagneticButton from '../../components/MagneticButton.astro';
 
 const pageTitle = 'Connecter Supabase à Wix sans migrer vos données : le guide direct';
@@ -148,6 +149,17 @@ const articleJsonLd = {
             </h2>
             <p class="max-w-[54ch] text-lg leading-[1.7] text-ink-secondary sm:text-xl">
               Si votre site et votre base ne se parlent pas, vous n'avez pas un problème de migration. Vous avez un problème de connexion. DataBridge le règle sans déplacer vos données.
+            </p>
+            <p class="text-sm leading-relaxed text-ink-secondary">
+              Une question sur l'installation ? Écrivez-moi sur{' '}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
+              >
+                WhatsApp
+              </a>.
             </p>
           </section>
 

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import { WHATSAPP_URL } from '../config/site';
 import MagneticButton from '../components/MagneticButton.astro';
 import ContactGlobe3D from '../components/ContactGlobe3D.astro';
 
@@ -65,12 +66,22 @@ const topics = [
           </p>
 
           <div class="mt-10">
-            <MagneticButton
-              id="contact-booking-link"
-              href="mailto:elianb.pro@gmail.com?subject=Contact%20%3A%20Site%20Wix%20pour%20artisan%20%2F%20TPE"
-            >
-              <span>Écrire un message</span>
-            </MagneticButton>
+            <div class="flex flex-wrap items-center gap-6">
+              <MagneticButton
+                id="contact-booking-link"
+                href="mailto:elianb.pro@gmail.com?subject=Contact%20%3A%20Site%20Wix%20pour%20artisan%20%2F%20TPE"
+              >
+                <span>Écrire un message</span>
+              </MagneticButton>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
+              >
+                Écrire sur WhatsApp
+              </a>
+            </div>
             <p class="mt-4 max-w-[48ch] text-xs leading-relaxed text-ink-muted">
               Vos coordonnées servent uniquement à répondre à votre demande et sont conservées 3 ans maximum après notre dernier échange.{' '}
               <a href="/mentions-legales" class="underline hover:text-cta-text">Politique de confidentialité</a>.

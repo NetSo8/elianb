@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { WHATSAPP_URL } from '../../config/site';
 import DenseMeshCanvas from '../../components/DenseMeshCanvas.astro';
 import MagneticButton from '../../components/MagneticButton.astro';
 import SystemSignalBackdrop from '../../components/SystemSignalBackdrop.astro';
@@ -291,6 +292,14 @@ const offers = [
           >
             <span id="home-copy-label">elianb.pro@gmail.com</span>
           </button>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-cta-text"
+          >
+            Message on WhatsApp
+          </a>
         </div>
       </div>
     </div>

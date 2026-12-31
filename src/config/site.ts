@@ -13,3 +13,6 @@ export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 
 export const SITE_BASE =
   (typeof process !== 'undefined' && process.env?.SITE_BASE) || '/';
+
+export const WHATSAPP_URL =
+  'https://wa.me/33768535150?text=Bonjour%2C%20je%20vous%20%C3%A9cris%20depuis%20elianb.dev.%20Voici%20mon%20besoin%20%3A';
